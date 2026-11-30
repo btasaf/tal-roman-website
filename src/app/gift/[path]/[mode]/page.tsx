@@ -17,20 +17,8 @@ function getTargetUrl(target: string): string {
   return targets[target] || '/courses'
 }
 
-// Convert Vimeo URL to embed URL
-function getVimeoEmbedUrl(url: string): string {
-  // URL format: https://vimeo.com/VIDEO_ID/HASH or https://vimeo.com/VIDEO_ID
-  const match = url.match(/vimeo\.com\/(\d+)(?:\/([a-zA-Z0-9]+))?/)
-  if (!match) return url
-
-  const videoId = match[1]
-  const hash = match[2]
-
-  if (hash) {
-    return `https://player.vimeo.com/video/${videoId}?h=${hash}&autoplay=1&title=0&byline=0&portrait=0`
-  }
-  return `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`
-}
+// Bunny Stream player control (player.js protocol) — lets the audio-only overlay drive the iframe
+const PLAYERJS_SRC = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js'
 
 export default function GiftPage() {
   const params = useParams()
@@ -44,6 +32,7 @@ export default function GiftPage() {
   const [audioOnly, setAudioOnly] = useState(false)
   const [videoPlaying, setVideoPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [embedUrl, setEmbedUrl] = useState<string | null>(null)
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const playerRef = useRef<any>(null)
 
@@ -88,21 +77,29 @@ export default function GiftPage() {
     return () => observer.disconnect()
   }, [path, mode, track, hasTrackedThankYou])
 
-  // Initialize Vimeo player when iframe is ready
+  // Fetch the signed Bunny embed URL once the user hits play
   useEffect(() => {
-    const initPlayer = () => {
-      if (videoPlaying && iframeRef.current && typeof window !== 'undefined' && (window as any).Vimeo) {
-        playerRef.current = new (window as any).Vimeo.Player(iframeRef.current)
-      }
-    }
+    if (!videoPlaying || embedUrl || !gift.bunnyVideoId) return
+    fetch(`/api/gift-video?path=${encodeURIComponent(path)}&mode=${encodeURIComponent(mode)}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => setEmbedUrl(d.embedUrl))
+      .catch((e) => console.error('Gift video load error:', e))
+  }, [videoPlaying, embedUrl, gift.bunnyVideoId, path, mode])
 
-    // Try immediately
+  const initPlayer = () => {
+    if (playerRef.current || !iframeRef.current || typeof window === 'undefined') return
+    const playerjs = (window as any).playerjs
+    if (playerjs) playerRef.current = new playerjs.Player(iframeRef.current)
+  }
+
+  // Initialize Bunny player control when iframe is ready
+  useEffect(() => {
+    if (!embedUrl) return
     initPlayer()
-
-    // Also try after a short delay in case SDK isn't loaded yet
+    // Retry in case the player.js script hasn't loaded yet
     const timeout = setTimeout(initPlayer, 1000)
     return () => clearTimeout(timeout)
-  }, [videoPlaying])
+  }, [embedUrl])
 
   const handlePlayVideo = () => {
     setVideoPlaying(true)
@@ -115,45 +112,26 @@ export default function GiftPage() {
     track('gift_audio_only', { path, mode })
   }
 
-  const handlePlayPause = async () => {
-    if (!playerRef.current) {
-      // Try to initialize player if not ready
-      if (iframeRef.current && (window as any).Vimeo) {
-        playerRef.current = new (window as any).Vimeo.Player(iframeRef.current)
-      }
+  const handlePlayPause = () => {
+    initPlayer()
+    const player = playerRef.current
+    if (!player) return
+    if (isPaused) {
+      player.play()
+    } else {
+      player.pause()
     }
-
-    if (playerRef.current) {
-      try {
-        if (isPaused) {
-          await playerRef.current.play()
-        } else {
-          await playerRef.current.pause()
-        }
-        setIsPaused(!isPaused)
-      } catch (e) {
-        console.error('Play/pause error:', e)
-      }
-    }
+    setIsPaused(!isPaused)
   }
 
-  const handleSeek = async (seconds: number) => {
-    if (!playerRef.current) {
-      // Try to initialize player if not ready
-      if (iframeRef.current && (window as any).Vimeo) {
-        playerRef.current = new (window as any).Vimeo.Player(iframeRef.current)
-      }
-    }
-
-    if (playerRef.current) {
-      try {
-        const currentTime = await playerRef.current.getCurrentTime()
-        const newTime = Math.max(0, currentTime + seconds)
-        await playerRef.current.setCurrentTime(newTime)
-      } catch (e) {
-        console.error('Seek error:', e)
-      }
-    }
+  const handleSeek = (seconds: number) => {
+    initPlayer()
+    const player = playerRef.current
+    if (!player) return
+    // player.js getters are callback-based
+    player.getCurrentTime((currentTime: number) => {
+      player.setCurrentTime(Math.max(0, currentTime + seconds))
+    })
   }
 
   const handlePrimaryCtaClick = () => {
@@ -166,8 +144,8 @@ export default function GiftPage() {
 
   return (
     <div className="min-h-screen bg-cream" dir="rtl">
-      {/* Vimeo Player SDK */}
-      <Script src="https://player.vimeo.com/api/player.js" strategy="lazyOnload" />
+      {/* Bunny Stream player control SDK */}
+      <Script src={PLAYERJS_SRC} strategy="lazyOnload" />
 
       {/* No header/nav - clean funnel */}
 
@@ -218,26 +196,29 @@ export default function GiftPage() {
                   </button>
                 </div>
 
-                {gift.videoUrl === null && (
+                {gift.bunnyVideoId === null && (
                   <p className="mt-4 text-sm text-sand/60">(הסרטון יתווסף בקרוב)</p>
                 )}
               </div>
             ) : (
               // Video/Audio playing
-              gift.videoUrl ? (
+              gift.bunnyVideoId ? (
                 <>
-                  {/* Vimeo iframe - hidden when audio only */}
-                  <iframe
-                    ref={iframeRef}
-                    src={getVimeoEmbedUrl(gift.videoUrl)}
-                    className={`absolute inset-0 w-full h-full transition-opacity duration-300 ${
-                      audioOnly ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                    }`}
-                    frameBorder="0"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    title={gift.title}
-                  />
+                  {/* Bunny iframe - hidden when audio only */}
+                  {embedUrl && (
+                    <iframe
+                      ref={iframeRef}
+                      src={embedUrl}
+                      onLoad={initPlayer}
+                      className={`absolute inset-0 w-full h-full transition-opacity duration-300 ${
+                        audioOnly ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                      }`}
+                      frameBorder="0"
+                      allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      title={gift.title}
+                    />
+                  )}
                   {/* Audio-only overlay with controls */}
                   {audioOnly && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center
