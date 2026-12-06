@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import type { BlogPost } from '@/lib/types'
 import { getImageUrl } from '@/lib/image-utils'
 

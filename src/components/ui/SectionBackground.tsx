@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { getImageUrl } from '@/lib/image-utils'
 
 interface SectionBackgroundProps {

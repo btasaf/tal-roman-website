@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { m, useScroll, useTransform } from 'framer-motion'
 import { getImageUrl } from '@/lib/image-utils'
 import { fadeInRight, fadeInLeft } from '@/lib/animations'

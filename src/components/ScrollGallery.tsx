@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { useScroll, useMotionValueEvent, m, AnimatePresence } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { urlFor } from '@/sanity/client'
 
 interface GalleryItem {

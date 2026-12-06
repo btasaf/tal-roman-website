@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import Link from 'next/link'
 import { urlFor } from '@/sanity/client'
 import { fadeInUp } from '@/lib/animations'

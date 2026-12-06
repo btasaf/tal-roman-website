@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { m, useScroll, useTransform } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { getImageUrl } from '@/lib/image-utils'
 import CTAButton from '@/components/ui/CTAButton'
 import SectionBackground from '@/components/ui/SectionBackground'

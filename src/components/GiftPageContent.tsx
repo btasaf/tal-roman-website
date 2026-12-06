@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import { getImageUrl } from '@/lib/image-utils'
 import GiftForm from '@/components/GiftForm'

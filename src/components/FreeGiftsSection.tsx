@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { getImageUrl } from '@/lib/image-utils'
 import { fadeInUp } from '@/lib/animations'
 import SectionDivider from '@/components/ui/SectionDivider'

@@ -2,7 +2,7 @@
 
 import { useRef, useCallback } from 'react'
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { getImageUrl } from '@/lib/image-utils'
 import CTAButton from '@/components/ui/CTAButton'
 import { COURSE_TYPE_LABELS } from '@/lib/constants'

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { fetchPresalePageBySlug, fetchPresalePages } from '@/lib/queries'
 import { urlFor } from '@/sanity/client'
 import type { PresalePage } from '@/lib/types'

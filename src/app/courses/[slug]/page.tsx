@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { fetchCourseBySlug, fetchCourses, fetchTestimonials } from '@/lib/queries'
 import { getImageUrl } from '@/lib/image-utils'
 import type { Course } from '@/lib/types'

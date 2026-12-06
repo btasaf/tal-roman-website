@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { urlFor } from '@/sanity/client'
 import type { Testimonial } from '@/lib/types'
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { getImageUrl } from '@/lib/image-utils'
 import { fadeInLeft, fadeInRight } from '@/lib/animations'
 import CTAButton from '@/components/ui/CTAButton'

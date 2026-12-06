@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, type CSSProperties } from 'react'
 import { m, useScroll, useTransform } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { urlFor } from '@/sanity/client'
 import CTAButton from '@/components/ui/CTAButton'
 import { SOURCE_LABELS, MEDIA_TYPE_LABELS } from '@/lib/constants'

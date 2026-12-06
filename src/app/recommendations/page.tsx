@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import Link from 'next/link'
 import { fetchAllTestimonials, fetchCourses } from '@/lib/queries'
 import { urlFor } from '@/sanity/client'

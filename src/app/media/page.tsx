@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { fetchMediaMentions } from '@/lib/queries'
 import { getImageUrl } from '@/lib/image-utils'
 import { SOURCE_LABELS, MEDIA_TYPE_LABELS, MEDIA_TYPE_BADGE_COLORS } from '@/lib/constants'

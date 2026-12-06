@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from 'react'
 import { m, useScroll, useTransform } from 'framer-motion'
-import Image from 'next/image'
+import Image from '@/components/SanityImage'
 import { urlFor } from '@/sanity/client'
 import { SOURCE_LABELS } from '@/lib/constants'
 import type { MediaMention } from '@/lib/types'
