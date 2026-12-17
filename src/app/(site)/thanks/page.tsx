@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import TrackPayClicks from '@/components/site/TrackPayClicks'
 import { fetchCourses } from '@/lib/queries'
 
 // The thank-you + offer page after a free guide (designer's /thanks). Not in the menu, not indexed.
@@ -30,6 +31,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
 
   return (
     <main id="main" className="ty">
+      <TrackPayClicks />
         <section className="ty2">
           <div className="ty2-pic">
             <img src="/assets/img/big-671.webp" alt="טל רומן" fetchPriority="high" />
@@ -60,7 +62,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                 </b>
               </p>
               <p className="ty2-excl">הטבה בלעדית שאני שומרת רק למי שסיימו לצפות בהדרכה במתנה, כמוך.</p>
-              <a className="btn red pay" href={pay[main]} data-pay="" target="_blank" rel="noopener noreferrer">
+              <a className="btn red pay" href={pay[main]} data-pay={COURSES[main].slug} target="_blank" rel="noopener noreferrer">
                 <span className="lbl" data-t="טל, אני בפנים"><span>טל, אני בפנים</span></span>
                 <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                   <path d="M20 12H4m6-6-6 6 6 6" />
@@ -120,7 +122,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                         <path d="M20 12H4m6-6-6 6 6 6" />
                       </svg>
                     </Link>
-                    <a className="btn red pay ty-buy" href={pay.women} data-pay="" target="_blank" rel="noopener noreferrer">
+                    <a className="btn red pay ty-buy" href={pay.women} data-pay={COURSES.women.slug} target="_blank" rel="noopener noreferrer">
                       <span className="lbl" data-t="לרכישת הקורס"><span>לרכישת הקורס</span></span>
                       <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                         <path d="M20 12H4m6-6-6 6 6 6" />
@@ -157,7 +159,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                         <path d="M20 12H4m6-6-6 6 6 6" />
                       </svg>
                     </Link>
-                    <a className="btn red pay ty-buy" href={pay.men} data-pay="" target="_blank" rel="noopener noreferrer">
+                    <a className="btn red pay ty-buy" href={pay.men} data-pay={COURSES.men.slug} target="_blank" rel="noopener noreferrer">
                       <span className="lbl" data-t="לרכישת הקורס"><span>לרכישת הקורס</span></span>
                       <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                         <path d="M20 12H4m6-6-6 6 6 6" />
@@ -199,7 +201,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                         <path d="M20 12H4m6-6-6 6 6 6" />
                       </svg>
                     </Link>
-                    <a className="btn red pay ty-buy" href={pay.tantra} data-pay="" target="_blank" rel="noopener noreferrer">
+                    <a className="btn red pay ty-buy" href={pay.tantra} data-pay={COURSES.tantra.slug} target="_blank" rel="noopener noreferrer">
                       <span className="lbl" data-t="לרכישת הקורס"><span>לרכישת הקורס</span></span>
                       <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                         <path d="M20 12H4m6-6-6 6 6 6" />
@@ -238,7 +240,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                         <path d="M20 12H4m6-6-6 6 6 6" />
                       </svg>
                     </Link>
-                    <a className="btn red pay ty-buy" href={pay.talk} data-pay="" target="_blank" rel="noopener noreferrer">
+                    <a className="btn red pay ty-buy" href={pay.talk} data-pay={COURSES.talk.slug} target="_blank" rel="noopener noreferrer">
                       <span className="lbl" data-t="לרכישת הקורס"><span>לרכישת הקורס</span></span>
                       <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                         <path d="M20 12H4m6-6-6 6 6 6" />
@@ -252,7 +254,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
         </section>
         <section className="ty-end">
           <div className="wrap rv">
-            <a className="btn red pay" href={pay[main]} data-pay="" target="_blank" rel="noopener noreferrer">
+            <a className="btn red pay" href={pay[main]} data-pay={COURSES[main].slug} target="_blank" rel="noopener noreferrer">
               <span className="lbl" data-t="טל, אני בפנים"><span>טל, אני בפנים</span></span>
               <svg className="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M20 12H4m6-6-6 6 6 6" />
