@@ -1,0 +1,44 @@
+/* /presale/[slug] – the pre-sale offer after a gift. Built on the designer's thanks opening (.ty2),
+   with the course name, price, trust line and a benefits strip added on top. */
+
+.ps .ty2 h1{white-space:normal;text-wrap:balance}
+.ps-sub{white-space:pre-line}
+.ps .ty2-big .ps-line{display:block}
+
+.ps-course{margin-top:10px;font:700 clamp(34px,3.4vw,54px)/1.08 var(--display);color:var(--forest);text-wrap:balance}
+.ps-course .hand{display:inline-block;margin-inline:.15em;font-size:1.45em;line-height:.8;transform:rotate(-3deg) translateY(.06em)}
+
+.ps-special{font:300 clamp(19px,1.5vw,23px)/1.35 var(--display);color:var(--bordeaux)}
+.ps-price{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+.ps-price b{font:700 clamp(46px,4vw,64px)/1 var(--display);color:var(--red);white-space:nowrap}
+.ps-price b small,.ps-price del small{font:900 .48em/1 var(--body);margin-inline-start:3px}
+.ps-price del{font:400 clamp(20px,1.6vw,24px)/1 var(--display);color:var(--muted);text-decoration-color:var(--red);text-decoration-thickness:2px;white-space:nowrap}
+.ps-device{width:auto;height:auto;max-height:58px;max-width:120px;object-fit:contain;border-radius:8px}
+
+.ps-trust{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:20px}
+.ps-trust li{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--forest);white-space:nowrap}
+.ps-trust .ic{width:20px;height:20px;color:var(--red);flex:none}
+
+/* benefits strip – paper cards on sage, copper-ringed icons */
+.ps-benefits{background:var(--sage-l);padding:clamp(48px,5vw,72px) 0}
+.ps-benefits ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ps-benefits li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px 26px;background:var(--paper);border-radius:2px;box-shadow:0 0 0 1px rgba(47,79,63,.1),0 20px 40px -32px rgba(110,42,53,.5)}
+.ps-benefits .ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px;background:var(--rose);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(163,49,61,.35)}
+.ps-benefits .ic{width:28px;height:28px;color:var(--red)}
+.ps-benefits b{font:700 clamp(20px,1.6vw,24px)/1.2 var(--display);color:var(--forest)}
+.ps-benefits .d{font-size:15px;line-height:1.45;color:var(--muted);white-space:pre-line}
+
+@media (min-width:981px){
+  .ps .ty2-copy{padding-top:clamp(90px,12svh,130px);padding-bottom:40px}
+  .ps-course{font-size:clamp(32px,3vw,48px)}
+}
+@media (max-width:980px){
+  .ps-course{font-size:clamp(30px,8.4vw,38px)}
+  .ps-price{gap:12px}
+  .ps-device{display:none}
+  .ps-trust{flex-direction:column;align-items:center;gap:10px}
+  .ps-benefits ul{grid-template-columns:1fr 1fr;gap:12px}
+  .ps-benefits li{padding:22px 12px 20px}
+  .ps-benefits .ico{width:48px;height:48px}
+  .ps-benefits .ic{width:24px;height:24px}
+}

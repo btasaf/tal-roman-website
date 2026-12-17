@@ -1,38 +1,19 @@
-import type { Metadata } from 'next'
-import { Heebo, EB_Garamond } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 import { GoogleAnalytics } from '@next/third-parties/google'
-import { MotionProvider } from '@/components/MotionProvider'
 import { fetchSiteSettings } from '@/lib/queries'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-import WhatsAppFAB from '@/components/ui/WhatsAppFAB'
-import ScrollProgressBar from '@/components/ui/ScrollProgressBar'
-import GrainOverlay from '@/components/ui/GrainOverlay'
-import MagicalRibbon from '@/components/ui/MagicalRibbon'
 import PageViewTracker from '@/components/PageViewTracker'
 import AgentationWrapper from '@/components/AgentationWrapper'
 import './globals.css'
-
-const heebo = Heebo({
-  subsets: ['hebrew', 'latin'],
-  weight: ['300', '400', '500', '700', '800'],
-  variable: '--font-heebo',
-  display: 'swap',
-})
-
-const ebGaramond = EB_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-garamond',
-  display: 'swap',
-})
+import '@/styles/site.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await fetchSiteSettings().catch(() => null)
+  const title = settings?.seoTitle ?? 'טל רומן | מנטורית ליחסים ואינטימיות בריאה'
+  const description = settings?.seoDescription ?? 'מיניות היא כלי מדהים ליצירת חיים מלאי תשוקה וחיבור. טל רומן – מנטורית ליחסים ואינטימיות בריאה.'
   return {
     metadataBase: new URL('https://www.talroman.com'),
-    title: { default: settings?.seoTitle ?? 'טל רומן — חינוך מיני ואינטימיות', template: '%s | טל רומן' },
-    description: settings?.seoDescription ?? 'קורסים, סדנאות וליווי אישי בנושא מיניות ואינטימיות לזוגות ויחידים.',
+    title: { default: title, template: '%s | טל רומן' },
+    description,
     openGraph: {
       locale: 'he_IL',
       type: 'website',
@@ -43,26 +24,19 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await fetchSiteSettings().catch(() => null)
+export const viewport: Viewport = { themeColor: '#FAF5EF' }
 
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${ebGaramond.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#0d0804] font-heebo">
-        <MotionProvider>
-          <PageViewTracker />
-          <ScrollProgressBar />
-          <GrainOverlay />
-          {/* <MagicalRibbon /> */}
-          <Nav />
-          <main className="flex-1 pt-20">{children}</main>
-          <Footer settings={settings} />
-          <WhatsAppFAB />
-          <AgentationWrapper />
-        </MotionProvider>
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
+    <html lang="he" dir="rtl">
+      <head>
+        <link rel="preload" href="/assets/img/logo-art.webp" as="image" />
+      </head>
+      <body>
+        <PageViewTracker />
+        {children}
+        <AgentationWrapper />
+        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       </body>
     </html>
   )

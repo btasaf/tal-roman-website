@@ -17,13 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/courses`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/sexacademy`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/articles`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/media`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/communities`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/personal-coaching`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/recommendations`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/accessibility`, changeFrequency: 'yearly', priority: 0.2 },
   ]
 
   // Course routes - no lastModified (we don't have updatedAt from Sanity)

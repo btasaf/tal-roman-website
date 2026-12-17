@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from '@/components/SanityImage'
+import Arrow from '@/components/site/Arrow'
 import { useCrmTracking } from '@/hooks/useCrmTracking'
 
 interface Props {
@@ -17,25 +18,18 @@ export default function ArticleGiftLink({ giftSlug, giftTitle, imgUrl, articleSl
   return (
     <Link
       href={`/gifts/${giftSlug}`}
-      className="group block p-3 hover:bg-cream/60 transition-colors"
+      className="ar-gift"
       onClick={() => track(`gift-cta-click/article/${articleSlug}/${giftSlug}`)}
     >
       {imgUrl && (
-        <div className="relative w-full h-24 rounded-lg overflow-hidden mb-2">
-          <Image
-            src={imgUrl}
-            alt={giftTitle}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-            sizes="224px"
-          />
-        </div>
+        <span className="img">
+          <Image src={imgUrl} alt="" fill sizes="(max-width: 980px) 45vw, 260px" />
+        </span>
       )}
-      <p className="text-sm font-bold text-ink leading-snug mb-1 group-hover:text-sienna transition-colors line-clamp-2">
-        {giftTitle}
-      </p>
-      <span className="text-xs font-semibold text-sienna group-hover:text-gold transition-colors">
-        קבל עכשיו ←
+      <span className="t">{giftTitle}</span>
+      <span className="go">
+        קבל עכשיו
+        <Arrow />
       </span>
     </Link>
   )

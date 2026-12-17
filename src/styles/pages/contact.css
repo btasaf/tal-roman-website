@@ -1,0 +1,7 @@
+/* contact – additions to the designer's .khero panel */
+.khero .kform .consent{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font:400 15px/1.5 var(--body);color:rgba(246,231,218,.72)}
+.khero .kform .consent input{width:17px;height:17px;margin-top:3px;flex:none;accent-color:#D2693C;cursor:pointer}
+.khero .kinfo a{color:inherit;text-decoration:underline;text-decoration-color:rgba(240,190,147,.45);text-underline-offset:3px;transition:color .3s}
+.khero .kinfo a:hover{color:#F0BE93}
+/* the contact page's footer has no logo disc (the panel already carries the watermark figure) */
+body:has(.khero) .ftr .big-logo{display:none}

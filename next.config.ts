@@ -11,16 +11,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
+      // The course catalogue moved to /sexacademy in the 2027 redesign (course pages stay at /courses/:slug)
+      { source: '/courses', destination: '/sexacademy', permanent: true },
+      // quiz-content.json (locked copy) targets this misspelled slug – the real course is what-woman-wants
+      { source: '/courses/what-women-want', destination: '/courses/what-woman-wants', permanent: true },
+
       // ── Legacy Wix URLs still indexed by Google / linked externally ──
       // Hebrew paths must be percent-encoded — Next matches the encoded URL.
       // סדנאות
-      { source: '/%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA', destination: '/courses', permanent: true },
+      { source: '/%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA', destination: '/sexacademy', permanent: true },
       // products/סדנת-טנטרה-פרטית-לזוגות
       { source: '/products/%D7%A1%D7%93%D7%A0%D7%AA-%D7%98%D7%A0%D7%98%D7%A8%D7%94-%D7%A4%D7%A8%D7%98%D7%99%D7%AA-%D7%9C%D7%96%D7%95%D7%92%D7%95%D7%AA', destination: '/courses/personal-tantra', permanent: true },
       // products/תהליך-ליווי-אישי-נשי
       { source: '/products/%D7%AA%D7%94%D7%9C%D7%99%D7%9A-%D7%9C%D7%99%D7%95%D7%95%D7%99-%D7%90%D7%99%D7%A9%D7%99-%D7%A0%D7%A9%D7%99', destination: '/personal-coaching', permanent: true },
       { source: '/products/talk-me-into-it', destination: '/courses/talk-me-into-it', permanent: true },
-      { source: '/products/:path*', destination: '/courses', permanent: true },
+      { source: '/products/:path*', destination: '/sexacademy', permanent: true },
 
       // Old Wix gift landing pages → current gifts
       // gifts/תשוקה-מתפרצת

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useCrmTracking } from '@/hooks/useCrmTracking'
-import { useOriginRipple } from '@/hooks/useOriginRipple'
+import Arrow, { Lbl } from '@/components/site/Arrow'
 
 interface GiftFormProps {
   tag?: string
@@ -19,7 +19,6 @@ export default function GiftForm({ tag, status, enrollToSchool, slug }: GiftForm
   const [errors, setErrors] = useState<Record<string, string>>({})
   const visitorIdRef = useRef<string | null>(null)
   const { track } = useCrmTracking()
-  const { rippleHandlers, ripple } = useOriginRipple()
 
   useEffect(() => {
     const KEY = 'crm_visitor_id'
@@ -88,83 +87,75 @@ export default function GiftForm({ tag, status, enrollToSchool, slug }: GiftForm
     }
   }
 
-  const inputBase =
-    'w-full bg-white border border-gold/30 rounded-xl px-4 py-3 text-right text-ink placeholder-mist focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors'
-  const labelBase = 'block text-sm font-semibold text-sand mb-1 text-right'
-
   if (state === 'success') {
     return (
-      <div className="text-center py-10 max-w-lg mx-auto" dir="rtl">
-        <div className="text-6xl mb-5">🎬</div>
-        <h3 className="text-2xl font-extrabold text-gold mb-3">ההדרכה מוכנה בשבילך!</h3>
+      <div className="lead-ok gft-ok" role="status">
+        <span className="hand">ההדרכה מוכנה בשבילך!</span>
         {giftLink ? (
           <>
             <a
+              className="btn red"
               href={giftLink}
               onClick={() => { if (slug) track(`watch-gift/${slug}`) }}
-              className="inline-block bg-brand text-white font-bold px-10 py-4 rounded-full text-lg shadow-lg shadow-brand/30 mb-5"
             >
-              לצפייה בהדרכה עכשיו ←
+              <Lbl>לצפייה בהדרכה עכשיו</Lbl>
+              <Arrow />
             </a>
-            <p className="text-sand text-base leading-relaxed">
-              פרטי הגישה נשלחים אליך למייל באופן אוטומטי, כדי שתוכל לחזור ולצפות מתי שנוח לך.
-            </p>
+            <p>פרטי הגישה נשלחים אליך למייל באופן אוטומטי, כדי שתוכל לחזור ולצפות מתי שנוח לך.</p>
           </>
         ) : (
-          <p className="text-sand text-lg leading-relaxed">
-            הפרטים נקלטו בהצלחה! פרטי הגישה להדרכה יישלחו אליך למייל.
-          </p>
+          <p>הפרטים נקלטו בהצלחה! פרטי הגישה להדרכה יישלחו אליך למייל.</p>
         )}
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5 max-w-lg mx-auto" dir="rtl">
-      <div>
-        <label htmlFor="gift-name" className={labelBase}>
-          שם מלא <span className="text-brand">*</span>
-        </label>
+    <form className="lead-form gft-form" onSubmit={handleSubmit} noValidate>
+      <label htmlFor="gift-name" className="full">
+        <span>
+          שם מלא <b aria-hidden="true">*</b>
+        </span>
         <input
           id="gift-name"
           name="name"
           type="text"
+          autoComplete="name"
           placeholder="הכניסו את שמכם"
-          className={inputBase}
+          required
           aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? 'gift-name-err' : undefined}
         />
-        {errors.name && <p className="text-brand text-xs mt-1 text-right">{errors.name}</p>}
-      </div>
+        {errors.name && <span id="gift-name-err" className="err">{errors.name}</span>}
+      </label>
 
-      <div>
-        <label htmlFor="gift-email" className={labelBase}>
-          כתובת מייל <span className="text-brand">*</span>
-        </label>
+      <label htmlFor="gift-email" className="full">
+        <span>
+          כתובת מייל <b aria-hidden="true">*</b>
+        </span>
         <input
           id="gift-email"
           name="email"
           type="email"
+          autoComplete="email"
           placeholder="your@email.com"
-          className={`${inputBase} text-left`}
           dir="ltr"
+          required
           aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'gift-email-err' : undefined}
         />
-        {errors.email && <p className="text-brand text-xs mt-1 text-right">{errors.email}</p>}
+        {errors.email && <span id="gift-email-err" className="err">{errors.email}</span>}
+      </label>
+
+      <div className="send full">
+        {state === 'error' && (
+          <p className="fail" role="alert">משהו השתבש. נסו שוב.</p>
+        )}
+        <button className="btn red" type="submit" disabled={state === 'submitting'}>
+          <Lbl>{state === 'submitting' ? 'שולח...' : 'שליחה'}</Lbl>
+          <Arrow />
+        </button>
       </div>
-
-      {state === 'error' && (
-        <p className="text-brand text-sm text-center">משהו השתבש. נסו שוב.</p>
-      )}
-
-      <button
-        type="submit"
-        disabled={state === 'submitting'}
-        className="relative overflow-hidden w-full bg-brand text-white font-bold py-4 rounded-full text-lg disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-brand/30"
-        {...rippleHandlers}
-      >
-        <span className="relative">{state === 'submitting' ? 'שולח...' : 'שליחה'}</span>
-        {ripple}
-      </button>
     </form>
   )
 }

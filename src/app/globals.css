@@ -1,35 +1,32 @@
-@import "tailwindcss";
+/*
+ * Tailwind without its preflight reset: the design system in src/styles/site.css owns the
+ * base styles, so the new pages render exactly like the designer's preview. Utilities stay
+ * available for layout glue on pages that need it.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-:root {
-  --background: #0d0804;
-  --foreground: #ffffff;
-}
+/* class names the design system uses for its own components – never turn them into utilities */
+@source not inline("ring shadow");
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-heebo: var(--font-heebo);
-  --font-garamond: var(--font-garamond);
-  --font-sans: var(--font-heebo);
+  /* design tokens, mirrored from site.css so utilities like text-forest / bg-paper work */
+  --color-paper: #FAF5EF;
+  --color-linen: #F3EAE1;
+  --color-sage-l: #E3E6DA;
+  --color-rose: #F1DAD6;
+  --color-forest: #2F4F3F;
+  --color-bordeaux: #6E2A35;
+  --color-red: #A3313D;
+  --color-gold: #CDB57E;
+  --color-ink: #2A3029;
+  --color-muted: #5D655C;
+  --font-display: Michal, "Frank Ruhl Libre", serif;
+  --font-body: Sprinter, "Heebo", sans-serif;
+  --font-hand: Hand, cursive;
 
-  /* Brand palette */
-  --color-gold: #e6c060;
-  --color-brand: #c97870;
-  --color-brand-dark: #a85a54;
-
-  /* Backgrounds */
-  --color-night: #0d0804;
-  --color-dusk: #1a0f08;
-  --color-cream: #fff2d4;
-
-  /* Text */
-  --color-ink: #303030;
-  --color-charcoal: #4f4f4f;
-  --color-sand: #d4b896;
-  --color-sienna: #b07830;
-  --color-mist: #6b6b6b;
-
-  /* Presale page palette */
+  /* presale landing page palette (campaign pages keep their own look) */
   --color-presale-bg: #f7efe5;
   --color-presale-card: #fffaf6;
   --color-presale-teal: #0f6b62;
@@ -42,71 +39,4 @@
   --color-presale-gray: #6a6a6a;
   --color-presale-gray-light: #9aa3ab;
   --color-presale-bubble: #f0f0f0;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-heebo), 'Heebo', sans-serif;
-}
-
-h1, h2, h3, h4 {
-  text-wrap: balance;
-}
-
-.text-gold-gradient {
-  background: linear-gradient(135deg, #e6c060 0%, #b07830 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: #e6c060;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Hide scrollbar on mobile carousel */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Bouncing arrow on recommendation cards */
-@keyframes dance-down {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(7px); }
-}
-.animate-dance {
-  animation: dance-down 0.75s ease-in-out infinite;
-}
-
-/* ── Grain overlay animation ── */
-@keyframes grain {
-  0%,100%{ transform: translate(0,0) }
-  10%    { transform: translate(-2%,-4%) }
-  20%    { transform: translate(3%, 2%) }
-  30%    { transform: translate(-1%, 5%) }
-  40%    { transform: translate(5%,-2%) }
-  50%    { transform: translate(-4%, 3%) }
-  60%    { transform: translate(2%, 5%) }
-  70%    { transform: translate(-5%,-1%) }
-  80%    { transform: translate(1%,-5%) }
-  90%    { transform: translate(-2%, 2%) }
-}
-.grain-svg {
-  animation: grain 0.6s steps(1) infinite;
-}
-
-/* ── Smooth scroll momentum (desktop only) ── */
-@media (pointer: fine) {
-  html { scroll-behavior: auto; } /* JS lerp takes over */
-}
-
-/* Prose RTL tweaks */
-.prose blockquote {
-  border-right: 4px solid var(--color-gold);
-  border-left: none;
-  padding-right: 1rem;
-  padding-left: 0;
 }

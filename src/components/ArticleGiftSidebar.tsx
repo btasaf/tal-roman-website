@@ -11,30 +11,29 @@ export default async function ArticleGiftSidebar({ articleSlug }: Props) {
   if (!gifts.length) return null
 
   return (
-    <aside className="w-full lg:w-44 flex-shrink-0 lg:sticky lg:top-28 lg:self-start" dir="rtl">
-      <div className="bg-white rounded-[24px] border border-gold/20 shadow-md overflow-hidden">
-        <div className="bg-gradient-to-l from-sienna/10 to-dusk/10 px-4 py-3 border-b border-gold/10">
-          <p className="text-xs text-mist tracking-widest mb-0.5">מתנה בשבילך</p>
-          <h3 className="text-base font-bold text-ink leading-snug">הדרכה חינמית מטל</h3>
-        </div>
+    <aside className="ar-gifts" aria-labelledby="ar-gifts-title">
+      <div className="ar-gifts-in">
+        <p className="eyebrow">מתנה בשבילך</p>
+        <h2 id="ar-gifts-title">הדרכה חינמית <span className="hand">מטל</span></h2>
 
-        <div className="divide-y divide-gold/10">
+        <ul>
           {gifts.slice(0, 2).map((gift) => {
             const imgUrl = gift.image
-              ? urlFor(gift.image as object).width(240).height(160).url()
+              ? urlFor(gift.image as object).width(480).height(320).url()
               : null
 
             return (
-              <ArticleGiftLink
-                key={gift.slug}
-                giftSlug={gift.slug}
-                giftTitle={gift.title}
-                imgUrl={imgUrl}
-                articleSlug={articleSlug}
-              />
+              <li key={gift.slug}>
+                <ArticleGiftLink
+                  giftSlug={gift.slug}
+                  giftTitle={gift.title}
+                  imgUrl={imgUrl}
+                  articleSlug={articleSlug}
+                />
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </aside>
   )

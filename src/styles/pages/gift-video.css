@@ -1,0 +1,116 @@
+/* /gift/[path]/[mode] – the personal gift video, then the thanks + next step.
+   Speaks the language of the designer's /thanks page (.ty2 / .ty-course). All classes are gv-*. */
+
+.gv{overflow:hidden}
+
+/* ── part 1: the gift ── */
+.gv-hero{position:relative;padding:clamp(36px,7vw,110px) 0 clamp(48px,6vw,80px);background:radial-gradient(60% 70% at 50% 0%,rgba(241,218,214,.85),rgba(241,218,214,0) 70%),linear-gradient(180deg,var(--linen) 0%,var(--paper) 100%)}
+.gv-stage{width:min(940px,100%);margin-inline:auto}
+
+.gv-player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--forest);isolation:isolate;box-shadow:0 0 0 8px var(--paper),0 0 0 9px rgba(163,49,61,.35),0 40px 70px -36px rgba(110,42,53,.6)}
+.gv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .3s}
+.gv-player iframe.off{opacity:0;pointer-events:none}
+
+/* poster and audio-only face share one warm look: Tal, under a bordeaux veil */
+.gv-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,26px);padding:24px;text-align:center;color:var(--paper);isolation:isolate}
+.gv-face>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.gv-face::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 50% 50%,rgba(110,42,53,.55),rgba(42,48,41,.82)),linear-gradient(180deg,rgba(110,42,53,.2),rgba(37,63,50,.6))}
+.gv-player:hover .gv-face>img.bg{transform:scale(1.08)}
+.gv-face h1,.gv-face .ttl{font:700 clamp(26px,3.6vw,48px)/1.1 var(--display);color:var(--paper);text-wrap:balance;text-shadow:0 2px 18px rgba(40,10,15,.45)}
+.gv-face .heart{width:28px;height:auto;filter:drop-shadow(0 4px 10px rgba(40,10,15,.4))}
+.gv-face .soon{font-size:14.5px;color:var(--gold)}
+
+.gv-acts{display:flex;gap:clamp(22px,4vw,44px);align-items:flex-start}
+.gv-pb{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--paper);font:400 15px/1.2 var(--body)}
+.gv-pb .core{position:relative;width:clamp(58px,7vw,78px);height:clamp(58px,7vw,78px);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,box-shadow .4s}
+.gv-pb .core svg{width:40%;height:40%}
+.gv-pb.play .core{background:var(--paper);color:var(--red)}
+.gv-pb.play .core svg{margin-inline-start:-8%;fill:currentColor}
+.gv-pb.play .core::before,.gv-pb.play .core::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--paper);animation:pulse 2.4s ease-out infinite}
+.gv-pb.play .core::after{animation-delay:1.2s}
+.gv-pb.listen .core{background:rgba(250,245,239,.12);box-shadow:inset 0 0 0 1.5px rgba(250,245,239,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gv-pb.listen .core svg{stroke:var(--paper);fill:none}
+.gv-pb:hover .core{transform:scale(1.08)}
+.gv-pb.play:hover .core{background:var(--red);color:var(--paper)}
+.gv-pb.listen:hover .core{background:rgba(250,245,239,.24)}
+.gv-pb span.l{opacity:.9}
+
+/* audio-only controls */
+.gv-wave{width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);border-radius:50%;display:grid;place-items:center;background:rgba(250,245,239,.12);box-shadow:inset 0 0 0 1.5px rgba(205,181,126,.6)}
+.gv-wave svg{width:44%;height:44%;stroke:var(--gold);fill:none}
+.gv-wave.on{animation:gvBreath 2.4s ease-in-out infinite}
+@keyframes gvBreath{50%{transform:scale(1.08);box-shadow:inset 0 0 0 1.5px rgba(205,181,126,.9),0 0 0 10px rgba(205,181,126,.12)}}
+.gv-face .state{font-size:14.5px;color:var(--gold);margin-top:-8px}
+.gv-ctrl{display:flex;align-items:center;gap:16px}
+.gv-ctrl button{border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;color:var(--paper);transition:background .35s,transform .4s var(--ease)}
+.gv-ctrl .sk{width:48px;height:48px;background:rgba(250,245,239,.12)}
+.gv-ctrl .sk svg{width:28px;height:28px;fill:currentColor}
+.gv-ctrl .sk:hover{background:rgba(250,245,239,.24)}
+.gv-ctrl .pp{width:64px;height:64px;background:var(--red);box-shadow:0 10px 24px -10px rgba(40,10,15,.6)}
+.gv-ctrl .pp svg{width:28px;height:28px;fill:currentColor}
+.gv-ctrl .pp:hover{background:var(--bordeaux);transform:scale(1.06)}
+
+/* under the player */
+.gv-cap{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.gv-cap .say{font:300 clamp(20px,1.8vw,26px)/1.4 var(--display);color:var(--forest);max-width:640px}
+.gv-toggle{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(47,79,63,.35);cursor:pointer;font:900 15px/1.2 var(--body);color:var(--forest);transition:background .35s,color .35s,box-shadow .35s}
+.gv-toggle svg{width:18px;height:18px}
+.gv-toggle:hover{background:var(--forest);color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--forest)}
+.gv-cap .mail{font-size:15px;color:var(--muted)}
+
+/* separator – the ty2 hairline with a heart in the middle */
+.gv-sep{display:flex;align-items:center;gap:18px;width:min(520px,80%);margin:0 auto}
+.gv-sep::before,.gv-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(163,49,61,.7))}
+.gv-sep::after{transform:scaleX(-1)}
+.gv-sep img{width:26px;height:auto;animation:tyBeat 2.4s ease-in-out infinite}
+
+/* ── part 2: thanks + next step ── */
+.gv-ty{padding:clamp(48px,6vw,80px) 0 clamp(80px,9vw,130px)}
+.gv-ty .wrap{max-width:860px}
+.gv-bridge{text-align:center;display:grid;gap:12px;max-width:700px;margin-inline:auto}
+.gv-bridge p{font-size:clamp(17px,1.3vw,19px);line-height:1.65;color:var(--muted)}
+.gv-bridge p:first-child{font:700 clamp(28px,2.8vw,40px)/1.15 var(--display);color:var(--forest);margin-bottom:6px;text-wrap:balance}
+.gv-bridge p:last-child{font:300 clamp(22px,2vw,28px)/1.35 var(--display);color:var(--bordeaux);margin-top:6px}
+
+.gv-taste{position:relative;margin:clamp(30px,4vw,48px) auto 0;max-width:760px;padding:26px clamp(16px,3vw,48px);text-align:center;font:400 clamp(18px,1.5vw,21px)/1.55 var(--body);color:var(--ink);isolation:isolate}
+.gv-taste::before{content:"";position:absolute;inset:-10px -20px;border-radius:50%;background:radial-gradient(closest-side,rgba(241,218,214,.95),rgba(241,218,214,0));z-index:-1}
+.gv-taste b{display:block;font:700 clamp(22px,2vw,30px)/1.3 var(--display);color:var(--bordeaux);margin-bottom:8px}
+
+.gv-ty .ty-course{margin-top:clamp(30px,4vw,48px)}
+.gv-rec{display:flex;gap:22px;align-items:flex-start}
+.gv-rec .ty-cimg{margin-top:4px}
+.gv-rec p{font-size:clamp(17px,1.3vw,19px);line-height:1.7;color:var(--ink)}
+.gv-go{display:flex;justify-content:center;margin-top:30px;padding-top:28px;border-top:1px solid rgba(110,42,53,.15)}
+.gv-go .btn{border-radius:999px;font-size:18px;padding:19px 38px;min-width:min(360px,100%);justify-content:center}
+
+.gv-soft{margin-top:30px;padding:24px 26px;background:var(--linen);border-radius:18px;text-align:center}
+.gv-soft p{font:300 clamp(19px,1.6vw,23px)/1.35 var(--display);color:var(--bordeaux);margin-bottom:16px}
+.gv-soft ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gv-soft a{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(163,49,61,.3);font:900 15px/1.2 var(--body);color:var(--forest);transition:background .35s,color .35s,box-shadow .35s,transform .4s var(--ease)}
+.gv-soft a img{width:14px;height:16px}
+.gv-soft a:hover{background:var(--rose);color:var(--bordeaux);box-shadow:inset 0 0 0 1.5px var(--red);transform:translateY(-2px)}
+
+.gv-404{min-height:50svh;display:grid;place-items:center;font:700 clamp(28px,3vw,40px)/1.2 var(--display);color:var(--forest)}
+
+@media (max-width:980px){
+  .gv-hero{padding:22px 0 44px}
+  .gv-player{border-radius:14px;box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(163,49,61,.35),0 24px 40px -26px rgba(110,42,53,.6)}
+  .gv-face{gap:10px;padding:14px}
+  .gv-face h1,.gv-face .ttl{font-size:clamp(20px,6vw,26px)}
+  .gv-face .heart{display:none}
+  .gv-pb{font-size:13.5px;gap:6px}
+  .gv-pb .core{width:54px;height:54px}
+  .gv-wave{display:none}
+  .gv-face .state{margin-top:0}
+  .gv-ctrl{gap:12px}
+  .gv-ctrl .sk{width:40px;height:40px}
+  .gv-ctrl .sk svg{width:24px;height:24px}
+  .gv-ctrl .pp{width:52px;height:52px}
+  .gv-cap{margin-top:26px}
+  .gv-rec{flex-direction:column;align-items:center;text-align:center;gap:16px}
+  .gv-go .btn{width:100%}
+  .gv-soft{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gv-pb.play .core::before,.gv-pb.play .core::after,.gv-wave.on,.gv-sep img{animation:none}
+}
