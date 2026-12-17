@@ -272,14 +272,27 @@ export default function SiteEffects() {
       cleanups.push(() => cancelAnimationFrame(raf))
     }
 
+    // The pinned gift stage is empty at its top (the box is still closed), so
+    // anchors to it land where the offer card is fully revealed (p ≈ .78, reveal complete).
+    const anchorTarget = (el: HTMLElement): HTMLElement | number => {
+      if (el.classList.contains('gift-stage') && !matchMedia('(max-width:980px)').matches) {
+        const top = el.getBoundingClientRect().top + scrollY
+        return top + 0.78 * (el.offsetHeight - innerHeight)
+      }
+      return el
+    }
+
     // smooth anchor scrolling
     $$<HTMLAnchorElement>('a[href^="#"]').forEach(a =>
       a.addEventListener('click', e => {
         const t = a.getAttribute('href')!
         const l = lenis()
-        if (l && t.length > 1 && $(t)) {
+        const el = t.length > 1 ? $(t) : null
+        if (l && el) {
           e.preventDefault()
-          l.scrollTo(t, { offset: -90 })
+          const target = anchorTarget(el)
+          if (typeof target === 'number') l.scrollTo(target, { duration: 2 })
+          else l.scrollTo(target, { offset: -90 })
         }
       }, sig),
     )
@@ -289,7 +302,11 @@ export default function SiteEffects() {
         const el = document.getElementById(decodeURIComponent(location.hash.slice(1)))
         if (!el) return
         const l = lenis()
-        if (l) l.scrollTo(el, { offset: -90, immediate: true })
+        const target = anchorTarget(el)
+        if (l) {
+          if (typeof target === 'number') l.scrollTo(target, { immediate: true })
+          else l.scrollTo(target, { offset: -90, immediate: true })
+        } else if (typeof target === 'number') scrollTo(0, target)
         else el.scrollIntoView()
       }, 60)
     }
