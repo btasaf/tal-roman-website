@@ -1,0 +1,7 @@
+/* Small additions on top of the designer's site.css (kept separate so site.css stays as delivered) */
+
+/* mobile: footer links get a comfortable tap height (≥40px) without changing how they look */
+@media (max-width:980px){
+  .ftr .top ul a{display:inline-block;padding-block:8px}
+  .ftr .bottom a{display:inline-block;padding:12px 4px}
+}

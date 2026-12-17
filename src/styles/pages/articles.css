@@ -62,3 +62,6 @@
   .feat .sx-card .body{padding:26px 24px 30px}
   .sx-card .body{padding:24px 24px 28px}
 }
+
+/* tablet: two columns instead of one tall stack */
+@media (min-width:600px) and (max-width:980px){.sx-grid{grid-template-columns:repeat(2,1fr);gap:32px 24px}}

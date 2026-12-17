@@ -12,6 +12,15 @@ export default function Header() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  // ≤980 the nav is the full-screen menu: while closed it is invisible, so take it out of tab order
+  const [mobile, setMobile] = useState(false)
+  useEffect(() => {
+    const mq = matchMedia('(max-width:980px)')
+    const on = () => setMobile(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 10)
@@ -49,7 +58,7 @@ export default function Header() {
   return (
     <header className={`hdr${scrolled ? ' scrolled' : ''}`}>
       <div className="bar">
-        <nav className="nav" aria-label="ניווט ראשי">
+        <nav className="nav" aria-label="ניווט ראשי" id="site-nav" inert={mobile && !open}>
           <div className="side side-r">{NAV_RIGHT.map(item)}</div>
           <div className="side side-l">{NAV_LEFT.map(item)}</div>
         </nav>
@@ -72,7 +81,7 @@ export default function Header() {
         <a className="btn hdr-cta" href={pathname === '/' ? '#gift' : GIFT_ANCHOR}>
           <Lbl>למתנה מיוחדת ממני</Lbl>
         </a>
-        <button className="burger" aria-label="תפריט" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <button className="burger" aria-label="תפריט" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(o => !o)}>
           <span></span>
           <span></span>
           <span></span>

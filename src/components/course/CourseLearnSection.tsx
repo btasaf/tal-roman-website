@@ -1,3 +1,6 @@
+// Sanity items sometimes start with their own bullet (✨, •, -). The heart is the marker here.
+const stripBullet = (t: string) => t.replace(/^[\s\p{Extended_Pictographic}\uFE0F\u2022\-–*]+/u, '')
+
 interface Props {
   items: string[]
   title?: string
@@ -19,7 +22,7 @@ export default function CourseLearnSection({ items, title = 'מה נלמד', han
         <div className="ty-course crs-card rv d1">
           <ul className="ty-list">
             {items.map((item, i) => (
-              <li key={i}>{item}</li>
+              <li key={i}>{stripBullet(item)}</li>
             ))}
           </ul>
         </div>

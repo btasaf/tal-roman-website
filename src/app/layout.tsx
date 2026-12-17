@@ -5,6 +5,7 @@ import PageViewTracker from '@/components/PageViewTracker'
 import AgentationWrapper from '@/components/AgentationWrapper'
 import './globals.css'
 import '@/styles/site.css'
+import '@/styles/site-extra.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await fetchSiteSettings().catch(() => null)
