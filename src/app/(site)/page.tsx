@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/assets/img/hero-1.webp'] },
 }
 
+// Homepage press carousel: clean photo + outlet logo + headline (rendered twice for the loop)
+const PRESS = [
+  { img: '/assets/img/media-1.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'כתבה על הסדנה "סודות הטנטרה" באתר', title: 'גברים ונשים זקוקים לריפוי' },
+  { img: '/assets/img/media-2.webp', logo: 'keshet12', logoAlt: 'קשת 12', upper: 'מיניות לצעירים בתכנית NEXT', title: 'הצעירים לא יודעים הרבה היום' },
+  { img: '/assets/img/media-3.webp', logo: 'chicklist', logoAlt: 'Chick List', upper: 'כתבה על הסדנה "מתחברות למקור" בבלוג', title: 'ריטריט נשי – מעגל מכשפות טובות' },
+  { img: '/assets/img/media-4.webp', logo: 'kan11', logoAlt: 'כאן 11', upper: 'כתבה על חינוך מיני בתכנית ערב', title: 'חינוך מיני במאה ה-21' },
+  { img: '/assets/img/media-5.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'בלוג וידאו בנושא מיניות זוגית', title: 'שניים לעונג' },
+  { img: '/assets/img/media-6.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'ראיון באולפן', title: 'ראיון באולפן ynet LIVE' },
+  { img: '/assets/img/media-7.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'כתבה על הסדנה "מתחברות למקור" באתר', title: 'לפשוט את השנאה העצמית' },
+  { img: '/assets/img/media-8.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'בלוג וידאו בנושא מיניות', title: '8 אורגזמות שכל אישה יכולה לחוות' },
+]
+
 export default function HomePage() {
   return (
     <main id="main">
@@ -55,54 +67,20 @@ export default function HomePage() {
       <section className="media" id="after-hero" aria-label="בתקשורת">
         <div className="marquee arc" data-dir="1">
           <div className="track">
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-1.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-2.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-3.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-4.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-5.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-6.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-7.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" href="/media">
-              <img src="/assets/img/media-8.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-1.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-2.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-3.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-4.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-5.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-6.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-7.webp" alt="" decoding="async" />
-            </Link>
-            <Link className="item" aria-hidden="true" tabIndex={-1} href="/media">
-              <img src="/assets/img/media-8.webp" alt="" decoding="async" />
-            </Link>
+            {[...PRESS, ...PRESS].map((p, i) => (
+              <div key={i} className="item" aria-hidden={i >= PRESS.length || undefined}>
+                <span className="pc-img">
+                  <img src={p.img} alt="" decoding="async" />
+                  <span className="press-logo">
+                    <img src={`/assets/img/logos/${p.logo}.webp`} alt={i >= PRESS.length ? '' : p.logoAlt} />
+                  </span>
+                </span>
+                <span className="pc-body">
+                  <small>{p.upper}</small>
+                  <b>{p.title}</b>
+                </span>
+              </div>
+            ))}
           </div>
         </div>
         <div className="wrap logos rv" aria-label="הופעות בתקשורת">
@@ -483,192 +461,56 @@ export default function HomePage() {
               <path d="M128 22h52" stroke="#A3313D" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="videos">
-            <button className="vid rv d1" type="button" aria-label="צפייה בהמלצה">
-              <img data-fx="0.49" data-fy="0.327" src="/assets/img/side-8.webp" alt="" loading="lazy" />
-              <span className="play">
-                <svg className="ringtxt" viewBox="0 0 100 100" aria-hidden="true">
-                  <g className="ringchars" fontSize="9.5" fill="#FAF5EF" dominantBaseline="middle">
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(0.00 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-10.29 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-20.57 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-30.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-41.14 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-51.43 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-72.00 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-92.57 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-102.86 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-113.14 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-123.43 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-133.71 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-144.00 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-164.57 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-185.14 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-195.43 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-205.71 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-216.00 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-226.29 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-236.57 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-257.14 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-277.71 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-288.00 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-298.29 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-308.57 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-318.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-329.14 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-349.71 50 50)">•</text>
-                  </g>
-                </svg>
-                <span className="core">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6 4l14 8-14 8z" />
-                  </svg>
+          <div className="videos quotes">
+            <div className="vid txt sc rv d1">
+              <span className="hw hw1" aria-hidden="true"></span><span className="hw hw2" aria-hidden="true"></span><span className="hw hw3" aria-hidden="true"></span><span className="hw hw4" aria-hidden="true"></span>
+              <span className="tq">
+                <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
+                <span className="sc-photo is-vid" role="button" tabIndex={0} aria-label="לצפייה בעינב מספרת" data-video="/assets/video/tst-einav.mp4">
+                  <img src="/assets/img/tst-einav.webp" alt="עינב" loading="lazy" />
+                  <span className="ph-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" /></svg></span>
                 </span>
-              </span>
-              <span className="who">
-                שם הממליץ/ה
-                <small>המלצה בווידאו</small>
-              </span>
-            </button>
-            <button className="vid rv d2" type="button" aria-label="צפייה בהמלצה">
-              <img data-fx="0.5" data-fy="0.207" src="/assets/img/v-2.webp" alt="" loading="lazy" />
-              <span className="play">
-                <svg className="ringtxt" viewBox="0 0 100 100" aria-hidden="true">
-                  <g className="ringchars" fontSize="9.5" fill="#FAF5EF" dominantBaseline="middle">
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(0.00 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-10.29 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-20.57 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-30.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-41.14 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-51.43 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-72.00 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-92.57 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-102.86 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-113.14 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-123.43 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-133.71 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-144.00 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-164.57 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-185.14 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-195.43 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-205.71 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-216.00 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-226.29 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-236.57 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-257.14 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-277.71 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-288.00 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-298.29 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-308.57 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-318.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-329.14 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-349.71 50 50)">•</text>
-                  </g>
-                </svg>
-                <span className="core">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6 4l14 8-14 8z" />
-                  </svg>
+                <span className="sc-body">
+                  <span className="sc-mark" aria-hidden="true">”</span>
+                  <span className="sc-quote"><b>זה נראה לי אחד הדברים הכי מדהימים שיכולתי לעשות בשביל עצמי.</b> באתי מתוך קשיים עם בן הזוג, ואחרי הרבה תרגולים מהקורס, וגם אחרי ששיתפתי אותו בתהליך, הצלחנו לשחרר, ליהנות, לשחק ולחוות בלי לחץ להגיע לשום מקום. שווה כל רגע.</span>
+                  <span className="sc-who"><b>עינב</b><small>משתתפת בקורס לנשים</small></span>
                 </span>
+                <span className="sc-home" aria-hidden="true"></span>
               </span>
-              <span className="who">
-                שם הממליץ/ה
-                <small>המלצה בווידאו</small>
-              </span>
-            </button>
-            <button className="vid rv d3" type="button" aria-label="צפייה בהמלצה">
-              <img data-fx="0.499" data-fy="0.148" src="/assets/img/v-3.webp" alt="" loading="lazy" />
-              <span className="play">
-                <svg className="ringtxt" viewBox="0 0 100 100" aria-hidden="true">
-                  <g className="ringchars" fontSize="9.5" fill="#FAF5EF" dominantBaseline="middle">
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(0.00 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-10.29 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-20.57 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-30.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-41.14 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-51.43 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-72.00 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-92.57 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-102.86 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-113.14 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-123.43 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-133.71 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-144.00 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-164.57 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-185.14 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-195.43 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-205.71 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-216.00 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-226.29 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-236.57 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-257.14 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-277.71 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-288.00 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-298.29 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-308.57 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-318.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-329.14 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-349.71 50 50)">•</text>
-                  </g>
-                </svg>
-                <span className="core">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6 4l14 8-14 8z" />
-                  </svg>
+            </div>
+            <div className="vid txt sc rv d2">
+              <span className="hw hw1" aria-hidden="true"></span><span className="hw hw2" aria-hidden="true"></span><span className="hw hw3" aria-hidden="true"></span><span className="hw hw4" aria-hidden="true"></span>
+              <span className="tq">
+                <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
+                <span className="sc-photo">
+                  <img src="/assets/img/tst-david.webp" alt="דוד כהן" loading="lazy" />
                 </span>
-              </span>
-              <span className="who">
-                שם הממליץ/ה
-                <small>המלצה בווידאו</small>
-              </span>
-            </button>
-            <button className="vid rv d4" type="button" aria-label="צפייה בהמלצה">
-              <img data-fx="0.247" data-fy="0.232" src="/assets/img/side-1.webp" alt="" loading="lazy" />
-              <span className="play">
-                <svg className="ringtxt" viewBox="0 0 100 100" aria-hidden="true">
-                  <g className="ringchars" fontSize="9.5" fill="#FAF5EF" dominantBaseline="middle">
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(0.00 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-10.29 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-20.57 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-30.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-41.14 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-51.43 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-72.00 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-92.57 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-102.86 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-113.14 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-123.43 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-133.71 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-144.00 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-164.57 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-185.14 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-195.43 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-205.71 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-216.00 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-226.29 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-236.57 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-257.14 50 50)">•</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-277.71 50 50)">ל</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-288.00 50 50)">צ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-298.29 50 50)">פ</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-308.57 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-318.86 50 50)">י</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-329.14 50 50)">ה</text>
-                    <text x="50" y="8" textAnchor="middle" transform="rotate(-349.71 50 50)">•</text>
-                  </g>
-                </svg>
-                <span className="core">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6 4l14 8-14 8z" />
-                  </svg>
+                <span className="sc-body">
+                  <span className="sc-mark" aria-hidden="true">”</span>
+                  <span className="sc-quote"><b>היכולת שלך להעביר חומר טעון רגשית, שבחלק מהחברה הוא טאבו, ברגישות ובהקשבה.</b> שיתפת אותנו בטיפים יוצאים מן הכלל, בהדגמות, בחוויות אישיות, וגם בצידה לדרך, איך להתקדם הלאה.</span>
+                  <span className="sc-who"><b>דוד כהן</b><small>מה נשים באמת רוצות במיטה</small></span>
                 </span>
+                <span className="sc-home" aria-hidden="true"></span>
               </span>
-              <span className="who">
-                שם הממליץ/ה
-                <small>המלצה בווידאו</small>
+            </div>
+            <div className="vid txt sc rv d3">
+              <span className="hw hw1" aria-hidden="true"></span><span className="hw hw2" aria-hidden="true"></span><span className="hw hw3" aria-hidden="true"></span><span className="hw hw4" aria-hidden="true"></span>
+              <span className="tq">
+                <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
+                <span className="sc-photo is-vid" role="button" tabIndex={0} aria-label="לצפייה בשרית וגדי מספרים" data-yt="00RhAk681MI">
+                  <img src="/assets/img/tst-sarit-gadi.webp" alt="שרית וגדי פלאצ׳י" loading="lazy" />
+                  <span className="ph-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" /></svg></span>
+                </span>
+                <span className="sc-body">
+                  <span className="sc-mark" aria-hidden="true">”</span>
+                  <span className="sc-quote">סדנה נהדרת, מקצועית ואיכותית, ומאוד נהנינו. <b>זה העמיק את הקשר בינינו.</b></span>
+                  <span className="sc-who"><b>שרית וגדי פלאצ׳י</b><small>סדנה זוגית</small></span>
+                </span>
+                <span className="sc-home" aria-hidden="true"></span>
               </span>
-            </button>
+            </div>
           </div>
+          <a className="tq-more" href="/recommendations">מה עוד אנשים מספרים</a>
         </div>
       </section>
       <div className="seam s1" aria-hidden="true">

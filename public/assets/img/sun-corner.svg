@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720">
+<defs>
+<radialGradient id="ray" cx="1000" cy="0" r="760" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFE9B8"/><stop offset=".3" stop-color="#F9C45E" stop-opacity=".85"/><stop offset=".7" stop-color="#F4B064" stop-opacity=".3"/><stop offset="1" stop-color="#F6D3A4" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glow" cx="1000" cy="0" r="640" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFE3A6"/><stop offset=".3" stop-color="#FBCB7A" stop-opacity=".55"/><stop offset=".65" stop-color="#FBD9A8" stop-opacity=".18"/><stop offset="1" stop-color="#FBE3C2" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sun" cx="960" cy="40" r="150" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFF8EA"/><stop offset=".55" stop-color="#FDD27F"/><stop offset="1" stop-color="#F5A847"/>
+</radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<circle cx="1000" cy="0" r="640" fill="url(#glow)"/>
+<g fill="url(#ray)" filter="url(#soft)"><path d="M965.4,166.8 L898.4,722.9 L987.2,169.9Z"/><path d="M938.4,158.8 L780.5,696.2 L959.4,165.4Z"/><path d="M913.0,146.5 L668.6,650.4 L932.6,156.5Z"/><path d="M890.0,130.1 L565.8,586.8 L907.7,143.2Z"/><path d="M870.1,110.2 L474.9,507.1 L885.4,126.0Z"/><path d="M853.7,87.2 L398.4,413.5 L866.1,105.4Z"/><path d="M841.3,61.9 L338.4,308.5 L850.6,81.8Z"/><path d="M833.2,34.8 L296.5,195.1 L839.1,56.0Z"/><path d="M829.8,6.8 L274.0,76.3 L832.1,28.7Z"/></g>
+<circle cx="1000" cy="0" r="190" fill="#FFE2A0" opacity=".75" filter="url(#halo)"/>
+<circle cx="1000" cy="0" r="150" fill="url(#sun)"/>
+</svg>

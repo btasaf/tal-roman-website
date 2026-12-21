@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'צרו קשר',
   description: DESC,
   alternates: { canonical: 'https://www.talroman.com/contact' },
-  openGraph: { title: 'צרו קשר | טל רומן', description: DESC, url: 'https://www.talroman.com/contact', locale: 'he_IL', type: 'website', images: ['/assets/img/soft-laugh2.webp'] },
+  openGraph: { title: 'צרו קשר | טל רומן', description: DESC, url: 'https://www.talroman.com/contact', locale: 'he_IL', type: 'website', images: ['/assets/img/tal-blazer.webp'] },
 }
 
 export default async function ContactPage() {
@@ -28,7 +28,7 @@ export default async function ContactPage() {
           </span>
           <div className="kphoto">
             <span className="glow2" aria-hidden="true"></span>
-            <img className="cut" src="/assets/img/soft-laugh2.webp" alt="טל רומן" fetchPriority="high" />
+            <img className="cut" src="/assets/img/tal-blazer.webp" alt="טל רומן" fetchPriority="high" />
           </div>
           <div className="kcopy">
             <h1 className="h-xl" data-split="">

@@ -839,6 +839,16 @@ html.lenis,html.lenis body{height:auto}
 .marquee.arc .item{width:320px;transform-origin:center center;box-shadow:0 30px 50px -30px rgba(110,42,53,.55)}
 .marquee.arc .item.front{box-shadow:0 0 0 2px rgba(200,96,58,.55),0 40px 70px -30px rgba(110,42,53,.8)}
 .marquee.arc .item.front img{filter:none}
+/* press carousel: full cards like the media page – photo (type pill + outlet logo), label, headline, link */
+.marquee.arc .item{position:relative;width:360px;aspect-ratio:3/2;display:flex;flex-direction:column;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(47,79,63,.08),0 30px 50px -30px rgba(110,42,53,.55)}
+.marquee.arc .item .pc-img{position:relative;display:block;flex:1;min-height:0;overflow:hidden}
+.marquee.arc .item .pc-img>img{width:100%;height:100%;object-fit:cover}
+.marquee.arc .item .press-logo{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;background:#fff;border-radius:2px;padding:6px 9px;display:flex;align-items:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+.marquee.arc .item .press-logo img{width:auto;height:22px;object-fit:contain;filter:none;transform:none}
+.marquee.arc .item .pc-body{display:flex;flex-direction:column;gap:4px;padding:10px 14px 12px;text-align:start}
+.marquee.arc .item .pc-body small{font:400 13px/1.35 var(--body);color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marquee.arc .item .pc-body b{font:700 19px/1.2 var(--display);color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.marquee.arc .item{width:260px}.marquee.arc .item .pc-body b{font-size:16px}.marquee.arc .item .pc-body{padding:10px 12px}.marquee.arc .item .press-logo img{height:17px}}
 
 /* mobile header + hero fit one screen */
 @media (max-width:980px){
@@ -1956,3 +1966,211 @@ img.pop{position:absolute!important;left:50%;top:50%;width:var(--pw,122%)!import
   .hdr .bar::after{content:"";display:block;transform:none;border:0;left:auto;position:absolute;right:max(20px,calc(100vw * 30 / 1600));top:50%;translate:0 -50%;width:156px;height:41px;background:url(/assets/img/hdr-orn.svg) center/contain no-repeat;pointer-events:none;z-index:3}
   .hdr.scrolled .bar::after{translate:0 calc(-50% + 6px)}
 }
+
+/* Tal 20.12 – the heart-and-swirls header ornament gives way to a glowing sun rising from the top corner
+   (big behind the home hero, a small corner glow on every other page) */
+@media (min-width:1280px){
+  .hdr .bar::after{right:0;top:0;translate:none;width:200px;height:144px;background:url(/assets/img/sun-corner.svg) right top/contain no-repeat;opacity:.4;z-index:0}
+  .hdr.scrolled .bar::after{translate:none;opacity:.25}
+  body:has(.hero2) .hdr .bar::after{display:none}
+}
+.hero.hero2::before{content:"";position:absolute;top:0;right:0;width:min(36vw,560px);aspect-ratio:1000/720;background:url(/assets/img/sun-corner.svg) right top/contain no-repeat;opacity:.42;pointer-events:none;z-index:0}
+.hero.hero2 .hero-in{position:relative;z-index:1}
+@media (max-width:980px){.hero.hero2::before{width:52vw;opacity:.35}}
+
+/* Tal 20.12 – warmer sunlight around the "בכל כך הרבה דרכים" circle: a wider golden halo, glowing rays and a brighter rim */
+.sun-core .blob{background:radial-gradient(circle,rgba(255,214,130,.62),rgba(248,190,110,.32) 38%,rgba(240,170,120,.12) 58%,transparent 72%)!important;inset:-40%!important}
+.sun-core .rays{filter:drop-shadow(0 0 6px rgba(255,196,96,.9)) drop-shadow(0 0 16px rgba(250,180,90,.5))}
+.sun-core .photo{box-shadow:0 0 0 6px rgba(250,206,120,.5),0 0 50px 22px rgba(255,205,115,.55),0 0 120px 50px rgba(248,185,100,.3),0 30px 60px -30px rgba(110,42,53,.5)}
+.sun li::after{filter:drop-shadow(0 0 4px rgba(255,196,96,.95)) drop-shadow(0 0 10px rgba(250,180,90,.6))}
+/* Tal 20.12 – YouTube couple testimonials play in a landscape box */
+.modal .slot{position:absolute;inset:0}
+.modal.wide .box{width:min(960px,100%);aspect-ratio:16/9;padding:0}
+/* Tal 20.12 – inline phone playback; landscape couple clips sit letterboxed like a real phone */
+.vid.land{background:#0E0A0B}
+.vid.land img{object-fit:contain;background:#0E0A0B}
+.vid.land:hover img{transform:scale(1.03)}
+.vid .screen{position:absolute;top:0;left:0;right:0;bottom:0;width:100%!important;height:100%!important;margin:0!important;translate:none!important;transform:none!important;z-index:5;border-radius:29px;overflow:hidden;background:#0E0A0B;display:grid;place-items:center;cursor:default}
+.vid .screen iframe,.vid .screen video{width:100%;height:100%;border:0;object-fit:contain;background:#0E0A0B}
+.vid .screen .vx{position:absolute;top:34px;inset-inline-end:12px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(250,245,239,.9);color:var(--bordeaux);font:400 20px/1 var(--body);cursor:pointer}
+.vid.playing::after,.vid.playing .play,.vid.playing .who{opacity:0}
+@media (max-width:980px){.vid .screen{border-radius:20px}.vid .screen .vx{top:24px}}
+/* Tal 20.12 – three testimonials (couple video · man in writing · woman video) */
+.videos{grid-template-columns:repeat(3,1fr);max-width:900px;margin-inline:auto;gap:clamp(18px,3vw,44px)}
+.vid.txt{cursor:default;background:#ECE5DD}
+.vid.txt:hover img{transform:none;filter:none}
+.vid.txt::after{background:linear-gradient(0deg,rgba(47,22,28,.78),transparent 26%)}
+@media (max-width:980px){.videos{grid-template-columns:repeat(3,1fr);gap:10px}}
+/* Tal 20.12 – written testimonial on a phone screen: face, quote, stars */
+.vid.txt{background:#F6EFE7}
+.vid.txt::after{background:linear-gradient(0deg,rgba(47,22,28,.8),transparent 24%);border-radius:29px}
+.vid.txt .tq{position:absolute;inset:0;border-radius:29px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:10px;padding:48px 20px 90px;background:radial-gradient(circle at 50% 18%,rgba(250,210,140,.45),transparent 60%),#F6EFE7;text-align:center}
+.vid.txt .tq-face{width:46%!important;height:auto!important;padding:0!important;background:none!important;aspect-ratio:1;border-radius:50%!important;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(227,154,76,.55),0 12px 26px -10px rgba(110,42,53,.5);transform:none!important;filter:none!important;flex:none}
+.vid.txt .tq-mark{font:700 54px/.6 var(--display);color:var(--red);opacity:.5;margin-top:8px;height:22px}
+.vid.txt .tq-text{font:400 clamp(14px,1.15vw,16.5px)/1.5 var(--body);color:var(--forest)}
+.vid.txt .tq-stars{color:#E39A4C;letter-spacing:3px;font-size:14px}
+@media (max-width:980px){.vid.txt .tq{border-radius:20px;padding:28px 8px 58px;gap:6px}.vid.txt .tq-text{font-size:10.5px;line-height:1.4}.vid.txt .tq-mark{font-size:34px;height:12px}.vid.txt .tq-stars{font-size:9px}.vid.txt::after{border-radius:20px}}
+/* Tal 20.12 – home testimonials per the locked brief: face · one bold line · quote · name + context; video only as a quiet link */
+.videos.quotes .vid.txt .tq{padding:42px 18px 84px;gap:8px;justify-content:flex-start}
+.videos.quotes .tq-face{width:38%!important}
+.videos.quotes .tq-mark{margin-top:2px}
+.videos.quotes .tq-text{font:400 clamp(13.5px,1.05vw,15px)/1.5 var(--body);color:#5B6B63}
+.videos.quotes .tq-bold{display:block;font:700 clamp(16px,1.3vw,19px)/1.35 var(--display);color:var(--forest);margin-bottom:6px}
+.videos.quotes .tq-rest+.tq-bold{margin:6px 0 0}
+.videos.quotes .tq-watch{margin-top:auto;font:600 13.5px/1 var(--body);color:var(--red);cursor:pointer;padding:8px 12px;border-radius:40px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(163,49,61,.18)}
+.videos.quotes .tq-watch:hover{background:#fff}
+.videos.quotes .vid{cursor:default}
+.tq-more{display:block;width:max-content;margin:34px auto 0;font:600 17px/1.4 var(--body);color:var(--forest);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(163,49,61,.45)}
+.tq-more:hover{color:var(--red)}
+@media (max-width:980px){
+  .videos.quotes{grid-template-columns:1fr;max-width:340px;gap:26px}
+  .videos.quotes .vid{aspect-ratio:9/15}
+  .videos.quotes .vid:nth-child(even){margin-top:0}
+  .videos.quotes .vid.txt .tq{padding:34px 18px 70px}
+  .videos.quotes .tq-text{font-size:15px}.videos.quotes .tq-bold{font-size:18px}
+  .videos.quotes .tq-mark{font-size:44px;height:16px}
+}
+/* Tal 20.12 – testimonials as real phone screens: status bar, chat header, big photo message, quote bubble */
+.videos.quotes .vid.ph::after{display:none}
+.videos.quotes .vid.ph .tq{padding:0;gap:0;align-items:stretch;text-align:start;justify-content:flex-start;background:#EFE6DA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M10 10h2v2h-2zM40 25h2v2h-2zM25 45h2v2h-2z' fill='%23d8cbbb' opacity='.6'/%3E%3C/svg%3E")}
+.ph .ph-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 0;height:30px;font:700 11.5px/1 var(--body);color:#1F2B26;direction:ltr}
+.ph .ph-bar span:first-child{order:0}
+.ph .ph-ic{display:flex;align-items:flex-end;gap:2px}
+.ph .ph-ic i{width:3px;background:#1F2B26;border-radius:1px}.ph .ph-ic i:nth-child(1){height:4px}.ph .ph-ic i:nth-child(2){height:6px}.ph .ph-ic i:nth-child(3){height:8px}
+.ph .ph-ic b{width:18px;height:9px;border:1.5px solid #1F2B26;border-radius:3px;margin-inline-start:5px;position:relative;background:linear-gradient(90deg,#1F2B26 70%,transparent 70%) padding-box;background-clip:content-box;padding:1px}
+.ph .ph-head{display:flex;align-items:center;gap:9px;padding:14px 14px 10px;background:rgba(255,255,255,.72);border-bottom:1px solid rgba(31,43,38,.08)}
+.ph .ph-head img{width:34px!important;height:34px!important;border-radius:50%!important;object-fit:cover;flex:none;transform:none!important;filter:none!important}
+.ph .ph-head span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ph .ph-head b{font:700 14.5px/1.2 var(--display);color:#1F2B26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .ph-head small{font:400 11.5px/1.3 var(--body);color:#5B7168;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .ph-chat{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px 10px 16px;overflow:hidden}
+.ph .ph-media{position:relative;display:block;align-self:flex-start;width:88%;background:#fff;padding:4px;border-radius:12px 12px 12px 3px;box-shadow:0 1px 1.5px rgba(0,0,0,.12)}
+.ph .ph-media img{display:block;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;border-radius:9px!important;transform:none!important;filter:none!important}
+.ph .ph-media.is-vid{cursor:pointer}
+.ph .ph-play{position:absolute;top:50%;left:50%;translate:-50% -60%;width:54px;height:54px;border-radius:50%;background:rgba(20,14,16,.55);display:grid;place-items:center;backdrop-filter:blur(2px);transition:transform .4s var(--ease),background .3s}
+.ph .ph-play svg{width:22px;fill:#fff;margin-inline-start:3px}
+.ph .ph-media.is-vid:hover .ph-play{transform:scale(1.1);background:var(--red)}
+.ph .ph-cap{display:block;padding:7px 6px 3px;font:600 12.5px/1.2 var(--body);color:var(--red)}
+.ph .ph-msg{align-self:flex-start;max-width:92%;background:#fff;padding:8px 11px 6px;border-radius:12px 12px 12px 3px;box-shadow:0 1px 1.5px rgba(0,0,0,.12);font:400 13.5px/1.48 var(--body);color:#3E4F48}
+.ph .ph-msg b{font:700 15px/1.4 var(--display);color:#1F2B26}
+.ph .ph-time{display:block;text-align:end;font:400 10.5px/1 var(--body);font-style:normal;color:#8A9A92;margin-top:4px}
+@media (max-width:980px){.videos.quotes .vid.ph{aspect-ratio:9/17}.videos.quotes .vid.ph .tq{padding:0}.ph .ph-msg{font-size:14.5px}.ph .ph-msg b{font-size:16px}}
+/* Tal 20.12 – testimonial = one phone screen: big photo on top, the quote and the name under it, all inside the screen */
+.videos.quotes .vid.sc::after{display:none}
+.videos.quotes .vid.sc .tq{padding:0;gap:0;align-items:stretch;justify-content:flex-start;text-align:center;background:linear-gradient(180deg,#F6EFE7,#FBF6F0)}
+.sc .sc-photo{position:relative;display:block;flex:none;height:46%;overflow:hidden}
+.sc .sc-photo img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;transform:none!important;filter:none!important;transition:transform 1s var(--ease)!important}
+.sc .sc-photo::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(0deg,#F6EFE7,transparent)}
+.sc .sc-photo.is-vid{cursor:pointer}
+.sc .sc-photo.is-vid:hover img{transform:scale(1.05)!important}
+.sc .ph-play{position:absolute;z-index:2;top:50%;left:50%;translate:-50% -50%;width:56px;height:56px;border-radius:50%;background:rgba(250,245,239,.92);display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(47,22,28,.5);transition:transform .4s var(--ease),background .3s}
+.sc .ph-play svg{width:20px;fill:var(--red);margin-inline-start:3px;transition:fill .3s}
+.sc .sc-photo.is-vid:hover .ph-play{transform:scale(1.1);background:var(--red)}
+.sc .sc-photo.is-vid:hover .ph-play svg{fill:var(--paper)}
+.sc .sc-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:0 18px 22px;margin-top:-14px;position:relative;z-index:1}
+.sc .sc-mark{font:700 50px/.6 var(--display);color:var(--red);opacity:.45;height:20px}
+.sc .sc-quote{font:400 clamp(13px,1vw,14.5px)/1.5 var(--body);color:#5B6B63}
+.sc .sc-quote b{display:block;font:700 clamp(15.5px,1.2vw,18px)/1.35 var(--display);color:var(--forest);margin:2px 0 6px}
+.sc .sc-quote b:last-child{margin:6px 0 0}
+.sc .sc-who{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.sc .sc-who b{font:700 17px/1.2 var(--display);color:var(--forest)}
+.sc .sc-who small{font:400 12.5px/1.3 var(--body);color:var(--red)}
+@media (max-width:980px){.sc .sc-quote{font-size:14.5px}.sc .sc-quote b{font-size:17px}}
+/* Tal 20.12 – marketing pass: photo takes ~55% of the screen, thin rose-gold frame, swipeable on mobile */
+.videos.quotes .vid.sc{border-width:5px;border-color:#D9A88E;background:#D9A88E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 1px #C48F74,0 0 0 3px rgba(233,196,176,.55),0 30px 50px -24px rgba(110,42,53,.45)}
+.videos.quotes .vid.sc::before{background:#2A1E21;top:10px}
+.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{border-radius:33px}
+.sc .sc-photo{height:55%}
+.sc .sc-body{padding:0 16px 18px;margin-top:-18px}
+.sc .sc-mark{font-size:40px;height:14px}
+.sc .sc-quote{font-size:clamp(12.5px,.95vw,14px);line-height:1.45}
+.sc .sc-quote b{font-size:clamp(15px,1.12vw,17px)}
+@media (max-width:980px){
+  .videos.quotes{display:flex;grid-template-columns:none;max-width:none;margin-inline:-20px;padding:6px 20px 18px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .videos.quotes::-webkit-scrollbar{display:none}
+  .videos.quotes .vid.sc{flex:0 0 78%;max-width:320px;aspect-ratio:9/17.5;scroll-snap-align:center;margin:0!important;border-width:4px}
+  .videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{border-radius:26px}
+  .sc .sc-quote{font-size:14px}.sc .sc-quote b{font-size:16.5px}
+}
+/* Tal 20.12 – never crop the faces: each photo shows whole, under the notch, at its own shape */
+.sc .sc-photo{height:auto!important;display:flex;justify-content:center;padding:40px 14px 0;overflow:visible}
+.sc .sc-photo::after{display:none}
+.sc .sc-photo img{width:auto!important;max-width:100%;height:auto!important;max-height:min(250px,42vw);object-fit:contain;border-radius:14px!important;box-shadow:0 10px 24px -14px rgba(110,42,53,.55)}
+.sc .sc-photo.is-vid:hover img{transform:none!important}
+.sc .ph-play{top:calc(50% + 20px)}
+.sc .sc-body{margin-top:0;padding-top:4px}
+@media (max-width:980px){.sc .sc-photo{padding-top:34px}.sc .sc-photo img{max-height:230px}}
+.sc .sc-body{justify-content:flex-start}.sc .sc-quote{margin-block:auto}.sc .sc-who{margin-top:0}
+/* Tal 20.12 – a more real phone: metal rose-gold body, side buttons, status bar, dynamic island, home bar; photos all 4:3 */
+.videos.quotes .vid.sc{overflow:visible;border:0;padding:6px;border-radius:44px;background:linear-gradient(135deg,#F1CDB8 0%,#C98F72 22%,#E8BBA2 48%,#B57C62 74%,#EBC6B1 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 2px rgba(120,70,50,.25),0 34px 60px -26px rgba(110,42,53,.55),0 8px 16px -10px rgba(110,42,53,.35)}
+.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:6px;border-radius:38px;box-shadow:0 0 0 3px #1A1214}
+.videos.quotes .vid.sc::before{top:15px;width:30%;height:22px;background:#0B0809;z-index:6;box-shadow:inset 6px 0 0 -3px rgba(60,60,90,.5)}
+.sc .hw{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#B07A60,#E6BAA0);z-index:-1}
+.sc .hw-v1{inset-inline-end:-3px;top:22%;height:7%}
+.sc .hw-v2{inset-inline-end:-3px;top:31%;height:7%}
+.sc .hw-p{inset-inline-start:-3px;top:26%;height:11%}
+.sc .sc-bar{display:flex;justify-content:space-between;align-items:center;padding:17px 26px 0;height:36px;flex:none;direction:ltr;font:700 12px/1 -apple-system,system-ui,sans-serif;color:#1F2B26}
+.sc .sc-ic{display:flex;align-items:flex-end;gap:1.5px}
+.sc .sc-ic i{width:3px;background:#1F2B26;border-radius:1px}
+.sc .sc-ic i:nth-child(1){height:3px}.sc .sc-ic i:nth-child(2){height:5px}.sc .sc-ic i:nth-child(3){height:7px}.sc .sc-ic i:nth-child(4){height:9px}
+.sc .sc-ic b{width:20px;height:10px;margin-inline-start:6px;border:1.3px solid rgba(31,43,38,.55);border-radius:3px;background:linear-gradient(90deg,#1F2B26 72%,transparent 72%);background-clip:content-box;padding:1px}
+.sc .sc-photo{padding:10px 14px 0!important}
+.sc .sc-photo img{width:100%!important;max-height:none!important;aspect-ratio:4/3;object-fit:cover}
+.sc .ph-play{top:calc(50% + 5px)}
+.sc .sc-body{padding-bottom:26px}
+.sc .sc-home{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:34%;height:4px;border-radius:4px;background:#1F2B26;opacity:.8}
+@media (max-width:980px){.videos.quotes .vid.sc{padding:5px;border-radius:38px}.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:5px;border-radius:33px}.videos.quotes .vid.sc::before{top:13px;height:20px}}
+.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:10px;border-radius:36px}.videos.quotes .vid.sc{border-radius:46px}.videos.quotes .vid.sc::before{top:19px}.sc .sc-bar{padding-top:15px}@media (max-width:980px){.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:8px;border-radius:31px}.videos.quotes .vid.sc{border-radius:39px}.videos.quotes .vid.sc::before{top:16px}}
+/* Tal 20.12 – phones built like the body-map landing mockup: metal body, 3D tilt, thick black bezel, 4 side keys; photo edge to edge, tighter text */
+.videos.quotes{perspective:1400px}
+.videos.quotes .vid.sc{padding:0;border-radius:46px;aspect-ratio:9/18.2;background:linear-gradient(145deg,#F3D3C0,#B98065 30%,#E2B096 60%,#A56F57);box-shadow:-24px 34px 56px -24px rgba(74,20,48,.5),0 0 0 1px #8C5A45,inset 0 0 0 2px rgba(255,255,255,.35),inset -6px 0 10px -6px rgba(255,255,255,.4);transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.videos.quotes .vid.sc:nth-child(1){transform:rotateY(-10deg) rotateZ(1.5deg)}
+.videos.quotes .vid.sc:nth-child(3){transform:rotateY(10deg) rotateZ(-1.5deg)}
+.videos.quotes .vid.sc:hover{transform:none}
+.videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:9px;border-radius:38px;border:3px solid #000;box-shadow:none}
+.videos.quotes .vid.sc::before{top:17px;width:76px;height:22px;border-radius:12px;background:#000;box-shadow:none}
+.sc .hw{width:4px;border-radius:2px;background:linear-gradient(90deg,#9C664F,#E0AE93);z-index:-1}
+.sc .hw1{inset-inline-end:-3px;top:15%;height:4%}
+.sc .hw2{inset-inline-end:-3px;top:22%;height:8%}
+.sc .hw3{inset-inline-end:-3px;top:32%;height:8%}
+.sc .hw4{inset-inline-start:-3px;top:26%;height:12%}
+.sc .sc-bar{padding:12px 24px 0;height:34px}
+.sc .sc-photo{padding:6px 0 0!important}
+.sc .sc-photo img{aspect-ratio:5/4;border-radius:0!important;box-shadow:none}
+.sc .sc-body{padding:8px 16px 24px}
+.sc .sc-mark{font-size:34px;height:12px;margin-bottom:2px}
+.sc .sc-quote{margin:0 0 auto;line-height:1.42}
+.sc .sc-quote b{margin:0 0 4px;line-height:1.3}
+.sc .sc-quote b:last-child{margin:4px 0 0}
+.sc .sc-who{padding-top:6px}
+@media (max-width:980px){
+  .videos.quotes{perspective:none}
+  .videos.quotes .vid.sc,.videos.quotes .vid.sc:nth-child(n){transform:none;border-radius:40px}
+  .videos.quotes .vid.sc .tq,.videos.quotes .vid.sc .screen{inset:8px;border-radius:33px}
+  .videos.quotes .vid.sc::before{top:15px;width:68px;height:20px}
+}
+/* Tal 20.12 – bigger square photos, tight spacing: quote sits right under the photo, name right under the quote */
+.sc .sc-bar{height:30px;padding-top:10px}
+.sc .sc-photo{padding:4px 0 0!important}
+.sc .sc-photo img{aspect-ratio:1!important}
+.sc .sc-body{padding:4px 14px 20px;gap:0;justify-content:center}
+.sc .sc-mark{display:none}
+.sc .sc-quote{margin:0!important}
+.sc .sc-who{margin-top:10px!important;padding-top:0}
+/* Tal 20.12 – all three phones read the same size; photo melts into the text */
+.videos.quotes{perspective:none}
+.videos.quotes .vid.sc:nth-child(1){transform:perspective(1200px) rotateY(-9deg) rotateZ(1.5deg) scale(.97)}
+.videos.quotes .vid.sc:nth-child(2){transform:none}
+.videos.quotes .vid.sc:nth-child(3){transform:perspective(1200px) rotateY(9deg) rotateZ(-1.5deg) scale(.97)}
+.videos.quotes .vid.sc:hover{transform:none}
+.sc .sc-photo{position:relative}
+.sc .sc-photo::after{display:block!important;content:"";position:absolute;left:0;right:0;bottom:-1px;height:34%;background:linear-gradient(0deg,#F6EFE7 4%,rgba(246,239,231,.75) 35%,transparent);pointer-events:none}
+.sc .sc-body{margin-top:-26px;position:relative;z-index:1}
+@media (max-width:980px){.videos.quotes .vid.sc:nth-child(n){transform:none}}
+.videos.quotes{align-items:start}.videos.quotes .vid.sc{width:100%;height:auto;align-self:start}.videos.quotes .vid.sc:nth-child(2){margin-top:46px}
+.videos.quotes .vid.sc:nth-child(1){transform:perspective(1200px) rotateY(-8deg) rotateZ(1.5deg) scale(1.03)}.videos.quotes .vid.sc:nth-child(3){transform:perspective(1200px) rotateY(8deg) rotateZ(-1.5deg) scale(1.03)}.videos.quotes .vid.sc:hover{transform:none}@media (max-width:980px){.videos.quotes .vid.sc:nth-child(n){transform:none}}
+.videos.quotes .vid.sc:nth-child(1){transform:perspective(1200px) rotateY(-8deg) rotateZ(1.5deg)}.videos.quotes .vid.sc:nth-child(3){transform:perspective(1200px) rotateY(8deg) rotateZ(-1.5deg)}.videos.quotes .vid.sc:hover{transform:none}@media (max-width:980px){.videos.quotes .vid.sc:nth-child(n){transform:none}}
+/* Tal 20.12 – "more testimonials" link a little stronger: soft outlined pill */
+.tq-more{text-decoration:none;padding:12px 26px;border-radius:40px;border:1.5px solid rgba(163,49,61,.45);color:var(--bordeaux);background:rgba(255,255,255,.55);margin-top:40px;transition:background .3s,color .3s,border-color .3s}
+.tq-more::after{content:" ←";transition:margin .3s}
+.tq-more:hover{background:var(--bordeaux);color:var(--paper);border-color:var(--bordeaux)}

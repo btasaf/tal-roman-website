@@ -185,19 +185,42 @@ export default function SiteEffects() {
       const slot = $('.slot', modal)
       if (slot) slot.innerHTML = ''
     }
+    // Tal 20.12 – testimonials play right inside the phone frame, like watching on a real phone
+    const stopVid = (v: HTMLElement) => {
+      v.classList.remove('playing')
+      const sc = v.querySelector('.screen')
+      if (sc) v.removeChild(sc)
+    }
     $$('.vid').forEach(v =>
-      v.addEventListener('click', () => {
-        if (!modal) return
-        const src = v.dataset.video
-        const slot = $('.slot', modal)!
-        slot.innerHTML = ''
-        if (src) {
+      v.addEventListener('click', e => {
+        if ((e.target as HTMLElement).closest('.vx')) { e.preventDefault(); stopVid(v); return }
+        if (v.classList.contains('playing')) return
+        const trig = ((e.target as HTMLElement).closest('[data-yt],[data-video]') as HTMLElement | null) ?? v
+        const src = trig.dataset.video
+        const yt = trig.dataset.yt
+        if (!src && !yt) return
+        $$('.vid.playing').forEach(stopVid)
+        if (!src && !yt) return
+        const screen = document.createElement('span')
+        screen.className = 'screen'
+        if (yt) {
+          const f = document.createElement('iframe')
+          Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, title: 'המלצה בווידאו' })
+          screen.appendChild(f)
+        } else {
           const vid = document.createElement('video')
-          Object.assign(vid, { src, controls: true, autoplay: true, playsInline: true })
-          vid.style.cssText = 'width:100%;height:100%;object-fit:cover'
-          slot.appendChild(vid)
-        } else slot.textContent = 'כאן ייכנס סרטון ההמלצה'
-        modal.classList.add('open')
+          Object.assign(vid, { src: src!, controls: true, autoplay: true, playsInline: true })
+          vid.addEventListener('ended', () => stopVid(v))
+          screen.appendChild(vid)
+        }
+        const x = document.createElement('span')
+        x.className = 'vx'
+        x.setAttribute('role', 'button')
+        x.setAttribute('aria-label', 'סגירת הסרטון')
+        x.textContent = '×'
+        screen.appendChild(x)
+        v.appendChild(screen)
+        v.classList.add('playing')
       }, sig),
     )
     modal?.addEventListener('click', e => {

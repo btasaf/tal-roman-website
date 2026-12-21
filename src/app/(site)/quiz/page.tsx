@@ -6,6 +6,15 @@ import quizContent from '@/lib/quiz-content.json'
 import Arrow, { Lbl } from '@/components/site/Arrow'
 import '@/styles/pages/quiz.css'
 
+// cover photo for each quiz gift guide (keyed by giftTitle in quiz-content.json)
+const GIFT_COVERS: Record<string, string> = {
+  'תשוקה מתפרצת': '/assets/img/gifts/cover-passion.webp',
+  'מה הכי מעורר נשים לאורך זמן': '/assets/img/gifts/cover-women.webp',
+  'העולם המופלא של המיניות הגברית': '/assets/img/gifts/cover-men.webp',
+  'נקודות עונג בגוף שלנו שממש שווה להכיר': '/assets/img/gifts/cover-body.webp',
+  'פערים בחשק המיני, מה עושים עם זה': '/assets/img/gifts/cover-desire.webp',
+}
+
 type Step = 1 | 2 | 3 | 4
 type Mode = 'explore' | 'repair'
 type Path = 'woman_self' | 'woman_partner' | 'man_self' | 'man_partner' | 'couple'
@@ -178,7 +187,9 @@ export default function QuizPage() {
       {options.map(option => (
         <li key={option.value}>
           <button type="button" className="qz-opt" onClick={() => onPick(option.value)}>
-            <span className="dot" aria-hidden="true"><img src="/assets/img/heart.svg" alt="" /></span>
+            <span className="dot" aria-hidden="true">
+              <svg className="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
             <span className="t">{option.label}</span>
             <svg className="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M20 12H4m6-6-6 6 6 6" />
@@ -192,7 +203,7 @@ export default function QuizPage() {
   return (
     <main id="main" className="qz">
       <div className="wrap">
-        <div className="qz-card">
+        <div className={`qz-card${step === 4 ? ' is-reveal' : ''}`}>
           <div className="qz-body">
             {/* Intro text */}
             <p className="qz-intro">{quizContent.quiz.intro}</p>
@@ -250,7 +261,11 @@ export default function QuizPage() {
             {/* Email screen (step 4) */}
             {step === 4 && results && (
               <div className="qz-step qz-reveal" key="s4">
-                <h1 className="first">{quizContent.revealScreen.line1}</h1>
+                <div className="qz-head">
+                <h1 className="first">
+                  {quizContent.revealScreen.line1}
+                  <img className="qz-heart" src="/assets/img/heart.svg" alt="" aria-hidden="true" />
+                </h1>
 
                 <p className="pick">
                   {(results.path === 'couple'
@@ -263,23 +278,40 @@ export default function QuizPage() {
                     quizContent.paths[results.path].personalWindow[results.mode]
                   )}
                 </p>
+                </div>
 
+                {/* the gift, presented like a small flyer */}
+                <div className="qz-giftbox">
+                <p className="qz-div">
+                  <span>{results.path === 'couple' ? 'המתנה שלכם' : 'המתנה שלך'}</span>
+                </p>
                 <div className="qz-why">
-                  <h2>
-                    {(results.path === 'couple'
-                      ? quizContent.revealScreen.whyHeading_couple
-                      : quizContent.revealScreen.whyHeading
-                    ).replace(
-                      '{giftTitle}',
-                      quizContent.paths[results.path].giftReason[results.mode].giftTitle
-                    )}
-                  </h2>
-                  <p>{quizContent.paths[results.path].giftReason[results.mode].why}</p>
-                  <p className="listen">{quizContent.revealScreen.listenLine}</p>
+                  {/* the guide's cover – designed in code, one photo per guide */}
+                  <div className="qz-cover">
+                    <img
+                      src={GIFT_COVERS[quizContent.paths[results.path].giftReason[results.mode].giftTitle] ?? GIFT_COVERS['תשוקה מתפרצת']}
+                      alt=""
+                    />
+                    <span className="qz-cover-tag">הדרכה במתנה</span>
+                    <span className="qz-cover-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                    </span>
+                    <h2 className="qz-gift-title">{quizContent.paths[results.path].giftReason[results.mode].giftTitle}</h2>
+                  </div>
+                  <p className="qz-gift-why">{quizContent.paths[results.path].giftReason[results.mode].why}</p>
+                  <p className="listen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5z" />
+                    </svg>
+                    {quizContent.revealScreen.listenLine}
+                  </p>
+                </div>
                 </div>
 
                 <div className="qz-mail">
-                  <h2>{quizContent.revealScreen.emailPrompt}</h2>
+                  <p className="qz-div">
+                    <span>{quizContent.revealScreen.emailPrompt}</span>
+                  </p>
 
                   <form onSubmit={handleEmailSubmit} className="qz-form">
                     <input
@@ -314,7 +346,10 @@ export default function QuizPage() {
           </div>
 
           <div className="qz-cut" aria-hidden="true">
-            <img src="/assets/img/soft-laugh2.webp" alt="" />
+            <span className="qz-arch">
+              <img src="/assets/img/tal-quiz.webp" alt="" />
+            </span>
+            <span className="qz-note">נעים להכיר</span>
           </div>
         </div>
       </div>
