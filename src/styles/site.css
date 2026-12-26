@@ -2174,3 +2174,77 @@ img.pop{position:absolute!important;left:50%;top:50%;width:var(--pw,122%)!import
 .tq-more{text-decoration:none;padding:12px 26px;border-radius:40px;border:1.5px solid rgba(163,49,61,.45);color:var(--bordeaux);background:rgba(255,255,255,.55);margin-top:40px;transition:background .3s,color .3s,border-color .3s}
 .tq-more::after{content:" ←";transition:margin .3s}
 .tq-more:hover{background:var(--bordeaux);color:var(--paper);border-color:var(--bordeaux)}
+/* Tal 21.12 – play button centred in the phone screen, on the photo's faded lower edge, clear of faces */
+.sc .ph-play{top:auto!important;bottom:0;translate:-50% 0;width:80px;height:80px;background:rgba(250,245,239,.88);box-shadow:0 10px 26px -8px rgba(47,22,28,.55);backdrop-filter:blur(3px)}
+.sc .ph-play .ph-ring{position:absolute;inset:0;width:100%;height:100%;margin:0;animation:spin 14s linear infinite;font:700 11.5px/1 var(--body);fill:var(--red)}
+.sc .ph-core{position:relative;width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.sc .ph-core::before,.sc .ph-core::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+.sc .ph-core::after{animation-delay:1.2s}
+.sc .ph-play .ph-core svg{width:19px;fill:var(--paper);margin-inline-start:3px}
+.sc .sc-photo.is-vid:hover .ph-play{transform:none;background:rgba(250,245,239,.96)}
+.sc .sc-photo.is-vid:hover .ph-core{transform:scale(1.1)}
+.sc .sc-photo.is-vid:hover .ph-play svg{fill:var(--red)}
+.sc .sc-photo.is-vid:hover .ph-core svg{fill:var(--paper)}
+@media (prefers-reduced-motion:reduce){.sc .ph-ring,.sc .ph-core::before,.sc .ph-core::after{animation:none}}
+/* Tal 21.12 – written testimonial button (quote marks) + full text on the phone screen; quote marks around every testimonial */
+.vid .screen.read{background:#F6EFE7;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:56px 22px 28px;overflow-y:auto;text-align:center}
+.vid .screen.read .sc-quote{font:400 15px/1.6 var(--body);color:#3E4F48}
+.vid .screen.read .sc-quote b{font:700 17px/1.5 var(--display);color:#1F2B26}
+.vid .screen.read .sc-who{display:flex;flex-direction:column;gap:2px}
+.vid .screen.read .sc-who b{font:700 18px/1.2 var(--display);color:#1F2B26}
+.vid .screen.read .sc-who small{font:400 13px/1.3 var(--body);color:var(--red)}
+.sc-read .ph-play{bottom:-46px}
+.sc-read .sc-body{padding-top:58px}
+/* Tal 26.12 – olive-knit photo: a little closer to the text, and its backdrop melts softly into the page instead of ending in a straight edge */
+@media (min-width:981px){
+  .shero .cut.wide{left:4vw;
+    -webkit-mask:linear-gradient(to top,transparent 0,#000 24%),linear-gradient(to right,transparent 0,#000 8%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);-webkit-mask-composite:source-in;
+    mask:linear-gradient(to top,transparent 0,#000 24%) intersect,linear-gradient(to right,transparent 0,#000 8%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+}
+/* keep the photo flush with the screen edge (no empty strip on the left); reach toward the text by enlarging it slightly instead */
+@media (min-width:981px){
+  .shero .cut.wide{left:0;transform:scale(1.07);transform-origin:left bottom;
+    -webkit-mask:linear-gradient(to top,transparent 0,#000 24%),linear-gradient(to right,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);-webkit-mask-composite:source-in;
+    mask:linear-gradient(to top,transparent 0,#000 24%) intersect,linear-gradient(to right,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+}
+@media (min-width:981px){.shero .cut.wide{transform:translateY(52px) scale(1.07)}}
+
+/* Shared pill filters (media page + SexAcademy) */
+.mp-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;padding:24px 20px;margin:0 0 80px;background:linear-gradient(180deg,#C9D0C2,#DCE0D4)}
+.mp-f{cursor:pointer}
+.mp-f input{position:absolute;opacity:0;pointer-events:none}
+.mp-f span{display:inline-block;padding:11px 28px;border-radius:999px;border:1.5px solid var(--red);background:var(--paper);font:700 17px/1 var(--display);color:var(--red);transition:background .3s,color .3s,border-color .3s}
+.mp-f:hover span{background:#fff}
+.mp-f input:checked+span{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+.mp-f input:focus-visible+span{outline:2px solid var(--forest);outline-offset:3px}
+@media (max-width:980px){.mp-filters{margin:0 0 44px;gap:10px;padding:18px 12px}}
+/* Tal 26.12 – SexAcademy store-style filter: small button, panel of checkboxes */
+.acad-wrap{position:relative}
+.acad-filter{position:relative;display:flex;justify-content:flex-start;margin-bottom:26px;z-index:5}
+.acad-fbtn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:0;border-radius:8px;background:var(--forest);color:var(--paper);font:700 17px/1 var(--display);cursor:pointer;transition:background .3s}
+.acad-fbtn:hover,.acad-fbtn[aria-expanded=true]{background:var(--red)}
+.acad-fbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.acad-panel{position:absolute;top:calc(100% + 10px);inset-inline-start:0;width:min(320px,calc(100vw - 40px));background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(47,79,63,.12),0 30px 60px -24px rgba(47,22,28,.35);padding:22px 24px 24px;animation:acadIn .25s var(--ease)}
+@keyframes acadIn{from{opacity:0;transform:translateY(-6px)}}
+.acad-ptitle{font:700 19px/1.2 var(--display);color:var(--forest);padding-bottom:16px;border-bottom:1px solid rgba(47,79,63,.12)}
+.acad-panel fieldset{border:0;margin:0;padding:16px 0;border-bottom:1px solid rgba(47,79,63,.12)}
+.acad-panel legend{float:right;width:100%;font:700 16px/1.2 var(--display);color:var(--forest);margin-bottom:10px}
+.acad-panel label{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:16.5px;color:var(--ink,#2b2b2b);cursor:pointer;clear:both}
+.acad-panel input{position:absolute;opacity:0;pointer-events:none}
+.acad-panel .box{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid rgba(47,79,63,.35);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.acad-panel input:checked+.box{background:var(--forest);border-color:var(--forest)}
+.acad-panel input:checked+.box::after{content:"";width:10px;height:6px;border:solid var(--paper);border-width:0 0 2px 2px;rotate:-45deg;translate:0 -1px}
+.acad-panel input:focus-visible+.box{outline:2px solid var(--red);outline-offset:2px}
+.acad-clear{width:100%;margin-top:18px;padding:12px;border:1.5px solid rgba(47,79,63,.25);border-radius:999px;background:transparent;font:700 15px/1 var(--display);color:var(--forest);cursor:pointer}
+.acad-clear:hover{border-color:var(--red);color:var(--red)}
+.acad-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 12px;padding:0}
+.acad-tags li{padding:4px 11px;border-radius:999px;background:#E4EBDD;color:#3E6B4A;font-size:13.5px;line-height:1.3}
+.ccard[hidden]{display:none}
+.acad-empty{grid-column:1/-1;text-align:center;padding:40px 20px;font:700 22px/1.5 var(--display);color:var(--forest)}
+.acad-fbtn .cnt{font-family:var(--body);font-weight:600}
+.acad-ask{margin-top:28px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px}
+.acad-ask-q{font:700 clamp(22px,2vw,30px)/1.3 var(--display);color:var(--forest)}
+.acad-ask-hand{font-family:var(--hand);color:var(--red);font-size:clamp(26px,2.4vw,36px);line-height:1.3}
+@media (min-width:981px){.shero .acad-ask{position:absolute;top:calc(100% - 50px);inset-inline:0;margin:0}}
+.acad-list{padding-top:clamp(40px,5vw,70px)}
+@media (min-width:981px){.shero .acad-ask{top:calc(100% - 8px);left:-150px;right:max(16px,calc((100vw - 1240px)/2 - 56px))}}

@@ -195,15 +195,19 @@ export default function SiteEffects() {
       v.addEventListener('click', e => {
         if ((e.target as HTMLElement).closest('.vx')) { e.preventDefault(); stopVid(v); return }
         if (v.classList.contains('playing')) return
-        const trig = ((e.target as HTMLElement).closest('[data-yt],[data-video]') as HTMLElement | null) ?? v
+        const trig = ((e.target as HTMLElement).closest('[data-yt],[data-video],[data-read]') as HTMLElement | null) ?? v
         const src = trig.dataset.video
         const yt = trig.dataset.yt
-        if (!src && !yt) return
+        const full = trig.dataset.read !== undefined ? v.querySelector('.sc-full') : null
+        if (!src && !yt && !full) return
         $$('.vid.playing').forEach(stopVid)
-        if (!src && !yt) return
         const screen = document.createElement('span')
         screen.className = 'screen'
-        if (yt) {
+        if (full) {
+          // Tal 21.12 – written testimonial opens in full right on the phone screen
+          screen.classList.add('read')
+          screen.innerHTML = full.innerHTML
+        } else if (yt) {
           const f = document.createElement('iframe')
           Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, title: 'המלצה בווידאו' })
           screen.appendChild(f)

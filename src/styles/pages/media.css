@@ -9,9 +9,9 @@
 
 .mcard{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:2px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 0 0 1px rgba(47,79,63,.1);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .mcard:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(163,49,61,.35),0 40px 60px -40px rgba(110,42,53,.6)}
-.mcard .img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--rose)}
-.mcard .img img{object-fit:cover;transition:transform 1.2s var(--ease)}
-.mcard:hover .img img{transform:scale(1.06)}
+.mcard .img{position:relative;aspect-ratio:1;overflow:hidden;background:#F3ECE4}
+.mcard .img img{object-fit:contain;transition:transform 1.2s var(--ease)}
+.mcard:hover .img img{transform:scale(1.03)}
 .mcard .ph{position:absolute;inset:0;background:url(/assets/img/heart.svg) center/56px no-repeat;opacity:.35}
 .mcard .type{position:absolute;top:16px;inset-inline-start:16px;z-index:2;background:var(--bordeaux);color:var(--paper);font:400 14px/1 var(--body);padding:9px 12px;border-radius:2px;letter-spacing:.02em}
 .mcard .type.t-video,.mcard .type.t-interview{background:var(--forest)}
@@ -23,7 +23,7 @@
 .mcard .src span{color:var(--muted)}
 .mcard h3{font:700 clamp(21px,1.7vw,25px)/1.25 var(--display);color:var(--forest);margin-bottom:10px;transition:color .4s}
 .mcard:hover h3{color:var(--bordeaux)}
-.mcard .ex{color:var(--muted);font-size:15.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:18px}
+.mcard .ex{color:var(--muted);font-size:15.5px;line-height:1.6;margin-bottom:18px}
 .mcard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(47,79,63,.12)}
 .mcard time{font-size:14px;color:var(--muted)}
 .mcard .more{display:inline-flex;align-items:center;gap:8px;font:400 15px/1 var(--body);color:var(--red);transition:gap .4s var(--ease)}
@@ -44,3 +44,150 @@
   .mp-grid{grid-template-columns:1fr;gap:24px}
   .mcard .body{padding:20px 20px 18px}
 }
+/* Tal 26.12 – label + outlet logo sit under the picture so they never cover the article headline */
+.mcard .tags{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.mcard .tags .type,.mcard .tags .olog{position:static}
+.mcard .tags .olog{padding:0;background:none}
+.mcard .tags .type.t-podcast{box-shadow:inset 0 0 0 1px var(--bordeaux)}
+/* Tal 26.12 – new top: arch photo, colour logos with dividers, sage filter band */
+.mp-hero{padding:40px 0 0;background:var(--paper)}
+.mp-hero .h-xl{color:var(--forest)}
+.mp-hero .lead{font:700 clamp(18px,1.6vw,24px)/1.4 var(--display);color:var(--forest);max-width:none}
+.mp-hero .pic{aspect-ratio:6/5;max-height:560px;border-radius:0 280px 0 0}
+.media-page .mp-hero .mp-logos{padding:34px 0 30px;background:none}
+.mp-hero .logos ul{flex-wrap:wrap;gap:16px 0;max-width:1240px}
+.mp-hero .logos li{padding:0 clamp(16px,2.6vw,40px)}
+.mp-hero .logos li+li{border-inline-start:2px solid rgba(47,79,63,.18)}
+.mp-hero .logos img{filter:none;opacity:1;height:44px}
+.mp-hero .logos li.sq img{height:58px}
+.mp-list:has(input[value=article]:checked) .mcard:not([data-cat=article]),
+.mp-list:has(input[value=tv]:checked) .mcard:not([data-cat=tv]),
+.mp-list:has(input[value=podcast]:checked) .mcard:not([data-cat=podcast]),
+.mp-list:has(input[value=vblog]:checked) .mcard:not([data-cat=vblog]){display:none}
+@media (max-width:980px){
+  .mp-hero .pic{border-radius:0 160px 0 0}
+  .mp-hero .logos li{padding:0 14px}
+  .mp-hero .logos img{height:28px}.mp-hero .logos li.sq img{height:40px}
+  .mp-filters{margin:0 0 44px;gap:10px;padding:18px 12px}
+  .mp-f span{padding:10px 18px;font-size:15px}
+}
+.mp-list{padding-top:0!important}
+.mp-hero .pic{max-height:470px}
+.mp-hero .kicker{font-size:clamp(30px,2.6vw,40px)}
+.mp-hero h1 .hand{font-size:.62em}
+.mp-hero .logos ul{flex-wrap:nowrap;max-width:none}
+.mp-hero .logos li{padding:0 clamp(10px,2vw,30px)}
+.mp-hero .logos img{height:36px}.mp-hero .logos li.sq img{height:50px}
+@media (max-width:980px){.mp-hero .logos ul{flex-wrap:wrap;gap:14px 0}}
+.mp-hero .mp-logos .wrap{display:block}
+.mp-hero .logos ul{justify-content:center}
+.mp-hero .logos img{height:40px}.mp-hero .logos li.sq img{height:54px}
+@media (max-width:980px){.mp-hero .logos img{height:26px}.mp-hero .logos li.sq img{height:36px}}
+.mp-hero .logos li{padding:0 clamp(10px,1.6vw,26px)}
+.mp-hero .logos img[src$="laisha.webp"]{height:30px}
+@media (max-width:980px){.mp-hero .logos img[src$="laisha.webp"]{height:20px}}
+/* spread the logos evenly across the full width */
+.mp-hero .logos ul{justify-content:space-between;max-width:1280px;margin-inline:auto}
+.mp-hero .logos li{flex:1 1 0;display:flex;justify-content:center;padding:0 8px}
+@media (max-width:980px){.mp-hero .logos ul{justify-content:center}.mp-hero .logos li{flex:0 0 auto;padding:0 12px}}
+.mp-hero .logos img[src$="sexapil.webp"]{height:64px}
+.mp-hero .logos img[src$="laisha.webp"]{height:26px}
+@media (max-width:980px){.mp-hero .logos img[src$="sexapil.webp"]{height:44px}}
+/* Tal 26.12 – highlights reel inside a TV set (full 16:9 screen so captions and channel logos stay whole) */
+.mp-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:56px}
+.mp-hero .pic.reel{aspect-ratio:auto;height:auto;max-height:none;min-width:0;overflow:visible;border-radius:22px;padding:16px 16px 22px;background:linear-gradient(160deg,#3a3335,#141012 55%,#231c1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.6),0 40px 70px -35px rgba(47,22,28,.7);margin-bottom:56px}
+.mp-hero .pic.reel::after{content:"";position:absolute;bottom:7px;left:50%;translate:-50% 0;width:6px;height:6px;border-radius:50%;background:#e05a4a;box-shadow:0 0 6px #e05a4a}
+.tv-screen{position:relative;border-radius:8px;overflow:hidden;background:#0b0809;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.tv-screen::before{content:"";display:block;padding-top:56.25%}
+.tv-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10),transparent 38%)}
+.tv-stand{position:absolute;top:100%;left:50%;translate:-50% 0;width:34%;height:44px;pointer-events:none;background:linear-gradient(180deg,#1d1719 0 22px,transparent 22px),linear-gradient(180deg,transparent 22px,#2b2426 22px);clip-path:polygon(42% 0,58% 0,58% 22px,100% 30px,100% 44px,0 44px,0 30px,42% 22px)}
+@media (max-width:980px){
+  .mp-hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .mp-hero .pic.reel{padding:10px 10px 16px;border-radius:14px;margin-bottom:46px}
+  .tv-stand{height:36px}
+  }
+/* rectangular TV, clear of the header curve */
+.mp-hero{padding-top:96px}
+.mp-hero .pic.reel{border-radius:10px}
+.tv-screen{border-radius:2px}
+@media (min-width:981px){.mp-hero .pic.reel{margin-left:clamp(16px,2.5vw,40px)}}
+@media (max-width:980px){.mp-hero{padding-top:40px}.mp-hero .pic.reel{border-radius:8px}}
+@media (min-width:981px){.mp-hero{padding-top:140px}}
+/* "לקדמת הבמה" stays on one line and stands out */
+.mp-hero .lead strong{white-space:nowrap;font-weight:inherit;color:var(--red);background:linear-gradient(transparent 62%,rgba(163,49,61,.16) 62%);padding:0 2px}
+/* Tal 26.12 – bigger TV; the text column is narrower and spans exactly the height of the TV screen */
+@media (min-width:981px){
+  .mp-hero .wrap{grid-template-columns:minmax(0,.72fr) minmax(0,1.75fr);gap:48px;align-items:stretch;max-width:1500px}
+  .mp-hero .copy{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0 66px}
+  .mp-hero .copy .kicker{margin:0}
+  .mp-hero .copy .lead{margin:0}
+  .mp-hero .copy h1{margin:0}
+  .mp-hero{padding-top:120px}
+}
+/* Tal 26.12 – TV turned in 3D toward the text, like the testimonial phones; text block gathered in the middle */
+@media (min-width:981px){
+  .mp-hero .pic.reel{transform:perspective(1400px) rotateY(14deg) rotateZ(-1deg);transform-origin:left center;transition:transform 1.2s var(--ease)}
+  .mp-hero .pic.reel:hover{transform:perspective(1400px) rotateY(6deg)}
+  .mp-hero .copy{justify-content:center;gap:0}
+  .mp-hero .copy .kicker{margin-bottom:14px}
+  .mp-hero .copy .lead{margin-top:30px}
+}
+@media (prefers-reduced-motion:reduce){.mp-hero .pic.reel{transition:none}}
+/* Tal 26.12 – TV holds its angle (no motion); text sits close beside it */
+@media (min-width:981px){
+  .mp-hero .pic.reel,.mp-hero .pic.reel:hover{transform:perspective(1400px) rotateY(14deg) rotateZ(-1deg);transition:none}
+  .mp-hero .wrap{grid-template-columns:minmax(0,max-content) minmax(0,min(810px,58vw));justify-content:center;gap:40px}
+  .mp-hero .copy{max-width:470px}
+}
+@media (min-width:981px){
+  .mp-hero .wrap{grid-template-columns:minmax(0,max-content) minmax(0,min(880px,60vw));gap:28px}
+  .mp-hero .copy{max-width:390px}
+  .mp-hero .pic.reel{margin-left:0}
+}
+/* Tal 26.12 – text block centred in the space between the TV and the page edge */
+@media (min-width:981px){
+  .mp-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,min(880px,60vw));justify-content:stretch;gap:24px;padding-inline-start:24px}
+  .mp-hero .copy{max-width:none;width:max-content;justify-self:center}
+}
+@media (min-width:981px){
+  .mp-hero .wrap{padding-inline:32px}
+  .mp-hero .copy{width:auto;max-width:400px}
+}
+@media (min-width:981px){.mp-hero .wrap>.copy{margin-inline:auto;justify-self:center}}
+@media (min-width:981px){.mp-hero .wrap>.copy{justify-self:start;margin-inline:0}}
+/* centre the text in the visible gap: the turned TV looks ~110px narrower than its box, so nudge half of that toward it */
+@media (min-width:981px){.mp-hero .wrap>.copy{justify-self:center;translate:calc(min(4vw,56px) * -1) 0}}
+/* Tal 26.12 – no kicker; bigger "בתקשורת"; tagline set as a deliberate two-line statement under a short accent rule */
+@media (min-width:981px){
+  .mp-hero h1 .hand{font-size:.8em;margin-top:-.05em}
+  .mp-hero .copy .lead{position:relative;margin-top:44px;padding-top:26px;font-size:clamp(20px,1.75vw,27px);line-height:1.5;letter-spacing:-.005em}
+  .mp-hero .copy .lead::before{content:"";position:absolute;top:0;inset-inline-start:0;width:64px;height:3px;border-radius:3px;background:var(--red)}
+  .mp-hero .lead strong{font-size:1.18em}
+}
+@media (max-width:980px){.mp-hero .lead br{display:none}}
+@media (min-width:981px){
+  .mp-hero .copy{max-width:470px}
+  .mp-hero .copy .lead{font-size:clamp(18px,1.5vw,23px);white-space:nowrap;margin-top:36px;padding-top:24px}
+}
+/* Tal 26.12 – text block starts near the top of the TV; no accent rule */
+@media (min-width:981px){
+  .mp-hero .copy{justify-content:flex-start;padding-top:0}
+  .mp-hero .copy h1{margin-top:-.12em}
+  .mp-hero .copy .lead{padding-top:0;margin-top:30px}
+  .mp-hero .copy .lead::before{content:none}
+}
+/* Tal 26.12 – proportions from her mockup: TV ≈ 53% of the width, text block as wide as the tagline,
+   name on the right, "בתקשורת" hanging to the left, tagline centred under them */
+@media (min-width:981px){
+  .mp-hero .wrap{max-width:none;grid-template-columns:max-content minmax(0,1fr);gap:1.2vw;padding-inline:4.8vw 2.2vw}
+  .mp-hero .wrap>.copy{max-width:none;width:max-content;justify-self:stretch;translate:none;padding-top:2.6vw;display:flex;flex-direction:column;align-items:stretch}
+  .mp-hero .copy h1{display:flex;flex-direction:column;margin:0}
+  .mp-hero .copy h1 .hand{font-size:.9em;align-self:flex-end;margin-top:-.15em}
+  .mp-hero .copy .lead{font-size:clamp(18px,2.15vw,34px);text-align:center;margin-top:5.5vw;line-height:1.45}
+}
+/* the turned TV looks narrower than its box – let the box reach under the text gap so the visible TV is ~53% wide */
+@media (min-width:981px){.mp-hero .wrap>.pic.reel{width:calc(100% + 7vw);justify-self:end}}
+/* the handwritten gradient is painted only inside its box – give the swashes room so no letter edge is clipped */
+.mp-hero h1 .hand{padding:.05em .18em .2em;margin-inline-end:-.18em}
+.mp-hero h1 .hand{padding:.08em .3em .3em;margin-inline-end:-.3em;margin-bottom:-.2em}

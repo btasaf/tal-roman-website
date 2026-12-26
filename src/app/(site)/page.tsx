@@ -25,6 +25,24 @@ const PRESS = [
   { img: '/assets/img/media-8.webp', logo: 'ynet', logoAlt: 'ynet', upper: 'בלוג וידאו בנושא מיניות', title: '8 אורגזמות שכל אישה יכולה לחוות' },
 ]
 
+// Testimonial button: a spinning label ring around a play triangle
+const ringChars = (label: string) => [...`${label} • `]
+function PlayRing({ label = 'לצפייה בעדות המלאה' }: { label?: string }) {
+  const ring = ringChars(label)
+  return (
+    <span className="ph-play" aria-hidden="true">
+      <svg className="ph-ring" viewBox="0 0 100 100">
+        {ring.map((ch, i) => (
+          <text key={i} x="50" y="9" textAnchor="middle" dominantBaseline="middle" transform={`rotate(${(-i * 360) / ring.length} 50 50)`}>{ch}</text>
+        ))}
+      </svg>
+      <span className="ph-core">
+        <svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" /></svg>
+      </span>
+    </span>
+  )
+}
+
 export default function HomePage() {
   return (
     <main id="main">
@@ -468,26 +486,31 @@ export default function HomePage() {
                 <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
                 <span className="sc-photo is-vid" role="button" tabIndex={0} aria-label="לצפייה בעינב מספרת" data-video="/assets/video/tst-einav.mp4">
                   <img src="/assets/img/tst-einav.webp" alt="עינב" loading="lazy" />
-                  <span className="ph-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" /></svg></span>
+                  <PlayRing />
                 </span>
                 <span className="sc-body">
                   <span className="sc-mark" aria-hidden="true">”</span>
-                  <span className="sc-quote"><b>זה נראה לי אחד הדברים הכי מדהימים שיכולתי לעשות בשביל עצמי.</b> באתי מתוך קשיים עם בן הזוג, ואחרי הרבה תרגולים מהקורס, וגם אחרי ששיתפתי אותו בתהליך, הצלחנו לשחרר, ליהנות, לשחק ולחוות בלי לחץ להגיע לשום מקום. שווה כל רגע.</span>
+                  <span className="sc-quote"><b>"זה נראה לי אחד הדברים הכי מדהימים שיכולתי לעשות בשביל עצמי.</b> באתי מתוך קשיים עם בן הזוג, ואחרי הרבה תרגולים מהקורס, וגם אחרי ששיתפתי אותו בתהליך, הצלחנו לשחרר, ליהנות, לשחק ולחוות בלי לחץ להגיע לשום מקום. שווה כל רגע."</span>
                   <span className="sc-who"><b>עינב</b><small>משתתפת בקורס לנשים</small></span>
                 </span>
                 <span className="sc-home" aria-hidden="true"></span>
               </span>
             </div>
-            <div className="vid txt sc rv d2">
+            <div className="vid txt sc sc-read rv d2">
               <span className="hw hw1" aria-hidden="true"></span><span className="hw hw2" aria-hidden="true"></span><span className="hw hw3" aria-hidden="true"></span><span className="hw hw4" aria-hidden="true"></span>
               <span className="tq">
                 <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
-                <span className="sc-photo">
+                <span className="sc-photo is-vid" role="button" tabIndex={0} aria-label="לקריאת העדות המלאה של דוד כהן" data-read="">
                   <img src="/assets/img/tst-david.webp" alt="דוד כהן" loading="lazy" />
+                  <PlayRing label="לקריאת העדות המלאה" />
+                </span>
+                <span className="sc-full" hidden>
+                  <span className="sc-quote"><b>"היכולת שלך להעביר חומר טעון רגשית, שבחלק מהחברה הוא טאבו, ברגישות ובהקשבה.</b> שיתפת אותנו בטיפים יוצאים מן הכלל, בהדגמות, בחוויות אישיות, וגם בצידה לדרך, איך להתקדם הלאה. ממליץ בחום למי שמיניות קשובה ותקשורת בין־אישית קשובה חשובה לו."</span>
+                  <span className="sc-who"><b>דוד כהן</b><small>מה נשים באמת רוצות במיטה</small></span>
                 </span>
                 <span className="sc-body">
                   <span className="sc-mark" aria-hidden="true">”</span>
-                  <span className="sc-quote"><b>היכולת שלך להעביר חומר טעון רגשית, שבחלק מהחברה הוא טאבו, ברגישות ובהקשבה.</b> שיתפת אותנו בטיפים יוצאים מן הכלל, בהדגמות, בחוויות אישיות, וגם בצידה לדרך, איך להתקדם הלאה.</span>
+                  <span className="sc-quote"><b>"היכולת שלך להעביר חומר טעון רגשית, שבחלק מהחברה הוא טאבו, ברגישות ובהקשבה.</b> שיתפת אותנו בטיפים יוצאים מן הכלל, בהדגמות, בחוויות אישיות, וגם בצידה לדרך, איך להתקדם הלאה."</span>
                   <span className="sc-who"><b>דוד כהן</b><small>מה נשים באמת רוצות במיטה</small></span>
                 </span>
                 <span className="sc-home" aria-hidden="true"></span>
@@ -499,11 +522,11 @@ export default function HomePage() {
                 <span className="sc-bar" aria-hidden="true"><span>9:41</span><span className="sc-ic"><i></i><i></i><i></i><i></i><b></b></span></span>
                 <span className="sc-photo is-vid" role="button" tabIndex={0} aria-label="לצפייה בשרית וגדי מספרים" data-yt="00RhAk681MI">
                   <img src="/assets/img/tst-sarit-gadi.webp" alt="שרית וגדי פלאצ׳י" loading="lazy" />
-                  <span className="ph-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" /></svg></span>
+                  <PlayRing />
                 </span>
                 <span className="sc-body">
                   <span className="sc-mark" aria-hidden="true">”</span>
-                  <span className="sc-quote">סדנה נהדרת, מקצועית ואיכותית, ומאוד נהנינו. <b>זה העמיק את הקשר בינינו.</b></span>
+                  <span className="sc-quote">"סדנה נהדרת, מקצועית ואיכותית, ומאוד נהנינו. <b>זה העמיק את הקשר בינינו."</b></span>
                   <span className="sc-who"><b>שרית וגדי פלאצ׳י</b><small>סדנה זוגית</small></span>
                 </span>
                 <span className="sc-home" aria-hidden="true"></span>

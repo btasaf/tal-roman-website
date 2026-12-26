@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Typewriter from '@/components/site/Typewriter'
+import AcademyCourses, { type AcademyCourse } from '@/components/site/AcademyCourses'
 
 const TITLE = 'SexAcademy – הקורסים של טל רומן'
 const DESC = 'המקום ללמוד, לדעת ולגלות הכל על המיניות שלך (ושל מי שאיתך) – צעד אחר צעד, בפרטיות מוחלטת ותמיד בקצב שלך.'
@@ -11,6 +12,16 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.talroman.com/sexacademy' },
   openGraph: { title: TITLE, description: DESC, url: 'https://www.talroman.com/sexacademy', locale: 'he_IL', type: 'website', images: ['/assets/img/wide-cut.webp'] },
 }
+
+// Tal 26.12 – courses with their filter tags (see AcademyCourses)
+const COURSES: AcademyCourse[] = [
+  { href: '/courses/what-woman-wants', tags: ['digital', 'men'], img: '/assets/img/course-women.webp', fx: '0.5', fy: '0.12', title: 'מה נשים *באמת* רוצות במיטה?', text: 'לגברים ששואפים להוביל את האישה שאיתם לעונג שהיא לא חוותה מעולם, ולהרגיש נחשקים ומוערכים כמו שמגיע להם' },
+  { href: '/courses/two-for-tantra', tags: ['digital', 'couples'], img: '/assets/img/tantra.webp', fx: '0.487', fy: '0.349', title: 'שניים לטנטרה', text: 'לזוגות שרוצים לקחת את האינטימיות ביניהם לשלב הבא' },
+  { href: '/courses/talk-me-into-it', tags: ['digital', 'women', 'men', 'couples'], img: '/assets/img/course-talk.webp', fx: '0.395', fy: '0.29', title: 'TALK ME INTO IT – צופן השיח האינטימי', text: 'הקורס שילמד אתכם להשתמש במילים, בטון ובקול כדי לעורר תשוקה ולהכניס עוד משחק ועונג למיטה, בקלות ובמהירות.' },
+  { href: '/courses/what-man-wants', tags: ['digital', 'women'], img: '/assets/img/course-men.webp', fx: '0.36', fy: '0.339', title: 'מה גברים רוצים במיטה?', text: 'לנשים שרוצות לסחוף אותו, להעצים את התשוקה ביחד ולגרום לו להיפתח אליהן יותר' },
+  { href: '/courses/personal-tantra', tags: ['physical', 'couples', 'personal'], img: 'https://cdn.sanity.io/images/f2dms55f/production/0256cbe4e89c738f88c0fc6590bda3da4dde6389-1280x853.jpg?w=900&fm=webp', fx: '0.5', fy: '0.4', title: 'סדנת טנטרה פרטית לזוגות', text: 'סדנה ייחודית שנועדה להעצים את העונג, התקשורת והחיבור הזוגי באופן חוויתי, אינטימי ומרגש' },
+  { href: '/personal-coaching', tags: ['physical', 'digital', 'personal', 'women', 'men', 'couples'], img: '/assets/img/soft-wine.webp', fx: '0.5', fy: '0.2', title: 'ליווי אישי', text: 'ליווי רגשי אישי ומקצועי בנושא מיניות, אינטימיות ויחסים — תהליך מעמיק במרחב בטוח ולא שיפוטי' },
+]
 
 export default function SexAcademyPage() {
   return (
@@ -63,83 +74,15 @@ export default function SexAcademyPage() {
             <p className="lead rv d3">
               מה מדליק אותך? מה עושה טוב למי שאיתך? וכמה דרכים קיימות ליהנות ביחד? כאן הסקרנות, הרצונות וגם האתגרים האינטימיים שלך מקבלים הכוונה - צעד אחר צעד, בפרטיות מוחלטת ותמיד בקצב שלך.
             </p>
+            {/* Tal 26.12 – bridge line, visible in the opening screen just under the text box */}
+            <p className="acad-ask rv d4">
+              <span className="acad-ask-q">ועכשיו רק שאלה אחת..</span>{' '}
+              <span className="acad-ask-hand">מאיפה בא לך להתחיל? :)</span>
+            </p>
           </div>
         </section>
-        <section>
-          <div className="wrap acad-grid">
-            <Link className="ccard rv d1" href="/courses/what-woman-wants">
-              <div className="img reveal-img">
-                <img data-fx="0.5" data-fy="0.12" src="/assets/img/course-women.webp" alt="" loading="lazy" />
-                <span className="n">01</span>
-              </div>
-              <div className="body">
-                <div>
-                  <h3>מה נשים *באמת* רוצות במיטה?</h3>
-                  <p>
-                    לגברים ששואפים להוביל את האישה שאיתם לעונג שהיא לא חוותה מעולם, ולהרגיש נחשקים ומוערכים כמו שמגיע להם
-                  </p>
-                </div>
-                <span className="go">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6">
-                    <path d="M20 12H4m6-6-6 6 6 6" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-            <Link className="ccard rv d2" href="/courses/two-for-tantra">
-              <div className="img reveal-img">
-                <img data-fx="0.487" data-fy="0.349" src="/assets/img/tantra.webp" alt="" loading="lazy" />
-                <span className="n">02</span>
-              </div>
-              <div className="body">
-                <div>
-                  <h3>שניים לטנטרה</h3>
-                  <p>לזוגות שרוצים לקחת את האינטימיות ביניהם לשלב הבא</p>
-                </div>
-                <span className="go">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6">
-                    <path d="M20 12H4m6-6-6 6 6 6" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-            <Link className="ccard rv d1" href="/courses/talk-me-into-it">
-              <div className="img reveal-img">
-                <img data-fx="0.395" data-fy="0.29" src="/assets/img/course-talk.webp" alt="" loading="lazy" />
-                <span className="n">03</span>
-              </div>
-              <div className="body">
-                <div>
-                  <h3>TALK ME INTO IT – צופן השיח האינטימי</h3>
-                  <p>
-                    הקורס שילמד אתכם להשתמש במילים, בטון ובקול כדי לעורר תשוקה ולהכניס עוד משחק ועונג למיטה, בקלות ובמהירות.
-                  </p>
-                </div>
-                <span className="go">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6">
-                    <path d="M20 12H4m6-6-6 6 6 6" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-            <Link className="ccard rv d2" href="/courses/what-man-wants">
-              <div className="img reveal-img">
-                <img data-fx="0.36" data-fy="0.339" src="/assets/img/course-men.webp" alt="" loading="lazy" />
-                <span className="n">04</span>
-              </div>
-              <div className="body">
-                <div>
-                  <h3>מה גברים רוצים במיטה?</h3>
-                  <p>לנשים שרוצות לסחוף אותו, להעצים את התשוקה ביחד ולגרום לו להיפתח אליהן יותר</p>
-                </div>
-                <span className="go">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6">
-                    <path d="M20 12H4m6-6-6 6 6 6" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-          </div>
+        <section className="acad-list">
+          <AcademyCourses courses={COURSES} />
         </section>
     </main>
   )
