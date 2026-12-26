@@ -81,3 +81,87 @@
 .cm-fb{align-items:stretch}.cm-box.has-cover .cm-btn{margin-top:auto;position:relative;top:0}.cm-box.has-cover .cm-fbmeta{margin-bottom:14px}
 .cm-box.has-cover .cm-btn{left:auto;right:auto;bottom:auto;translate:none;align-self:center}
 .cm-box.has-cover .cm-cover{aspect-ratio:1200/414;object-fit:cover}
+/* Tal 26.12 – WhatsApp groups as 3D phones (tilted toward each other, like the testimonial phones) */
+.cm-phones{max-width:900px;gap:clamp(40px,6vw,90px);padding-top:40px;perspective:1400px;align-items:start}
+.cm-phone{position:relative;width:min(100%,340px);justify-self:center;aspect-ratio:9/18.5;padding:11px;border-radius:48px;
+  background:linear-gradient(145deg,#3b3436,#151112 45%,#2b2426);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 0 0 1px #0d0a0b,-24px 34px 56px -24px rgba(47,22,28,.55);transition:transform .8s var(--ease)}
+.cm-phone::before{content:"";position:absolute;top:22px;left:50%;translate:-50% 0;width:84px;height:24px;border-radius:14px;background:#000;z-index:3}
+.cm-phone.p1{transform:rotateY(-12deg) rotateZ(1.5deg)}
+.cm-phone.p2{transform:rotateY(12deg) rotateZ(-1.5deg)}
+.cm-phone:hover{transform:none}
+.cm-screen{position:relative;height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;
+  background:#EFE7DD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='6' cy='6' r='1.2' fill='%23d8ccbe'/%3E%3Ccircle cx='26' cy='22' r='1' fill='%23d8ccbe'/%3E%3C/svg%3E")}
+.cm-wa-top{display:flex;align-items:center;gap:10px;padding:58px 16px 12px;background:#2E6B45;color:#fff;text-align:start}
+.cm-wa-top .av{width:38px;height:38px;flex:none;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.cm-wa-top h3{font:700 17px/1.2 var(--display);color:#fff}
+.cm-wa-top small{font-size:12.5px;opacity:.8}
+.cm-chat{flex:1;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:8px;text-align:start}
+.bub{align-self:flex-start;max-width:92%;margin:0;padding:9px 12px;border-radius:12px 12px 12px 3px;background:#fff;font-size:14px;line-height:1.5;color:#2E2522;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.hi{background:#FCE9E6;color:var(--red);font-weight:700}
+.bub.list{list-style:none}
+.bub.list li{position:relative;padding-inline-start:14px}
+.bub.list li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#2E6B45}
+.cm-phone .cm-btn.wa{margin:0 14px 22px;align-self:stretch;position:static;translate:none}
+.cm-phone .cm-free{position:absolute;top:-18px;left:50%;translate:-50% 0;z-index:4;margin:0;white-space:nowrap}
+@media (max-width:620px){.cm-phone.p1,.cm-phone.p2{transform:none}}
+.cm-phone{width:min(100%,310px);aspect-ratio:9/17}
+.cm-chat{padding:12px 10px;gap:7px}
+.bub{font-size:13.5px;padding:8px 11px}
+.cm-wa-top{padding-top:54px}
+/* animated gift on the free-content badge: the box wobbles and the lid pops up, then rests */
+.cm-free::before{content:none}
+.cm-free{gap:8px;padding:8px 18px 8px 16px;font-size:15px}
+.cm-free .cm-gift{width:26px;height:26px;overflow:visible;animation:giftWobble 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.cm-free .cm-gift .lid,.cm-free .cm-gift .body{fill:#F6D58E}
+.cm-free .cm-gift .rib{fill:#fff}
+.cm-free .cm-gift .lid{transform-box:fill-box;transform-origin:50% 100%;animation:giftLid 2.6s ease-in-out infinite}
+@keyframes giftWobble{0%,55%,100%{rotate:0deg}62%{rotate:-12deg}70%{rotate:10deg}78%{rotate:-6deg}86%{rotate:3deg}}
+@keyframes giftLid{0%,58%,100%{translate:0 0;rotate:0deg}68%{translate:0 -6px;rotate:-10deg}80%{translate:0 -2px;rotate:6deg}90%{translate:0 0;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.cm-free .cm-gift,.cm-free .cm-gift .lid{animation:none}}
+/* Tal 26.12 – phone screens styled after real WhatsApp (dark mode) group screens; no member names shown */
+.cm-screen{background:#0b0b0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='%23222'/%3E%3Ccircle cx='30' cy='26' r='1.1' fill='%23222'/%3E%3C/svg%3E");color:#e9edef}
+.cm-sbar{display:flex;justify-content:space-between;align-items:center;padding:18px 26px 0;font:600 13px/1 var(--body);color:#fff;direction:ltr}
+.cm-sbar span{order:2}
+.cm-sbar i{order:1;width:22px;height:11px;border:1.5px solid #fff;border-radius:3px;opacity:.9}
+.cm-wa-top{display:none}
+.cm-wa-info{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 14px 14px;text-align:center;border-bottom:1px solid #1f1f1f}
+.cm-wa-info .av{width:74px;height:74px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1f1f1f}
+.cm-wa-info h3{font:700 16.5px/1.3 var(--body);color:#fff;margin-top:4px}
+.cm-wa-info small{font-size:12.5px;color:#8696a0}
+.cm-chat{padding:12px 10px}
+.bub{background:#1f2c34;color:#e9edef;box-shadow:none;border-radius:10px 10px 10px 3px}
+.bub.hi{background:#3a1d22;color:#ffb3ba}
+.bub.list li::before{background:#25D366}
+.bub.post{padding:4px;overflow:hidden}
+.bub.post img{display:block;width:100%;border-radius:7px;aspect-ratio:600/420;object-fit:cover;object-position:center 25%}
+.bub.post figcaption{padding:7px 8px 4px;font-size:13.5px;line-height:1.5}
+.cm-phone .cm-btn.wa{background:#21C063;color:#0b0b0b}
+.cm-phone .cm-btn.wa:hover{filter:brightness(1.06)}
+.cm-phone::before{top:14px;width:78px;height:22px}
+.bub.post img{aspect-ratio:600/300}.cm-wa-info{padding-top:22px;gap:4px}.cm-wa-info .av{width:64px;height:64px}
+/* Tal 26.12 v2 – rows: small 3D phone showing a real screenshot (member names removed) + the explanation beside it */
+.cm-wa-rows{max-width:1000px;margin:36px auto 0;display:grid;gap:clamp(44px,6vw,80px)}
+.cm-wa-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;perspective:1400px}
+.cm-wa-row.r2{grid-template-columns:minmax(0,1fr) auto}
+.cm-wa-row.r2 .cm-phone{order:2}
+.cm-wa-rows .cm-phone{width:clamp(200px,20vw,250px);aspect-ratio:828/1792;padding:8px;border-radius:38px}
+.cm-wa-rows .cm-phone::before{top:15px;width:64px;height:18px;border-radius:10px}
+.cm-wa-rows .cm-phone.p1{transform:rotateY(-14deg) rotateZ(1.5deg)}
+.cm-wa-rows .cm-phone.p2{transform:rotateY(14deg) rotateZ(-1.5deg)}
+.cm-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:31px}
+.cm-wa-text{text-align:start;display:flex;flex-direction:column;align-items:flex-start}
+.cm-wa-text h3{font:700 clamp(26px,2.4vw,34px)/1.2 var(--display);color:var(--forest)}
+.cm-wa-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:15px;color:#2E6B45}
+.cm-wa-text .cm-free-lead{margin-top:14px;color:var(--red);font:700 19px/1.4 var(--display)}
+.cm-wa-text .desc{margin-top:10px;font-size:17px;line-height:1.65;color:#4a4240;max-width:52ch}
+.cm-ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.cm-ticks li{position:relative;padding-inline-start:30px;font-size:16.5px;line-height:1.5;color:#2E2522}
+.cm-ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.2em;width:20px;height:20px;border-radius:50%;background:#2E6B45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.cm-wa-text .cm-btn.wa{margin-top:22px;background:#2E6B45;color:#fff;min-width:240px}
+.cm-wa-text .cm-free{position:static;translate:none;margin:0 0 14px}
+@media (max-width:760px){
+  .cm-wa-row,.cm-wa-row.r2{grid-template-columns:1fr;justify-items:center}
+  .cm-wa-row.r2 .cm-phone{order:0}
+  .cm-wa-rows .cm-phone.p1,.cm-wa-rows .cm-phone.p2{transform:none}
+  .cm-wa-text{align-items:center;text-align:center}
+}

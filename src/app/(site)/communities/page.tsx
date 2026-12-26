@@ -45,14 +45,32 @@ const facebookGroups = [
 const whatsappGroups = [
   {
     title: 'תכנים, אירועים ומפגשים',
+    waName: 'תכנים|אירועים|מפגשים 🌺',
+    members: '120',
+    shot: '/assets/img/wa-shot-events.webp',
     description: 'זו קהילה שנועדה ליצירת חיבור, שיח ושיתופים סביב עולמות של יחסים, זוגיות, מיניות והתפתחות אישית.',
+    bullets: [
+      'שיתופים על אירועים, סדנאות ומפגשים מהקהילה',
+      'הזדמנויות לחיבורים ושיתופי פעולה',
+      'הזמנות למפגשי אונליין',
+      'מרחב לשיח מכבד, פתוח ובריא',
+    ],
     href: 'https://chat.whatsapp.com/JkbCR2ofFuu5X0lAKBucX0',
   },
   {
     title: 'יחסים וזוגיות',
+    waName: 'טל רומן - יחסים, זוגיות ואינטימיות בריאה ❤️ חינמיים ומתנות ❤️',
+    members: '541',
+    shot: '/assets/img/wa-shot-free.webp',
     badge: 'תכנים ומתנות ללא עלות',
     lead: 'קבוצה שמיועדת לקבלת תכנים ומתנות – ללא עלות ובמתנה',
     description: 'הקהילה נועדה לאפשר לכם להעמיק, ללמוד ולקבל כלים משמעותיים לעולמות של זוגיות, חיבור רגשי, אינטימיות ומיניות בריאה.',
+    bullets: [
+      'תכנים חינמיים, מתנות וכלים פרקטיים',
+      'הזמנות מוקדמות והטבות מיוחדות לסדנאות',
+      'ידע איכותי מעולמות היחסים והמיניות',
+      'עדכונים חשובים — בלי הצפה ובלי ספאם',
+    ],
     href: 'https://chat.whatsapp.com/FPZYN0ApHYp2tlYXVasGdm',
   },
 ]
@@ -101,16 +119,35 @@ export default function CommunitiesPage() {
       <section className="cm-wa" id="whatsapp">
         <div className="wrap">
           <h2 className="cm-h rv">קהילות הוואטסאפ</h2>
-          <div className="cm-wa-grid">
+          {/* Tal 26.12 – each WhatsApp group: a small 3D phone with a real (anonymised) screenshot, explanation beside it */}
+          <div className="cm-wa-rows">
             {whatsappGroups.map((g, i) => (
-              <article key={g.title} className={`cm-box rv d${i + 1}`}>
-                {'badge' in g && <p className="cm-free">{g.badge}</p>}
-                <h3>{g.title}</h3>
-                {'lead' in g && <p className="cm-free-lead">{g.lead}</p>}
-                <p className="desc">{g.description}</p>
-                <a className="cm-btn wa" href={g.href} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon size={20} /> הצטרפות לקבוצה
-                </a>
+              <article key={g.title} className={`cm-wa-row r${i + 1}`}>
+                <div className={`cm-phone p${i + 1} rv`}>
+                  <img className="cm-shot" src={g.shot} alt={`צילום מסך מקבוצת הוואטסאפ ${g.waName}`} loading="lazy" />
+                </div>
+                <div className="cm-wa-text rv d1">
+                  {'badge' in g && (
+                    <p className="cm-free">
+                      <svg className="cm-gift" viewBox="0 0 32 32" aria-hidden="true">
+                        <g className="lid"><path d="M16 9c-2-4-7-5-7-1.6C9 9.5 12 10 16 10c4 0 7-.5 7-2.6C23 4 18 5 16 9Z" /><rect x="4" y="10" width="24" height="6" rx="1.5" /></g>
+                        <rect className="body" x="6" y="16" width="20" height="13" rx="1.5" />
+                        <rect className="rib" x="14.5" y="16" width="3" height="13" />
+                      </svg>
+                      {g.badge}
+                    </p>
+                  )}
+                  <h3>{g.title}</h3>
+                  <p className="cm-wa-meta"><WhatsAppIcon size={16} /> קבוצת וואטסאפ · {g.members} חברים</p>
+                  {'lead' in g && <p className="cm-free-lead">{g.lead}</p>}
+                  <p className="desc">{g.description}</p>
+                  <ul className="cm-ticks">
+                    {g.bullets.map((b) => <li key={b}>{b}</li>)}
+                  </ul>
+                  <a className="cm-btn wa" href={g.href} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon size={20} /> הצטרפות לקבוצה
+                  </a>
+                </div>
               </article>
             ))}
           </div>
