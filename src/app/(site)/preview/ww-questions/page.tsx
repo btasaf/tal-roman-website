@@ -414,9 +414,6 @@ export default function Page() {
         <div className="q13-card">
           <h2 id="q13-h">אז כמה זה עולה?</h2>
           <p className="q13-price"><span className="lead">עכשיו במחיר מיוחד של רק</span><span className="now">389 ש״ח</span><span className="was">במקום <span className="old">699 ש״ח<i aria-hidden="true" /></span></span></p>
-          <ul className="q13-inc">
-            {INCLUDES.map((t) => <li key={t}>{t}</li>)}
-          </ul>
           <WwOrderForm />
           <div className="q13-guard">
             <span className="q13-seal" aria-hidden="true"><b>100%</b><small>אחריות</small></span>
