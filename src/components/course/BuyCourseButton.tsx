@@ -10,10 +10,11 @@ interface Props {
   /** '' = green, 'red' = bordeaux (default), 'copper' (on bordeaux) */
   variant?: '' | 'red' | 'copper'
   className?: string
+  arrow?: boolean
 }
 
 // Buy button – opens the purchase page in a new tab and reports `click_buy_course/<slug>` to the CRM.
-export default function BuyCourseButton({ href, label, slug, variant = 'red', className = '' }: Props) {
+export default function BuyCourseButton({ href, label, slug, variant = 'red', className = '', arrow = true }: Props) {
   const { track } = useCrmTracking()
   const cls = ['btn', variant, className].filter(Boolean).join(' ')
   return (
@@ -25,7 +26,7 @@ export default function BuyCourseButton({ href, label, slug, variant = 'red', cl
       onClick={() => track(`click_buy_course/${slug}`)}
     >
       <Lbl>{label || 'לרכישה עכשיו'}</Lbl>
-      <Arrow />
+      {arrow && <Arrow />}
     </a>
   )
 }

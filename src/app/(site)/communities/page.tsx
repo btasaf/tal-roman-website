@@ -38,115 +38,130 @@ function WhatsAppIcon({ size = 18 }: { size?: number }) {
 // Tal 26.12 – redesign after her mockup: compact opening with the photo, the 22,000+ figure and both
 // Facebook communities; WhatsApp groups on a sage band; no hearts, works for women and men alike.
 const facebookGroups = [
-  { title: 'קהילת מתחברים', who: 'לגברים', fbName: 'מתחברים - גברים מדברים מיניות, יחסים ושאר ירקות', members: '10.0K', cover: '/assets/img/community-men-v3.webp', href: 'https://www.facebook.com/groups/1104647316547930/' },
-  { title: 'קהילת מתחברות', who: 'לנשים', fbName: 'מתחברות - נשים מתחברות לגוף, למיניות ולגברים', members: '12.0K', cover: '/assets/img/community-women-v3.webp', href: 'https://www.facebook.com/groups/220886165935825/' },
+  { title: 'קהילת מתחברים', who: 'לגברים', join: 'להצטרפות לקהילת מתחברים', memberWord: 'חברים', fbName: 'מתחברים - גברים מדברים מיניות, יחסים ושאר ירקות', members: '10,000', cover: '/assets/img/community-men-v3.webp', href: 'https://www.facebook.com/groups/1104647316547930/' },
+  { title: 'קהילת מתחברות', who: 'לנשים', join: 'להצטרפות לקהילת מתחברות', memberWord: 'חברות', fbName: 'מתחברות - נשים מתחברות לגוף, למיניות ולגברים', members: '12,000', cover: '/assets/img/community-women-v3.webp', href: 'https://www.facebook.com/groups/220886165935825/' },
 ]
 
+// Tal 26.12 – the line + highlight of each group are from her mockup
 const whatsappGroups = [
   {
     title: 'תכנים, אירועים ומפגשים',
-    waName: 'תכנים|אירועים|מפגשים 🌺',
-    members: '120',
-    shot: '/assets/img/wa-shot-events.webp',
-    description: 'זו קהילה שנועדה ליצירת חיבור, שיח ושיתופים סביב עולמות של יחסים, זוגיות, מיניות והתפתחות אישית.',
-    bullets: [
-      'שיתופים על אירועים, סדנאות ומפגשים מהקהילה',
-      'הזדמנויות לחיבורים ושיתופי פעולה',
-      'הזמנות למפגשי אונליין',
-      'מרחב לשיח מכבד, פתוח ובריא',
-    ],
+    members: '674',
+    face: '/assets/img/wa-group-events.webp',
+    badge: 'כל האירועים והמפגשים שלי',
+    icon: 'calendar',
+    text: 'כאן אפשר להתעדכן באירועים, סדנאות ומפגשים שאני מקיימת ובפרויקטים חדשים.',
     href: 'https://chat.whatsapp.com/JkbCR2ofFuu5X0lAKBucX0',
   },
   {
-    title: 'יחסים וזוגיות',
-    waName: 'טל רומן - יחסים, זוגיות ואינטימיות בריאה ❤️ חינמיים ומתנות ❤️',
+    title: 'טל רומן - יחסים, זוגיות ואינטימיות בריאה, חינמיים ומתנות',
     members: '541',
-    shot: '/assets/img/wa-shot-free.webp',
-    badge: 'תכנים ומתנות ללא עלות',
-    lead: 'קבוצה שמיועדת לקבלת תכנים ומתנות – ללא עלות ובמתנה',
-    description: 'הקהילה נועדה לאפשר לכם להעמיק, ללמוד ולקבל כלים משמעותיים לעולמות של זוגיות, חיבור רגשי, אינטימיות ומיניות בריאה.',
-    bullets: [
-      'תכנים חינמיים, מתנות וכלים פרקטיים',
-      'הזמנות מוקדמות והטבות מיוחדות לסדנאות',
-      'ידע איכותי מעולמות היחסים והמיניות',
-      'עדכונים חשובים — בלי הצפה ובלי ספאם',
-    ],
+    face: '/assets/img/wa-group-free.webp',
+    badge: 'תכנים והדרכות במתנה',
+    icon: 'gift',
+    text: 'לקבל ממני ידע, כלים והדרכות במתנה בנושאי מיניות, זוגיות ואינטימיות.',
     href: 'https://chat.whatsapp.com/FPZYN0ApHYp2tlYXVasGdm',
   },
 ]
 
-const HOW = [
-  'למידה על חיבור לגוף, מיניות ויחסים דרך מורים מובילים שמתנדבים ומעניקים מהידע שלהם כל שבוע',
-  'שיתוף וקבלת תמיכה בכל הנושאים הכי מורכבים',
-  'למידה מרתקת על המין השני דרך שיח בריא בין גברים ונשים',
-  'היכרויות וחברויות עם נשים וגברים איכותיים — במפגשי זום מהנים ובעתיד גם פנים מול פנים',
-]
+function GiftIcon() {
+  return (
+    <svg className="cm-gift" viewBox="0 0 32 32" aria-hidden="true">
+      <g className="lid"><path d="M16 9c-2-4-7-5-7-1.6C9 9.5 12 10 16 10c4 0 7-.5 7-2.6C23 4 18 5 16 9Z" /><rect x="4" y="10" width="24" height="6" rx="1.5" /></g>
+      <rect className="body" x="6" y="16" width="20" height="13" rx="1.5" />
+      <rect className="rib" x="14.5" y="16" width="3" height="13" />
+    </svg>
+  )
+}
+
+function PeopleIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2" />
+    </svg>
+  )
+}
+
+function CalendarIcon() {
+  return (
+    <svg className="cm-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle className="dot" cx="12" cy="15" r="1.6" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function JoinBtn({ href }: { href: string }) {
+  return (
+    <a className="cm-btn wa" href={href} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon size={20} /> הצטרפות לקבוצה
+    </a>
+  )
+}
 
 export default function CommunitiesPage() {
   return (
     <main id="main" className="cm-page">
-      <section className="cm-hero" id="facebook">
+      {/* Tal 26.12 – after her mockup: round photo with a sweeping arc, text beside it, then Facebook,
+          a soft wave into the WhatsApp band with two phones */}
+      <section className="cm-hero">
         <div className="wrap">
           <div className="cm-copy">
-            <h1 className="cm-title rv">מתחברים ומתחברות</h1>
-            <p className="cm-stat rv d1"><span dir="ltr">22,000+</span></p>
-            <p className="cm-statline rv d1">נשים וגברים שלומדים, משתפים ותומכים זה בזה</p>
-            <p className="cm-tag rv d2">מרחב לשיח פתוח, למידה וחיבור</p>
-            <div className="cm-fb rv d3">
-              {facebookGroups.map((g) => (
-                <article key={g.title} className={`cm-box${'cover' in g ? ' has-cover' : ''}`}>
-                  {'cover' in g && <img className="cm-cover" src={g.cover} alt={`כריכת ${g.title} בפייסבוק`} />}
-                  <h2>{g.title}</h2>
-                  <p>{g.who}</p>
-                  <p className="cm-fbname">{g.fbName}</p>
-                  <p className="cm-fbmeta">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10V8A5 5 0 0 0 7 8v2H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1Zm-8-2a3 3 0 0 1 6 0v2H9Z" /></svg>
-                    קבוצה פרטית · <b>{g.members} חברים בקבוצה</b>
-                  </p>
-                  <a className="cm-btn fb" href={g.href} target="_blank" rel="noopener noreferrer">
-                    <FacebookIcon size={20} /> לקהילה בפייסבוק
-                  </a>
-                </article>
-              ))}
-            </div>
+            <h1 className="cm-title rv">בא לך להיות חלק מקהילה תומכת שבה אפשר לדבר על הכל?</h1>
+            <p className="cm-sub-red rv d1">כי לפעמים כל מה שצריך זה מקום לדבר בו בחופשיות</p>
+            <p className="cm-intro rv d2">יצרתי קהילות דיגיטליות שבהן כבר למעלה מ־22,000 נשים וגברים משתפים, מתייעצים, לומדים ותומכים זה בזה בכל מה שקשור למיניות, יחסים ואינטימיות.{' '}<span className="cm-u">וכל זה בלי להוציא שקל..</span></p>
+            <p className="cm-hand rv d4"><span className="hand">אשמח לראות אותך בקהילה שלנו!</span></p>
           </div>
           <div className="cm-pic rv">
-            <img data-fx="0.4" data-fy="0.25" src="/assets/img/big-158.webp" alt="מפגש קהילה של טל רומן — חיבוק קבוצתי" />
+            <svg className="cm-arc" viewBox="0 0 200 200" aria-hidden="true">
+              <path className="a1" d="M28 150A85 85 0 0 1 150 22" />
+              <path className="a2" d="M178 70A85 85 0 0 1 60 182" />
+            </svg>
+            <img src="/assets/img/big-158.webp" alt="מפגש קהילה של טל רומן — חיבוק קבוצתי" />
           </div>
         </div>
       </section>
 
-      <section className="cm-wa" id="whatsapp">
+      <section className="cm-fbs" id="facebook">
         <div className="wrap">
-          <h2 className="cm-h rv">קהילות הוואטסאפ</h2>
-          {/* Tal 26.12 – each WhatsApp group: a small 3D phone with a real (anonymised) screenshot, explanation beside it */}
-          <div className="cm-wa-rows">
+          <h2 className="cm-lineh rv"><FacebookIcon size={30} /> קהילות הפייסבוק</h2>
+          <div className="cm-fbgrid">
+            {facebookGroups.map((g, i) => (
+              <article key={g.title} className={`cm-fbg rv d${i + 1}`}>
+                <p className="cm-who">{g.who}</p>
+                <img className="cm-cover" src={g.cover} alt={`כריכת ${g.title} בפייסבוק`} loading="lazy" />
+                <h3>{g.fbName}</h3>
+                <p className="cm-fbmeta">קבוצה פרטית · <b>{g.members}</b> {g.memberWord} בקבוצה</p>
+                <a className="cm-btn fb" href={g.href} target="_blank" rel="noopener noreferrer">
+                  <FacebookIcon size={20} /> {g.join}
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cm-was" id="whatsapp">
+        <svg className="cm-wave top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 480 0 720 30s480 60 720 10V90H0Z" /></svg>
+        <div className="wrap">
+          <p className="cm-wa-hand rv"><span className="hand">ואם בא לך שנישאר בקשר גם בנייד...</span></p>
+          <h2 className="cm-wa-h rv d1">קהילות הוואטסאפ שלי <WhatsAppIcon size={44} /></h2>
+          <p className="cm-wsub rv d2">תכנים, מתנות ועדכונים על אירועים ומפגשים, ישירות אליך.</p>
+          <div className="cm-phones2">
             {whatsappGroups.map((g, i) => (
-              <article key={g.title} className={`cm-wa-row r${i + 1}`}>
-                <div className={`cm-phone p${i + 1} rv`}>
-                  <img className="cm-shot" src={g.shot} alt={`צילום מסך מקבוצת הוואטסאפ ${g.waName}`} loading="lazy" />
-                </div>
-                <div className="cm-wa-text rv d1">
-                  {'badge' in g && (
-                    <p className="cm-free">
-                      <svg className="cm-gift" viewBox="0 0 32 32" aria-hidden="true">
-                        <g className="lid"><path d="M16 9c-2-4-7-5-7-1.6C9 9.5 12 10 16 10c4 0 7-.5 7-2.6C23 4 18 5 16 9Z" /><rect x="4" y="10" width="24" height="6" rx="1.5" /></g>
-                        <rect className="body" x="6" y="16" width="20" height="13" rx="1.5" />
-                        <rect className="rib" x="14.5" y="16" width="3" height="13" />
-                      </svg>
-                      {g.badge}
-                    </p>
-                  )}
+              <article key={g.title} className={`cm-ph rv d${i + 1}`}>
+                <span className="cm-ph-btns" aria-hidden="true" />
+                <div className="cm-ph-screen">
+                  <div className="cm-ph-status" aria-hidden="true">
+                    <span>10:24</span>
+                    <i className="sig" /><i className="wifi" /><i className="bat" />
+                  </div>
+                  <span className="cm-ph-wa"><WhatsAppIcon size={28} /></span>
                   <h3>{g.title}</h3>
-                  <p className="cm-wa-meta"><WhatsAppIcon size={16} /> קבוצת וואטסאפ · {g.members} חברים</p>
-                  {'lead' in g && <p className="cm-free-lead">{g.lead}</p>}
-                  <p className="desc">{g.description}</p>
-                  <ul className="cm-ticks">
-                    {g.bullets.map((b) => <li key={b}>{b}</li>)}
-                  </ul>
-                  <a className="cm-btn wa" href={g.href} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon size={20} /> הצטרפות לקבוצה
-                  </a>
+                  <img className="cm-ph-face" src={g.face} alt={`תמונת הקבוצה ${g.title}`} loading="lazy" />
+                  <p className="cm-ph-meta"><PeopleIcon /> <b>{g.members}</b> <b>חברים</b></p>
+                  <p className={`cm-pill ${g.icon}`}>{g.icon === 'gift' ? <GiftIcon /> : <CalendarIcon />}{g.badge}</p>
+                  <p className="cm-ph-desc">{g.text}</p>
+                  <JoinBtn href={g.href} />
                 </div>
               </article>
             ))}
@@ -154,20 +169,6 @@ export default function CommunitiesPage() {
         </div>
       </section>
 
-      <section className="cm-how">
-        <div className="wrap">
-          <h2 className="cm-h rv">איך אנו עושים זאת בקהילות?</h2>
-          <ol className="cm-list">
-            {HOW.map((t, i) => (
-              <li key={t} className={`rv d${(i % 2) + 1}`}>{t}</li>
-            ))}
-          </ol>
-          <p className="cm-note rv">ועוד מלא פינות, שרשורים, מתנות, כלים, אירועים.. והכל בחינם!</p>
-          <p className="cm-close rv">
-            שתי הקבוצות נפתחו בתקופת הקורונה, וכבר מעל 22,000 גברים ונשים תומכים, נתמכים ולומדים המון ביחד. בואו להצטרף אלינו!
-          </p>
-        </div>
-      </section>
     </main>
   )
 }

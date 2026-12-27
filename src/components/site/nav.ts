@@ -6,7 +6,7 @@ export const NAV_RIGHT = [
   { href: '/media', label: 'בפריים טיים' },
 ]
 export const NAV_LEFT = [
-  { href: '/communities', label: 'קהילות מתחברים ומתחברות' },
+  { href: '/communities', label: 'קהילות' },
   { href: '/about', label: 'על טל רומן' },
   { href: '/contact', label: 'צרו קשר' },
 ]

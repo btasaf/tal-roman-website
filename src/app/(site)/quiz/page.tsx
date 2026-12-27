@@ -206,7 +206,15 @@ export default function QuizPage() {
         <div className={`qz-card${step === 4 ? ' is-reveal' : ''}`}>
           <div className="qz-body">
             {/* Intro text */}
-            <p className="qz-intro">{quizContent.quiz.intro}</p>
+            <p className="qz-intro">
+              {quizContent.quiz.intro}
+              {/* Tal 26.12 – small moving gift at the end of the sentence */}
+              <svg className="qz-gift" viewBox="0 0 32 32" aria-hidden="true">
+                <g className="lid"><path d="M16 9c-2-4-7-5-7-1.6C9 9.5 12 10 16 10c4 0 7-.5 7-2.6C23 4 18 5 16 9Z" /><rect x="4" y="10" width="24" height="6" rx="1.5" /></g>
+                <rect className="body" x="6" y="16" width="20" height="13" rx="1.5" />
+                <rect className="rib" x="14.5" y="16" width="3" height="13" />
+              </svg>
+            </p>
 
             {/* Progress */}
             <div className="qz-prog">
@@ -263,8 +271,14 @@ export default function QuizPage() {
               <div className="qz-step qz-reveal" key="s4">
                 <div className="qz-head">
                 <h1 className="first">
-                  {quizContent.revealScreen.line1}
-                  <img className="qz-heart" src="/assets/img/heart.svg" alt="" aria-hidden="true" />
+                  {quizContent.revealScreen.line1}{' '}
+                  {/* Tal 26.12 – small excited smiley */}
+                  <svg className="qz-smile" viewBox="0 0 40 40" aria-hidden="true">
+                    <circle className="face" cx="20" cy="20" r="17" />
+                    <path className="eye" d="M11 16.5q3-4 6 0M23 16.5q3-4 6 0" />
+                    <path className="mouth" d="M11 22.5h18q-1 9-9 9t-9-9Z" />
+                    <circle className="cheek" cx="9.5" cy="23" r="2.4" /><circle className="cheek" cx="30.5" cy="23" r="2.4" />
+                  </svg>
                 </h1>
 
                 <p className="pick">
@@ -283,7 +297,7 @@ export default function QuizPage() {
                 {/* the gift, presented like a small flyer */}
                 <div className="qz-giftbox">
                 <p className="qz-div">
-                  <span>{results.path === 'couple' ? 'המתנה שלכם' : 'המתנה שלך'}</span>
+                  <span>{results.path === 'couple' ? 'המתנה שבחרתי עבורכם היא:' : 'המתנה שבחרתי עבורך היא:'}</span>
                 </p>
                 <div className="qz-why">
                   {/* the guide's cover – designed in code, one photo per guide */}
@@ -298,12 +312,13 @@ export default function QuizPage() {
                     </span>
                     <h2 className="qz-gift-title">{quizContent.paths[results.path].giftReason[results.mode].giftTitle}</h2>
                   </div>
-                  <p className="qz-gift-why">{quizContent.paths[results.path].giftReason[results.mode].why}</p>
+                  <p className="qz-gift-why">
+                    <b className="qz-gift-lead">{results.path === 'couple' ? 'בחרתי לכם אותה' : 'בחרתי לך אותה'}</b>{' '}
+                    {quizContent.paths[results.path].giftReason[results.mode].why}
+                  </p>
+                  {/* Tal 26.12 – each icon sits right after its word (watch / listen) */}
                   <p className="listen">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                      <path d="M8 5.5v13l10.5-6.5z" />
-                    </svg>
-                    {quizContent.revealScreen.listenLine}
+                    אפשר לצפות <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 6v12l9.5-6z" /></svg></span> או רק להאזין <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3" /><rect x="3.5" y="13.5" width="4" height="6" rx="1.6" fill="currentColor" /><rect x="16.5" y="13.5" width="4" height="6" rx="1.6" fill="currentColor" /></svg></span>
                   </p>
                 </div>
                 </div>
@@ -329,11 +344,12 @@ export default function QuizPage() {
                         type="checkbox"
                         checked={consent}
                         onChange={(e) => setConsent(e.target.checked)}
+                        required
                       />
                       <span>{quizContent.revealScreen.consentCheckbox}</span>
                     </label>
 
-                    <button type="submit" className="btn red" disabled={isSubmitting || !consent}>
+                    <button type="submit" className="btn red" disabled={isSubmitting}>
                       <Lbl>{isSubmitting ? 'שולח...' : quizContent.revealScreen.submitButton}</Lbl>
                       <Arrow />
                     </button>

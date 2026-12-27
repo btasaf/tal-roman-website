@@ -1,0 +1,1081 @@
+/* Temporary – the "his questions" section, option 5 (the sun). Port into ww.css once Tal approves, then delete. */
+.q5{position:relative;overflow:clip;background:#FAF5EF;color:#3A1A1F}
+
+/* the dark opening melts gradually into a warm light room */
+.q5-top{position:relative;padding:clamp(200px,17vw,260px) 20px 0;
+  background:linear-gradient(#1B0A0E 0,#2E1016 60px,#5A2A2E 130px,#9C6A62 190px,#D9B9A8 250px,#F1E2D6 310px,#F6ECE2 380px,#FAF5EF 100%)}
+.q5-glow{position:absolute;inset:120px 0 auto;height:420px;pointer-events:none;background:radial-gradient(40% 50% at 50% 30%,rgba(255,180,110,.3),transparent 70%)}
+.q5-top>:not(.q5-glow){position:relative}
+
+.q-head{max-width:920px;margin:0 auto;text-align:center}
+.q-head h2{margin:0 0 14px;font:700 clamp(28px,2.9vw,46px)/1.15 var(--display);color:#3A1A1F;text-wrap:balance}
+.q-head p{margin:0;font-size:clamp(17px,1.35vw,20px);color:rgba(58,26,31,.7);text-wrap:balance}
+.q5 .op3-real{background-image:linear-gradient(100deg,#A3313D 0%,#A3313D 38%,#E07A6A 50%,#A3313D 62%,#A3313D 100%);filter:none}
+.q5 .op3-real path{stroke:#CDB57E}
+
+/* the sun: clip in the middle, rays turning slowly, his questions around it – sized so heading + sun fit one screen */
+.q5-sun{position:relative;max-width:1100px;height:clamp(430px,calc(100svh - 290px),560px);margin:12px auto 0;display:grid;place-items:center}
+.q5-rays{position:absolute;width:min(760px,100%);aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(205,181,126,.55) 0deg .5deg,transparent .5deg 15deg),radial-gradient(closest-side,rgba(255,200,140,.45),transparent 70%);
+  -webkit-mask:radial-gradient(closest-side,transparent 30%,#000 38%,transparent 92%);mask:radial-gradient(closest-side,transparent 30%,#000 38%,transparent 92%);
+  animation:q5Spin 80s linear infinite}
+@keyframes q5Spin{to{rotate:360deg}}
+.q5-clip{position:relative;z-index:1;height:72%;aspect-ratio:4/5}
+.q5-clip::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1.5px solid #CDB57E;box-shadow:0 0 30px rgba(205,181,126,.55);animation:q5Ring 7s ease-in-out infinite alternate}
+@keyframes q5Ring{from{rotate:-4deg;scale:1}to{rotate:4deg;scale:1.03}}
+.q5-clip video{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px -20px rgba(90,31,42,.45);
+  filter:sepia(.3) saturate(1.3) brightness(.82) contrast(1.12) hue-rotate(-10deg)}
+.q5-sun ul{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.q5-sun li{position:absolute;max-width:280px;font:700 clamp(19px,1.55vw,25px)/1.25 var(--display);text-align:center;text-wrap:balance;
+  opacity:.4;animation:q5Shine calc(var(--n)*2.4s) calc(var(--i)*2.4s) ease-in-out infinite}
+.q5-sun li:nth-child(1){top:8%;right:14%}
+.q5-sun li:nth-child(2){top:52%;right:2%}
+.q5-sun li:nth-child(3){bottom:0;right:50%;translate:50% 0}
+.q5-sun li:nth-child(4){top:52%;left:0}
+.q5-sun li:nth-child(5){top:8%;left:12%}
+@keyframes q5Shine{0%,100%{opacity:.4}6%,18%{opacity:1;color:#A3313D;text-shadow:0 0 22px rgba(255,190,120,.7)}26%{opacity:.4}}
+.q5-after{max-width:640px;margin:clamp(26px,3vw,44px) auto 0;padding-bottom:clamp(120px,10vw,160px);text-align:center;
+  font-size:clamp(16px,1.2vw,19px);line-height:1.75;color:rgba(58,26,31,.8)}
+
+/* bordeaux band with the gold curve */
+.q5-band{position:relative;z-index:2;margin-top:-70px;background:linear-gradient(#5A1F2A,#3A121A 60%,#2A0C12);color:#FAF5EF;padding:30px 20px clamp(70px,7vw,100px)}
+.q5-curve{position:absolute;left:0;right:0;bottom:100%;width:100%;height:110px;overflow:visible}
+.q5-curve .fill{fill:#5A1F2A}
+.q5-curve .line{fill:none;stroke:#CDB57E;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1600;stroke-dashoffset:1600;filter:drop-shadow(0 0 6px rgba(255,190,120,.6));
+  animation:q5Draw linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes q5Draw{to{stroke-dashoffset:0}}
+@supports not (animation-timeline:view()){.q5-curve .line{stroke-dashoffset:0}}
+.q5-band-in{position:relative;max-width:760px;margin:0 auto;text-align:center}
+.q5-big{margin:0 0 18px;font:700 clamp(19px,1.6vw,25px)/1.55 var(--display);text-wrap:balance}
+.q5-learn{margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.7;color:#F0BE93;text-wrap:balance}
+
+@media (max-width:860px){
+  .q5-top{padding-top:200px}
+  .q5-sun{height:auto;display:flex;flex-direction:column;gap:28px}
+  .q5-rays{top:-60px;width:520px}
+  .q5-clip{height:auto;width:min(260px,70%);margin-top:10px}
+  .q5-sun ul{position:static;display:grid;gap:14px}
+  .q5-sun li:nth-child(n){position:static;inset:auto;translate:none;max-width:none}
+  .q5-after{padding-bottom:200px}
+}
+@media (prefers-reduced-motion:reduce){.q5-clip::before,.q5-rays,.q5-sun li{animation:none}.q5-sun li{opacity:1}}
+/* Tal 27.12: smaller – heading + whole sun on one screen */
+@media (min-width:861px){
+  .q5-top{padding-top:clamp(170px,14vw,220px)}
+  .q5-sun{max-width:960px;height:clamp(360px,calc(100svh - 330px),450px);margin-top:4px}
+  .q5-rays{width:min(600px,100%)}
+  .q5-clip{height:auto;width:clamp(180px,13vw,220px)}
+  .q5-sun li{font-size:clamp(17px,1.35vw,22px);max-width:250px}
+  .q5-sun li:nth-child(1){top:6%;right:12%}
+  .q5-sun li:nth-child(5){top:6%;left:10%}
+  .q5-sun li:nth-child(2),.q5-sun li:nth-child(4){top:50%}
+}
+/* Tal 27.12: the paragraph joins the same screen too */
+@media (min-width:861px){
+  .q5-sun{height:clamp(320px,calc(100svh - 450px),420px)}
+  .q5-rays{width:min(540px,100%)}
+  .q5-clip{width:clamp(160px,11.5vw,200px)}
+  .q5-after{max-width:860px;margin-top:6px;font-size:clamp(15px,1.1vw,18px);line-height:1.65}
+}
+@media (min-width:861px){
+  .q5-sun{height:clamp(300px,calc(100svh - 510px),420px)}
+  .q5 .q-head h2{margin-bottom:8px}
+}
+@media (min-width:861px){.q5-after{margin-top:18px;padding-bottom:170px}}
+/* Tal 27.12: shorter dark→light fade, no hard edge on the glow */
+.q5-top{background:linear-gradient(#1B0A0E 0,#3A161C 40px,#7A4644 85px,#C49C8C 125px,#EBD8CB 160px,#F6ECE2 200px,#FAF5EF 100%)}
+.q5-glow{inset:0 0 auto;height:520px;background:radial-gradient(40% 45% at 50% 50%,rgba(255,180,110,.25),transparent 70%)}
+@media (min-width:861px){.q5-top{padding-top:clamp(130px,11vw,170px)}.q5-after{padding-bottom:210px}}
+@media (max-width:860px){.q5-top{padding-top:150px}}
+/* Tal 27.12: 8 questions around the sun; the paragraph moves next to her photo, like a pro starting to explain */
+@media (min-width:861px){
+  .q5-sun{max-width:1120px;height:clamp(380px,calc(100svh - 380px),480px)}
+  .q5-rays{width:min(620px,100%)}
+  .q5-clip{width:clamp(180px,13vw,215px)}
+  .q5-sun li{max-width:240px}
+  .q5-sun li:nth-child(n){inset:auto;translate:none}
+  .q5-sun li:nth-child(1){top:2%;right:20%}
+  .q5-sun li:nth-child(2){top:30%;right:4%}
+  .q5-sun li:nth-child(3){top:58%;right:4%}
+  .q5-sun li:nth-child(4){bottom:0;right:20%}
+  .q5-sun li:nth-child(5){bottom:0;left:20%}
+  .q5-sun li:nth-child(6){top:58%;left:2%}
+  .q5-sun li:nth-child(7){top:30%;left:2%}
+  .q5-sun li:nth-child(8){top:2%;left:20%}
+  .q5-top{padding-bottom:clamp(50px,5vw,80px)}
+}
+.q5-sun li{animation-duration:calc(var(--n)*2s);animation-delay:calc(var(--i)*2s)}
+.q5-talk{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,4vw,70px);max-width:1040px;margin:0 auto;padding:clamp(20px,3vw,40px) 20px 0}
+.q5-talk .q5-after{max-width:560px;margin:0 0 70px;padding:0 22px 0 0;border-right:2px solid #CDB57E;text-align:right;
+  font-size:clamp(18px,1.45vw,22px);line-height:1.75;color:#3A1A1F}
+.q5-tal{display:block;height:clamp(380px,34vw,500px);width:auto;margin-bottom:-60px;filter:drop-shadow(0 20px 30px rgba(90,31,42,.18))}
+@media (max-width:860px){
+  .q5-talk{grid-template-columns:1fr;justify-items:center;padding-top:10px}
+  .q5-talk .q5-after{margin:0;padding:0 16px 0 0}
+  .q5-tal{height:360px;margin:20px auto -60px}
+}
+.q5-talk{max-width:940px;gap:clamp(20px,3vw,48px)}
+@media (min-width:861px){.q5-tal{height:clamp(420px,36vw,540px)}.q5-top{padding-bottom:0}}
+/* Tal 27.12: questions closer, on a round ring around the clip */
+@media (min-width:861px){
+  .q5-sun{--rx:clamp(300px,25vw,370px);--ry:clamp(175px,calc(50% - 30px),215px)}
+  .q5-sun li:nth-child(n){inset:auto;left:calc(50% + var(--x)*var(--rx));top:calc(50% + var(--y)*var(--ry));translate:-50% -50%;max-width:230px;width:max-content}
+}
+@media (min-width:861px){.q5-sun li:nth-child(n){max-width:280px}}
+/* Tal 27.12: green photo, her forearm leans on the edge of the bordeaux band (3D: she sits in front of it, a soft shadow falls on it) */
+.q5-talk{align-items:end}
+.q5-talk .q5-after{align-self:center}
+.q5-tal{position:relative;z-index:3;height:clamp(420px,36vw,520px);margin-bottom:-150px;filter:none}
+.q5-tal img{display:block;height:100%;width:auto;
+  -webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent);
+  filter:drop-shadow(0 18px 18px rgba(30,6,10,.35))}
+.q5-tal::after{content:'';position:absolute;z-index:-1;left:8%;right:8%;bottom:16%;height:40px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,4,8,.55),transparent);filter:blur(6px)}
+@media (max-width:860px){.q5-tal{height:380px;margin:20px auto -120px}}
+
+/* Tal 27.12: her elbow sits right on the line where cream meets bordeaux (she leans on the band like on a table) */
+.q5-tal{--h:clamp(420px,36vw,520px);height:var(--h);margin-bottom:calc(var(--h)*.281 - 121px)}
+@media (min-width:861px) and (max-width:1366px){.q5-tal{margin-bottom:calc(var(--h)*.281 - 94px)}}
+.q5-band-in{padding-top:0}
+@media (max-width:860px){.q5-tal{--h:380px;margin:20px auto calc(var(--h)*.281 - 41px)}.q5-band-in{padding-top:0}}
+
+/* Tal 27.12: nothing of her below the line – she sits behind the bordeaux band, which hides the rest */
+.q5-tal{z-index:1}
+.q5-tal img{-webkit-mask:none;mask:none}
+.q5-tal::after{display:none}
+
+/* Tal 27.12: the forearm lies ON the gold line – photo behind the band, a cut-out of the forearm in front of it */
+.q5-tal{z-index:auto}
+.q5-tal img{position:relative;z-index:1}
+.q5-tal img.q5-tal-arm{position:absolute;inset:0;z-index:3;filter:none}
+
+.q5-tal img{filter:drop-shadow(0 14px 16px rgba(30,6,10,.18))}
+.q5-tal img.q5-tal-arm{filter:none}
+
+/* Tal 27.12: the gold line stays whole on top of her forearm */
+.q5-tal img.q5-tal-arm{z-index:1}
+
+/* Tal 27.12: a soft shadow on the bordeaux right under her forearm, so it really leans on the band */
+.q5-tal::after{display:block;content:'';position:absolute;z-index:3;left:3%;right:46%;top:77%;height:18px;bottom:auto;
+  border-radius:50%;background:radial-gradient(closest-side,rgba(10,2,4,.55),transparent);filter:blur(5px);pointer-events:none}
+
+/* Tal 27.12: she gently comes alive – a slow sway pivoting on the forearm, so it never leaves the gold line */
+.q5-tal img{transform-origin:28% 77%;animation:q5Lean 7s ease-in-out infinite alternate}
+@keyframes q5Lean{from{rotate:-.6deg;scale:1}to{rotate:.6deg;scale:1.012}}
+@media (prefers-reduced-motion:reduce){.q5-tal img{animation:none}}
+
+/* Tal 27.12: "most men never learned…" now heads the bordeaux band; a question opens the section instead */
+.q5-band-head{margin:0 auto clamp(26px,3vw,40px)}
+.q5-band-head h2{color:#FAF5EF}
+.q5-band-head p{color:rgba(250,245,239,.75)}
+.q5 .q5-band-head .op3-real{background-image:linear-gradient(100deg,#F0BE93 0%,#F0BE93 38%,#FFF3DC 50%,#F0BE93 62%,#F0BE93 100%);filter:drop-shadow(0 0 18px rgba(240,170,110,.45))}
+.q5 .q5-band-head .op3-real path{stroke:#F0BE93}
+
+/* Tal 27.12: the oval turned on its side – wider than tall */
+.q5-clip{aspect-ratio:5/4}
+@media (min-width:861px){.q5-clip{width:clamp(240px,17.5vw,290px)}}
+@media (max-width:860px){.q5-clip{width:min(320px,86%)}}
+
+/* Tal 27.12: the clip takes much more room; the rays get shorter around it */
+@media (min-width:861px){
+  .q5-clip{width:clamp(340px,27vw,420px)}
+  .q5-sun{height:clamp(440px,calc(100svh - 330px),520px);--rx:clamp(360px,30vw,440px);--ry:clamp(205px,calc(50% - 20px),245px)}
+  .q5-rays{width:min(700px,100%);-webkit-mask:radial-gradient(closest-side,transparent 52%,#000 60%,transparent 95%);mask:radial-gradient(closest-side,transparent 52%,#000 60%,transparent 95%)}
+}
+@media (max-width:860px){.q5-clip{width:min(360px,94%)}}
+
+/* Tal 27.12: the rays never cross the words – each question sits on a soft cream glow that hides the rays behind it */
+.q5-sun li{isolation:isolate}
+.q5-sun li::before{content:'';position:absolute;z-index:-1;inset:-18px -34px;border-radius:50%;
+  background:radial-gradient(closest-side,#F8F1EA 62%,rgba(248,241,234,0))}
+
+/* …replaced: instead of glows behind the words, the rays now stop before them (an oval of rays that never reaches the questions) */
+.q5-sun li::before{display:none}
+@property --q5a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@media (min-width:861px){
+  .q5-rays{aspect-ratio:auto;width:min(660px,100%);height:400px;border-radius:50%;animation:q5Turn 80s linear infinite;
+    background:repeating-conic-gradient(from var(--q5a),rgba(205,181,126,.55) 0deg .5deg,transparent .5deg 15deg),radial-gradient(closest-side,rgba(255,200,140,.45),transparent 70%);
+    -webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%);mask:radial-gradient(closest-side,#000 55%,transparent 100%)}
+}
+@keyframes q5Turn{to{--q5a:360deg}}
+@media (prefers-reduced-motion:reduce){.q5-rays{animation:none}}
+
+/* Tal 27.12: key words in bordeaux, and the closing line stands out – big, elegant, gold stroke drawing under it (no banner box) */
+.q5-say{align-self:center;max-width:580px;margin-bottom:70px}
+.q5-talk .q5-say .q5-after{margin:0}
+.q5-after b{font-weight:700;color:#8E2A36}
+.q5-punch{margin:clamp(22px,2.4vw,34px) 0 0;padding-right:24px;font:700 clamp(22px,1.9vw,30px)/1.3 var(--display);color:#3A1A1F;text-wrap:balance}
+.q5-punch em{position:relative;display:inline-block;font-style:normal;color:#A3313D}
+.q5-punch svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.3em;overflow:visible}
+.q5-punch path{fill:none;stroke:#CDB57E;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:240;stroke-dashoffset:240;
+  animation:q5Draw linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+@supports not (animation-timeline:view()){.q5-punch path{stroke-dashoffset:0}}
+@media (max-width:860px){.q5-say{margin:0}.q5-punch{padding-right:18px}}
+
+@media (min-width:861px){.q5-say{margin-bottom:95px}}
+@media (max-width:860px){.q5-talk{padding-top:36px}}
+
+/* Tal 27.12: sexier closing line – soft light words, then her handwriting "writes itself" in a warm wine glow (no bold, no underline) */
+.q5-punch{font:300 clamp(22px,1.9vw,30px)/1.35 var(--display);color:#3A1A1F;letter-spacing:.01em}
+.q5-punch em{display:block;margin-top:2px;font:400 clamp(34px,3.1vw,50px)/1.1 var(--hand);
+  background:linear-gradient(100deg,#7A1E2C 0%,#A3313D 45%,#D2766A 60%,#A3313D 75%,#7A1E2C 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(163,49,61,.22));padding-left:.15em;
+  animation:q5Write linear both,q5Glow 6s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry 30% cover 50%,normal}
+@keyframes q5Write{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes q5Glow{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@supports not (animation-timeline:view()){.q5-punch em{animation:q5Glow 6s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.q5-punch em{animation:none}}
+
+.q5-punch em{font-size:clamp(40px,3.6vw,58px);filter:none;-webkit-text-stroke:.6px #8E2A36;animation-range:entry 10% cover 40%,normal}
+
+/* Tal 27.12: the handwritten line sits further left, like a signature */
+.q5-punch em{text-align:left;padding-left:0}
+
+/* Tal 27.12: the handwritten line is simply there – no scrolling needed to reveal it */
+.q5-punch em{animation:q5Glow 6s ease-in-out infinite;animation-timeline:auto;clip-path:none}
+@media (prefers-reduced-motion:reduce){.q5-punch em{animation:none}}
+
+/* Tal 27.12: "what's in it for you" – a direct question, then the gains as three short glowing items */
+.q5-gain{margin:0 auto clamp(26px,3vw,40px)}
+.q5-gain h3{margin:0 0 10px;font:400 clamp(34px,3.2vw,50px)/1.1 var(--hand);color:#F0BE93}
+.q5-gain-lead{margin:0 auto 22px;max-width:640px;font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:rgba(250,245,239,.85);text-wrap:balance}
+.q5-gain ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px}
+.q5-gain li{position:relative;display:grid;place-items:center;min-height:86px;padding:18px 20px;border:1px solid rgba(205,181,126,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));font:700 clamp(18px,1.5vw,23px)/1.3 var(--display);color:#FAF5EF;text-wrap:balance}
+.q5-gain li::before{content:'';position:absolute;top:-1px;left:30%;right:30%;height:2px;background:#CDB57E;box-shadow:0 0 12px rgba(240,190,120,.8)}
+@media (max-width:860px){.q5-gain ul{grid-template-columns:1fr}.q5-gain li{min-height:0}}
+
+.q5-gain h3{font:700 clamp(26px,2.4vw,36px)/1.2 var(--display);color:#F0BE93;letter-spacing:.01em}
+
+/* Tal 27.12: six gains in two rows of three, then one line on the whole relationship */
+.q5-gain ul{grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto}
+.q5-gain li{min-height:96px;font-size:clamp(17px,1.35vw,21px)}
+.q5-gain-sum{margin:24px auto 0;max-width:640px;font:400 clamp(18px,1.45vw,22px)/1.55 var(--display);color:#FAF5EF;text-wrap:balance}
+@media (max-width:860px){.q5-gain ul{grid-template-columns:1fr 1fr;gap:10px}.q5-gain li{min-height:92px;padding:14px 10px;font-size:16px}}
+
+/* Tal 27.12: whole frame in gold */
+.q5-gain li{border:1px solid #CDB57E;box-shadow:0 0 14px rgba(205,181,126,.18),inset 0 0 14px rgba(205,181,126,.08)}
+.q5-gain li::before{display:none}
+.q5-gain h3{margin-bottom:22px}
+
+/* Tal 27.12: four gains, one row */
+.q5-gain ul{grid-template-columns:repeat(4,1fr);max-width:1040px}
+.q5-gain li{min-height:110px}
+@media (max-width:860px){.q5-gain ul{grid-template-columns:1fr 1fr}.q5-gain li{min-height:96px}}
+
+.q5-gain h3{margin-bottom:10px}
+
+/* Tal 27.12: her punchline after the handwriting */
+.q5-punch-after{display:block;margin-top:10px;font:700 clamp(20px,1.7vw,27px)/1.35 var(--display);color:#3A1A1F}
+
+/* Tal 27.12: six gains, two rows of three */
+.q5-gain ul{grid-template-columns:repeat(3,1fr);max-width:960px}
+.q5-gain li{min-height:100px}
+@media (max-width:860px){.q5-gain ul{grid-template-columns:1fr 1fr}.q5-gain li{min-height:96px}}
+
+/* Tal 27.12: the closing line never slides under the bordeaux band; its continuation is in her handwriting too */
+@media (min-width:861px){.q5-say{margin-bottom:175px}}
+.q5-punch em{padding:.08em 0 .28em;margin-bottom:-.2em}
+.q5-punch-after{margin-top:4px;font:400 clamp(30px,2.7vw,44px)/1.15 var(--hand);text-align:left;padding:.08em 0 .28em;
+  background:linear-gradient(100deg,#7A1E2C 0%,#A3313D 45%,#D2766A 60%,#A3313D 75%,#7A1E2C 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.6px #8E2A36;animation:q5Glow 6s 1.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.q5-punch-after{animation:none}}
+
+/* Tal 27.12: the punchline is the star – bigger, spread wide, a gold line stretches under it */
+@media (min-width:861px){
+  .q5-talk{max-width:1120px}
+  .q5-say{max-width:700px}
+  .q5-punch-after{white-space:nowrap}
+}
+.q5-punch-after{margin-top:6px;font-size:clamp(34px,4vw,62px);overflow:visible}
+.q5-punch-after>span{position:relative;display:inline-block}
+.q5-punch-after svg{position:absolute;left:-1%;right:-1%;bottom:.02em;width:102%;height:.28em;overflow:visible}
+.q5-punch-after path{fill:none;stroke:#CDB57E;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:500;stroke-dashoffset:500;filter:drop-shadow(0 0 5px rgba(240,190,120,.7));animation:q5Draw 1.6s .4s cubic-bezier(.4,0,.2,1) forwards}
+@supports (animation-timeline:view()){.q5-punch-after path{animation:q5Draw linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+@media (prefers-reduced-motion:reduce){.q5-punch-after path{animation:none;stroke-dashoffset:0}}
+
+@media (min-width:1600px){.q5-tal{margin-bottom:calc(var(--h)*.281 - 118px)}}
+
+/* Tal 27.12: only the punchline stands out now */
+.q5-punch .q5-punch-after{margin-top:0}
+
+.q5-after b.q5-nottrivial{color:#B8862F}
+
+.q5-after p{margin:0}
+.q5-after p+p{margin-top:.7em}
+
+.q5-talk .q5-say .q5-after{max-width:600px;text-wrap:pretty}
+
+@media (min-width:861px){.q5-talk .q5-say .q5-after{max-width:none}}
+
+/* Tal 27.12: calmer composition – photo and text as one centred group, punchline aligned with the paragraph */
+@media (min-width:861px){
+  .q5-talk{max-width:1060px;grid-template-columns:minmax(0,640px) auto;justify-content:center;gap:clamp(36px,4vw,64px);padding-top:0}
+  .q5-say{max-width:640px;margin-bottom:150px}
+  .q5-punch{padding-right:24px;margin-top:clamp(26px,2.6vw,38px)}
+  .q5-punch-after{white-space:normal;text-align:right;font-size:clamp(36px,3.4vw,54px);text-wrap:balance}
+}
+
+/* Tal 27.12: paragraph a little lower */
+@media (min-width:861px){.q5-say{margin-bottom:118px}.q5-punch{margin-top:clamp(20px,2vw,28px)}}
+
+/* Tal 27.12: on desktop the punchline rides the band's curve (the straight version stays for phones) */
+.q5-arc{display:none}
+@media (min-width:861px){
+  .q5-punch{display:none}
+  .q5-arc{display:block;position:absolute;z-index:2;left:0;width:100%;bottom:calc(100% - 2px);height:180px;overflow:visible;pointer-events:none}
+  .q5-arc text{font:400 clamp(40px,3.6vw,60px) var(--hand);fill:url(#q5ArcInk);stroke:#8E2A36;stroke-width:.6px;direction:rtl}
+}
+
+/* Tal 27.12: more air under the sun; room between the paragraph and the curved punchline */
+@media (min-width:861px){.q5-talk{padding-top:clamp(50px,5vw,80px)}.q5-say{margin-bottom:175px}}
+
+@media (min-width:861px){
+  .q5-arc{height:200px}
+  .q5-arc-line{fill:none;stroke:#CDB57E;stroke-width:2.6px;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(240,190,120,.7));transition:stroke-dasharray 1.6s cubic-bezier(.4,0,.2,1)}
+  .q5-say{margin-bottom:195px}
+}
+@media (prefers-reduced-motion:reduce){.q5-arc-line{transition:none}}
+
+/* Tal 27.12: an excited emoji that pops and bounces gently at the end of the line */
+.q5-wow{display:inline-block;font-size:1.15em;line-height:1;vertical-align:-.08em;margin-inline-start:.1em;transform-origin:50% 80%;animation:q5Wow 2.6s ease-in-out infinite}
+@keyframes q5Wow{0%,55%,100%{transform:translateY(0) rotate(0) scale(1)}62%{transform:translateY(-6px) rotate(-10deg) scale(1.18)}70%{transform:translateY(0) rotate(8deg) scale(1.05)}78%{transform:translateY(-3px) rotate(-4deg) scale(1.1)}86%{transform:translateY(0) rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.q5-wow{animation:none}}
+
+/* ── Tal 27.12: "בקורס תלמד" – six chapters as a journey along a gold thread ── */
+.q6{position:relative;background:linear-gradient(#F7F1EA,#F3EBE2);padding:clamp(70px,8vw,120px) 20px clamp(70px,8vw,110px);overflow:hidden}
+.q6-head{text-align:center;margin-bottom:clamp(40px,5vw,70px)}
+.q6-head h2{font:700 clamp(34px,3.6vw,54px)/1.1 var(--display);color:#5A1E28}
+.q6-path{position:relative;list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;gap:clamp(40px,5vw,72px)}
+.q6-path::before{content:"";position:absolute;top:30px;bottom:30px;left:50%;width:2px;translate:-50% 0;background:linear-gradient(transparent,#CDB57E 8%,#CDB57E 92%,transparent);box-shadow:0 0 8px rgba(214,178,110,.55)}
+.q6-ch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(60px,7vw,110px)}
+.q6-ch:nth-child(even) .q6-pic{order:2}
+.q6-pic{justify-self:center;width:min(330px,100%);aspect-ratio:5/4;border-radius:50%;padding:7px;background:linear-gradient(135deg,#E9D3A0,#B8862F 45%,#F3DFB2 70%,#B8862F);box-shadow:0 18px 40px -18px rgba(90,30,40,.45)}
+.q6-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.q6-dot{position:absolute;left:50%;top:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#5A1E28;color:#F0BE93;font:700 20px var(--display);border:2px solid #CDB57E;box-shadow:0 0 0 6px #F5EEE6,0 0 16px rgba(214,178,110,.6);z-index:1}
+.q6-txt{text-align:right}
+.q6-n{display:inline-block;font:400 clamp(24px,2vw,30px)/1 var(--hand);color:#B8862F;margin-bottom:6px}
+.q6-txt h3{font:700 clamp(24px,2.2vw,32px)/1.2 var(--display);color:#8E2A36;margin:0 0 10px}
+.q6-txt p{font-size:clamp(16px,1.2vw,18px);line-height:1.75;color:#3A2A2C;white-space:pre-line;margin:0;max-width:420px}
+.q6-cta{display:flex;justify-content:center;margin-top:clamp(50px,6vw,80px)}
+@supports (animation-timeline:view()){
+  .q6-pic,.q6-txt{animation:q6In linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
+  .q6-ch:nth-child(odd) .q6-pic,.q6-ch:nth-child(even) .q6-txt{--dx:-40px}
+  .q6-ch:nth-child(even) .q6-pic,.q6-ch:nth-child(odd) .q6-txt{--dx:40px}
+  .q6-dot{animation:q6Pop linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+}
+@keyframes q6In{from{opacity:0;translate:var(--dx,0) 20px}to{opacity:1;translate:0 0}}
+@keyframes q6Pop{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+@media (max-width:860px){
+  .q6-path::before{left:auto;right:22px;translate:0}
+  .q6-ch{grid-template-columns:1fr;gap:18px;padding-right:58px}
+  .q6-ch:nth-child(even) .q6-pic{order:0}
+  .q6-pic{justify-self:stretch;width:100%}
+  .q6-dot{left:auto;right:0;top:0;translate:0;width:44px;height:44px}
+  .q6-ch .q6-pic,.q6-ch .q6-txt{--dx:0px}
+}
+@media (prefers-reduced-motion:reduce){.q6-pic,.q6-txt,.q6-dot{animation:none}}
+
+/* chapter groups ("לפני העיסוי…", "העיסוי עצמו") sit on the gold thread as small labels */
+.q6-ch:has(.q6-sep){padding-top:64px}
+.q6-sep{position:absolute;top:0;left:50%;translate:-50% 0;z-index:1;white-space:nowrap;padding:8px 22px;border-radius:999px;background:#5A1E28;color:#F7E7C8;font:700 clamp(15px,1.2vw,18px) var(--display);border:1px solid #CDB57E;box-shadow:0 0 0 6px #F5EEE6,0 0 14px rgba(214,178,110,.5)}
+.q6-txt p b{color:#8E2A36}
+@media (max-width:860px){.q6-ch:has(.q6-sep){padding-top:58px}.q6-sep{left:auto;right:-6px;translate:0;white-space:normal;max-width:calc(100% + 6px)}.q6-ch:has(.q6-sep) .q6-dot{top:58px}}
+
+/* Tal 27.12: each chapter still shown on a laptop screen, like on the paid landing page */
+.q6-pic{width:min(400px,100%);aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none;filter:drop-shadow(0 22px 30px rgba(90,30,40,.28))}
+.q6-scr{position:relative;background:linear-gradient(#3A1018,#26090F);border-radius:14px 14px 0 0;padding:9px;border:1px solid #6B3A2E}
+.q6-pic .q6-scr img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:100% 50%;border-radius:3px;display:block}
+.q6-band{position:absolute;top:20px;left:9px;padding:5px 14px;border-radius:0 0 10px 0;background:linear-gradient(90deg,#C9A04E,#E9C47E);color:#2A0F1C;font:700 15px var(--display)}
+.q6-base{display:block;height:13px;margin:0 -22px;background:linear-gradient(#E4E1DD,#A9A4A0);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);border-radius:0 0 6px 6px}
+@media (max-width:860px){.q6-pic{width:calc(100% - 30px);justify-self:center}}
+
+/* Tal 27.12: a buy button at the end of the bordeaux band */
+.q5-buy{display:flex;justify-content:center;margin-top:clamp(30px,3.5vw,46px)}
+/* ── Tal 27.12: "למה זה באמת עובד?" – between the band and the chapters ── */
+.q7{position:relative;background:#F7F1EA;padding:clamp(70px,8vw,110px) 20px clamp(30px,4vw,50px);text-align:center}
+.q7-head h2{font:700 clamp(34px,3.6vw,54px)/1.1 var(--display);color:#5A1E28;margin:0}
+.q7-head h2 em{font-style:normal;color:#8E2A36;background:linear-gradient(transparent 70%,rgba(214,178,110,.45) 70%)}
+.q7-head p{font:400 clamp(26px,2.4vw,38px)/1.3 var(--hand);color:#B8862F;margin:12px 0 0}
+.q7-stats{list-style:none;margin:clamp(36px,4vw,56px) auto 0;padding:0;display:flex;justify-content:center;gap:clamp(18px,3vw,48px);flex-wrap:wrap;max-width:1000px}
+.q7-stats li{width:clamp(170px,16vw,220px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;background:radial-gradient(circle at 50% 35%,#FFFDF8,#F3E7D6);border:2px solid #CDB57E;box-shadow:0 0 0 8px rgba(205,181,126,.15),0 18px 34px -18px rgba(90,30,40,.4)}
+.q7-stats b{font:700 clamp(28px,2.6vw,40px)/1 var(--display);color:#8E2A36}
+.q7-stats span{font-size:clamp(14px,1.05vw,16px);line-height:1.4;color:#4A3436;max-width:150px}
+.q7-goal{max-width:760px;margin:clamp(36px,4vw,56px) auto 0;font-size:clamp(18px,1.4vw,21px);line-height:1.8;color:#3A2A2C}
+.q7-goal b{color:#8E2A36}
+@supports (animation-timeline:view()){
+  .q7-stats li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  .q7-stats li:nth-child(2){animation-range:entry 18% cover 36%}
+  .q7-stats li:nth-child(3){animation-range:entry 26% cover 42%}
+}
+@keyframes q7Pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+.q6{padding-top:clamp(40px,5vw,70px);background:linear-gradient(#F7F1EA,#F3EBE2)}
+@media (max-width:860px){.q7-stats{gap:14px}.q7-stats li{width:44%;min-width:150px}.q7-stats li:nth-child(3){width:48%}}
+@media (prefers-reduced-motion:reduce){.q7-stats li{animation:none}}
+
+.q5-band-in{padding-bottom:clamp(50px,5vw,70px)}
+.q6{background:linear-gradient(#F7F1EA 0,#F3EBE2 100%) !important}
+.q6::before{display:none}
+
+.q5-band{padding-bottom:clamp(56px,5vw,76px)}
+.q5-band-in{padding-bottom:0}
+.q5-gain{margin-bottom:0}
+.q6{background:#F7F1EA !important}
+
+/* ── Tal 27.12: "תראה מה משתתפים כמוך מספרים" – a wall of cream notes on the bordeaux night ── */
+.q8{position:relative;background:linear-gradient(#5A1F2A,#3A121A 55%,#2A0C12);color:#FAF5EF;margin-top:-1px}
+.q6{padding-bottom:clamp(120px,11vw,170px)}
+.q8-curve{position:absolute;left:0;right:0;bottom:calc(100% - 2px);width:100%;height:110px;display:block}
+.q8-curve .fill{fill:#5A1F2A}
+.q8-curve .line{fill:none;stroke:#CDB57E;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(240,190,120,.6))}
+.q8-in{max-width:1180px;margin:0 auto;padding:clamp(10px,2vw,30px) 20px clamp(70px,8vw,110px)}
+.q8 h2{text-align:center;font:700 clamp(30px,3.2vw,48px)/1.15 var(--display);color:#FAF5EF;margin:0 0 clamp(36px,4vw,56px)}
+.q8-wall{columns:3 300px;column-gap:22px}
+.q8-q{break-inside:avoid;position:relative;margin:0 0 22px;padding:30px 26px 22px;border-radius:18px;background:linear-gradient(160deg,#FFFBF4,#F3E7D6);color:#3A2A2C;border:1px solid #CDB57E;box-shadow:0 0 0 4px rgba(205,181,126,.12),0 22px 40px -22px rgba(0,0,0,.6)}
+.q8-mark{position:absolute;top:-6px;right:18px;font:700 74px/1 var(--display);color:#B8862F;opacity:.85}
+.q8-q blockquote{margin:0;font-size:clamp(16px,1.15vw,17.5px);line-height:1.75}
+.q8-q figcaption{margin-top:14px;font:400 clamp(22px,1.7vw,26px)/1 var(--hand);color:#8E2A36;text-align:left}
+.q8-cta{display:flex;justify-content:center;margin-top:clamp(30px,4vw,50px)}
+@supports (animation-timeline:view()){
+  .q8-q{animation:q8In linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+}
+@keyframes q8In{from{opacity:0;translate:0 40px;rotate:-1.5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@media (max-width:860px){.q8-curve{height:60px}.q8-wall{columns:1}}
+@media (prefers-reduced-motion:reduce){.q8-q{animation:none}}
+
+.q8-wall{columns:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:22px}
+.q8-q{margin:0;flex:0 1 calc((100% - 44px)/3)}
+@media (max-width:860px){.q8-q{flex-basis:100%}}
+
+/* Tal 27.12: real WhatsApp screenshots instead of typed quotes */
+.q8-wall{display:block;columns:3 300px;column-gap:20px;max-width:1100px;margin:0 auto}
+.q8-shot{break-inside:avoid;margin:0 0 20px;padding:10px;border-radius:16px;background:#FFFDF8;border:1px solid #CDB57E;box-shadow:0 0 0 4px rgba(205,181,126,.12),0 22px 40px -22px rgba(0,0,0,.65)}
+.q8-shot img{display:block;width:100%;height:auto;border-radius:8px}
+.q8-shot:nth-child(3n+1){rotate:-.6deg}.q8-shot:nth-child(3n+2){rotate:.5deg}
+@supports (animation-timeline:view()){.q8-shot{animation:q8In linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@media (max-width:860px){.q8-wall{columns:1}.q8-shot{rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.q8-shot{animation:none}}
+
+/* Tal 27.12: "למה זו שיטה שבאמת עובדת?" – six practical reasons in gold-framed cards */
+.q7-head p{font:400 clamp(17px,1.35vw,20px)/1.7 inherit;font-family:inherit;color:#4A3436;max-width:760px;margin:16px auto 0}
+.q7-grid{list-style:none;margin:clamp(36px,4vw,56px) auto 0;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:right}
+.q7-grid li{position:relative;padding:26px 24px 24px;border-radius:18px;background:linear-gradient(160deg,#FFFDF8,#F6EDE0);border:1px solid #CDB57E;box-shadow:0 0 0 4px rgba(205,181,126,.12),0 20px 36px -22px rgba(90,30,40,.45)}
+.q7-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#5A1E28;border:1.5px solid #CDB57E;box-shadow:0 0 12px rgba(214,178,110,.5);margin-bottom:14px}
+.q7-ic svg{width:26px;height:26px;fill:none;stroke:#F0BE93;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.q7-grid h3{font:700 clamp(20px,1.6vw,24px)/1.25 var(--display);color:#8E2A36;margin:0 0 8px}
+.q7-grid p{margin:0;font-size:clamp(15.5px,1.1vw,17px);line-height:1.7;color:#3A2A2C;white-space:pre-line}
+@supports (animation-timeline:view()){.q7-grid li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 28%}}
+@media (max-width:1000px){.q7-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.q7-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.q7-grid li{animation:none}}
+
+.q7-head p{font-family:inherit;font-size:clamp(17px,1.35vw,20px);line-height:1.7;font-weight:400}
+
+/* ── Tal 27.12 (v2): the screenshots live inside three real-looking phones, scrolling like an open chat ── */
+.q8-wall{display:none}
+.q8-phones{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,46px)}
+.q8-ph{position:relative;flex:none;width:clamp(250px,21vw,300px);padding:10px;border-radius:48px;
+  background:linear-gradient(145deg,#e7d9b8 0%,#a8946a 20%,#5c4a32 48%,#3a2e20 72%,#8c7650 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 0 0 4px #111,0 60px 80px -40px rgba(0,0,0,.75),0 0 40px -10px rgba(214,178,110,.35);
+  animation:q8Float 7s ease-in-out infinite}
+.q8-ph:nth-child(3){animation-delay:-3.5s}
+.q8-ph.mid{width:clamp(280px,24vw,340px);z-index:1;animation-delay:-1.7s}
+@keyframes q8Float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.q8-scr{position:relative;height:clamp(470px,40vw,560px);border-radius:39px;overflow:hidden;display:flex;flex-direction:column;background:#EFE7DD}
+.q8-ph.mid .q8-scr{height:clamp(530px,45vw,630px)}
+.q8-scr::before{content:"";position:absolute;top:10px;left:50%;translate:-50% 0;width:86px;height:24px;border-radius:14px;background:#0c0c0c;z-index:3}
+.q8-top{display:flex;align-items:center;gap:10px;padding:44px 16px 12px;background:linear-gradient(#3A121A,#5A1F2A);color:#FAF5EF;z-index:2;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.q8-av{width:38px;height:38px;border-radius:50%;flex:none;background:url(/assets/img/tal-green-cut.webp) center 12%/cover #F3E7D6;box-shadow:0 0 0 2px #CDB57E}
+.q8-who{display:flex;flex-direction:column;line-height:1.2;text-align:right}
+.q8-who b{font:700 16px var(--display)}
+.q8-who small{font-size:12px;opacity:.8}
+.q8-chat{position:relative;flex:1;overflow:hidden;
+  background:radial-gradient(circle at 20% 20%,rgba(205,181,126,.12) 0 2px,transparent 3px) 0 0/26px 26px,#EFE7DD;
+  -webkit-mask:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.q8-roll{display:flex;flex-direction:column;gap:12px;padding:14px 12px;animation:q8Roll var(--t,30s) linear infinite}
+.q8-ph:hover .q8-roll{animation-play-state:paused}
+@keyframes q8Roll{from{translate:0 0}to{translate:0 -50%}}
+.q8-msg{position:relative;margin:0;align-self:flex-start;max-width:94%;padding:5px;border-radius:12px 12px 12px 2px;background:#fff;box-shadow:0 1px 1.5px rgba(0,0,0,.18)}
+.q8-msg:nth-child(even){align-self:flex-end;border-radius:12px 12px 2px 12px}
+.q8-msg img{display:block;width:100%;height:auto;border-radius:8px}
+@media (max-width:860px){
+  .q8-phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px calc(50% - 140px) 30px;margin:0 -20px;scrollbar-width:none}
+  .q8-phones::-webkit-scrollbar{display:none}
+  .q8-ph,.q8-ph.mid{width:280px;scroll-snap-align:center;animation:none}
+  .q8-scr,.q8-ph.mid .q8-scr{height:520px}
+}
+@media (prefers-reduced-motion:reduce){.q8-ph,.q8-roll{animation:none}.q8-chat{overflow-y:auto}}
+
+/* Tal 27.12: one phone only */
+.q8-ph.mid{width:clamp(300px,26vw,360px)}
+.q8-ph.mid .q8-scr{height:clamp(560px,48vw,680px)}
+@media (max-width:860px){.q8-phones{justify-content:center;overflow:visible;padding:10px 0 20px;margin:0}.q8-ph.mid{width:min(320px,88vw)}.q8-ph.mid .q8-scr{height:560px}}
+
+/* ── Tal 27.12 (v3, her pick "1"): a flowing wall – two wide rows of screenshots drifting in opposite directions ── */
+.q8-phones{display:none}
+.q8-in{max-width:none;padding-inline:0}
+.q8-rows{display:flex;flex-direction:column;gap:22px;direction:ltr;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.q8-row{overflow:hidden;padding:18px 0}
+.q8-track{display:flex;align-items:center;gap:26px;width:max-content;animation:q8Drift 70s linear infinite}
+.q8-row.rev .q8-track{animation-direction:reverse;animation-duration:80s}
+.q8-rows:hover .q8-track{animation-play-state:paused}
+@keyframes q8Drift{from{translate:0 0}to{translate:calc(-50% - 13px) 0}}
+.q8-card{flex:none;margin:0;width:clamp(280px,24vw,360px);padding:9px;border-radius:16px;background:#FFFDF8;border:1px solid #CDB57E;
+  box-shadow:0 0 0 4px rgba(205,181,126,.14),0 0 26px -6px rgba(240,190,120,.35),0 24px 40px -24px rgba(0,0,0,.7);
+  transition:scale .5s cubic-bezier(.2,.7,.2,1),rotate .5s,filter .5s,box-shadow .5s;filter:saturate(.92)}
+.q8-card:nth-child(4n+1){rotate:-1.6deg}.q8-card:nth-child(4n+2){rotate:1.2deg}.q8-card:nth-child(4n+3){rotate:-.6deg}.q8-card:nth-child(4n){rotate:1.8deg}
+.q8-card img{display:block;width:100%;height:auto;border-radius:8px}
+.q8-card:hover{scale:1.1;rotate:0deg;filter:none;z-index:2;box-shadow:0 0 0 4px rgba(205,181,126,.3),0 0 40px -4px rgba(240,190,120,.6),0 30px 50px -24px rgba(0,0,0,.8)}
+.q8-in h2,.q8-cta{padding-inline:20px}
+@media (max-width:860px){.q8-card{width:250px}.q8-track{animation-duration:55s}.q8-row.rev .q8-track{animation-duration:62s}.q8-rows{gap:10px}}
+@media (prefers-reduced-motion:reduce){.q8-track{animation:none}.q8-row{overflow-x:auto}}
+
+/* Tal 27.12: her intro replaces the "בקורס תלמד" heading */
+.q6-head h2{max-width:860px;margin:0 auto;font-size:clamp(26px,2.5vw,38px);line-height:1.35;text-wrap:balance}
+.q6-facts{display:inline-block;margin:24px auto 0;padding:12px 26px;border-radius:999px;background:#5A1E28;color:#F7E7C8;font:700 clamp(16px,1.35vw,20px)/1.4 var(--display);border:1px solid #CDB57E;box-shadow:0 0 0 6px rgba(205,181,126,.15),0 0 18px rgba(214,178,110,.45)}
+.q6-when{margin:16px 0 0;font:400 clamp(24px,2vw,32px)/1.3 var(--hand);color:#B8862F}
+@media (max-width:640px){.q6-facts{border-radius:22px}}
+
+/* Tal 27.12 (v2 of her intro): heading, lead, four ✔ chips, then "זה מה שתקבל בכל פרק:" */
+.q6-head h2{font-size:clamp(32px,3.4vw,52px);line-height:1.15}
+.q6-lead{max-width:720px;margin:16px auto 0;font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:#3A2A2C;text-wrap:balance}
+.q6-chips{list-style:none;padding:0;margin:26px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px}
+.q6-chips li{display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;background:#5A1E28;color:#F7E7C8;font:700 clamp(16px,1.3vw,19px)/1.2 var(--display);border:1px solid #CDB57E;box-shadow:0 0 0 5px rgba(205,181,126,.14),0 0 16px rgba(214,178,110,.4)}
+.q6-chips li::before{content:"✔";color:#E9C47E;font-size:.95em}
+.q6-when{margin-top:26px}
+@supports (animation-timeline:view()){.q6-chips li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 10% cover 30%}.q6-chips li:nth-child(2){animation-range:entry 15% cover 34%}.q6-chips li:nth-child(3){animation-range:entry 20% cover 38%}.q6-chips li:nth-child(4){animation-range:entry 25% cover 42%}}
+@media (max-width:640px){.q6-chips{gap:8px}.q6-chips li{padding:9px 16px}}
+
+/* Tal 27.12: five gold rating stars between the heading and the lead */
+.q6-stars{display:flex;justify-content:center;gap:6px;margin:16px 0 0}
+.q6-stars svg{width:clamp(26px,2.2vw,34px);height:auto;fill:url(#none);fill:#D9A84A;filter:drop-shadow(0 0 6px rgba(240,190,110,.55));animation:q6Star 3.6s ease-in-out infinite}
+.q6-stars svg:nth-child(2){animation-delay:.15s}.q6-stars svg:nth-child(3){animation-delay:.3s}.q6-stars svg:nth-child(4){animation-delay:.45s}.q6-stars svg:nth-child(5){animation-delay:.6s}
+@keyframes q6Star{0%,70%,100%{scale:1;fill:#D9A84A}80%{scale:1.18;fill:#F3D27E}}
+.q6-lead{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.q6-stars svg{animation:none}}
+
+/* ── Tal 27.12: "טעימה ממה שמחכה לך בקורס" – the whole first chapter on a gold-framed screen ── */
+.q8-in{padding-bottom:clamp(110px,10vw,160px)}
+.q9{position:relative;background:#F7F1EA;margin-top:-1px}
+.q9-curve{position:absolute;left:0;right:0;bottom:calc(100% - 2px);width:100%;height:110px;display:block}
+.q9-curve .fill{fill:#F7F1EA}
+.q9-curve .line{fill:none;stroke:#CDB57E;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(240,190,120,.6))}
+.q9-in{max-width:1000px;margin:0 auto;padding:clamp(10px,2vw,30px) 20px clamp(70px,8vw,110px);text-align:center}
+.q9 h2{font:700 clamp(30px,3.2vw,48px)/1.15 var(--display);color:#5A1E28;margin:0 0 clamp(28px,3vw,44px)}
+.q9-frame{padding:10px;border-radius:26px;background:linear-gradient(135deg,#E9D3A0,#B8862F 40%,#F3DFB2 65%,#B8862F);box-shadow:0 0 0 8px rgba(205,181,126,.15),0 40px 70px -30px rgba(90,30,40,.55)}
+.q9 .ww-vid{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#1B0A0E}
+.q9 .ww-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1B0A0E}
+.q9 .ww-play{position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;background:radial-gradient(circle,rgba(27,10,14,.05),rgba(27,10,14,.45))}
+.q9 .ww-play .ring{display:grid;place-items:center;width:clamp(78px,8vw,104px);aspect-ratio:1;border-radius:50%;color:#2A0F1C;background:linear-gradient(135deg,#F3DFB2,#C9A04E);box-shadow:0 0 0 10px rgba(243,223,178,.25),0 0 40px rgba(240,190,110,.7);animation:q9Pulse 2.4s ease-in-out infinite;transition:scale .3s}
+.q9 .ww-play:hover .ring{scale:1.08}
+.q9 .ww-play svg{width:44%;margin-inline-start:6%}
+@keyframes q9Pulse{0%,100%{box-shadow:0 0 0 10px rgba(243,223,178,.25),0 0 40px rgba(240,190,110,.6)}50%{box-shadow:0 0 0 20px rgba(243,223,178,.08),0 0 60px rgba(240,190,110,.85)}}
+.q9 .ww-vid figcaption{position:absolute;bottom:0;left:0;right:0;padding:40px 22px 16px;text-align:right;font:700 clamp(17px,1.5vw,22px) var(--display);color:#FAF5EF;background:linear-gradient(transparent,rgba(27,10,14,.8));pointer-events:none;transition:opacity .4s}
+.q9 .ww-vid.is-on figcaption{opacity:0}
+.q9-cta{display:flex;justify-content:center;margin-top:clamp(30px,4vw,48px)}
+@media (max-width:860px){.q9-curve{height:60px}.q9-frame{padding:6px;border-radius:18px}.q9 .ww-vid{border-radius:13px}}
+@media (prefers-reduced-motion:reduce){.q9 .ww-play .ring{animation:none}}
+
+/* ── Tal 27.12: WhatsApp group as a gold-framed bonus card ── */
+.q9-in{padding-bottom:clamp(40px,4vw,60px)}
+.q10{background:#F7F1EA;padding:clamp(30px,3vw,50px) 20px clamp(80px,8vw,120px)}
+.q10-card{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:clamp(56px,5vw,70px) clamp(24px,4vw,60px) clamp(36px,4vw,50px);border-radius:28px;background:linear-gradient(#FFFBF5,#FFFBF5) padding-box,linear-gradient(135deg,#E9D3A0,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:2px solid transparent;box-shadow:0 0 0 8px rgba(205,181,126,.12),0 30px 60px -34px rgba(90,30,40,.45)}
+.q10-tag{position:absolute;top:0;right:50%;translate:50% -50%;padding:8px 22px;border-radius:999px;background:#5A1E28;color:#F7E7C8;font:700 clamp(15px,1.2vw,18px)/1 var(--display);border:1px solid #CDB57E;white-space:nowrap}
+.q10-ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 0 0 6px #FFFBF5,0 0 0 8px #CDB57E,0 10px 24px -8px rgba(37,211,102,.6)}
+.q10-ic svg{width:34px;height:34px}
+.q10 h2{font:700 clamp(24px,2.3vw,34px)/1.25 var(--display);color:#5A1E28;margin:0;text-wrap:balance}
+.q10-sub{font:400 clamp(24px,2vw,30px)/1.2 var(--hand);color:#B8862F;margin:8px 0 20px}
+.q10-card p:not(.q10-sub){font-size:clamp(17px,1.3vw,19px);line-height:1.7;color:#3A2A2C;margin:0 auto 12px;max-width:600px}
+@supports (animation-timeline:view()){.q10-card{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}}
+
+/* ── Tal 27.12 v2: WhatsApp bonus – inspired by the paid page: "ובנוסף, תקבל:", tag, and a tilted dark phone with the group chat ── */
+.q10-pre{text-align:center;font:700 clamp(30px,3vw,44px)/1.15 var(--display);color:#5A1E28;margin:0 0 clamp(36px,4vw,56px)}
+.q10-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(30px,5vw,70px);max-width:980px;text-align:right;padding:clamp(40px,4vw,56px) clamp(28px,4vw,60px)}
+.q10-tx{max-width:520px}
+.q10-tag{position:static;translate:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
+.q10-tag .bw{letter-spacing:.12em}
+.q10 h2{text-wrap:balance}
+.q10-sub{margin:8px 0 18px}
+.q10-card p:not(.q10-sub){margin:0 0 12px;max-width:none}
+.q10-phone{width:250px;padding:10px;border-radius:46px;background:linear-gradient(145deg,#6b6b70,#2a2a2d 30%,#4a4a4f 60%,#1d1d1f);box-shadow:-28px 38px 60px -22px rgba(90,30,40,.55),0 0 0 1px #1a1a1a,inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 6px rgba(205,181,126,.0);transform:perspective(1000px) rotateY(-12deg) rotateZ(3deg);animation:q10Float 6s ease-in-out infinite}
+@keyframes q10Float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.q10-scr{position:relative;overflow:hidden;aspect-ratio:9/19.5;border:3px solid #000;border-radius:38px;background:#0b141a;display:flex;flex-direction:column}
+.q10-notch{position:absolute;top:7px;left:50%;translate:-50% 0;width:76px;height:22px;background:#000;border-radius:12px;z-index:2}
+.q10-sb{direction:ltr;display:flex;justify-content:space-between;align-items:center;height:34px;padding:4px 22px 0 26px;background:#1f2c34;font:600 12.5px -apple-system,Helvetica,Arial,sans-serif;color:#fff;flex:none}
+.q10-bat{width:22px;height:11px;border:1.4px solid rgba(255,255,255,.6);border-radius:3.5px;padding:1px}
+.q10-bat i{display:block;height:100%;width:78%;background:#fff;border-radius:1.5px}
+.q10-scr img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
+.q10-home{flex:none;height:18px;background:#0b141a;position:relative}
+.q10-home::after{content:"";position:absolute;left:50%;top:6px;translate:-50% 0;width:88px;height:4px;border-radius:3px;background:#fff}
+@media (max-width:860px){.q10-card{grid-template-columns:1fr;text-align:center;justify-items:center}.q10-phone{width:220px;transform:perspective(900px) rotateY(-8deg) rotateZ(2deg)}}
+@media (prefers-reduced-motion:reduce){.q10-phone{animation:none}}
+
+@media (max-width:860px){.q10-phone{width:190px;margin-top:6px}}
+
+/* ── Tal 27.12 v3: no "ובנוסף"; a richer bordeaux stage – cream text, gold glow behind the phone ── */
+.q10{padding:clamp(20px,3vw,40px) 20px clamp(90px,9vw,130px)}
+.q10-card{position:relative;overflow:visible;max-width:1040px;grid-template-columns:1fr 300px;padding:clamp(44px,4.5vw,64px) clamp(30px,5vw,72px);border-radius:32px;
+  background:radial-gradient(ellipse 60% 80% at 18% 50%,rgba(214,168,90,.28),transparent 70%) padding-box,linear-gradient(140deg,#6E2333,#4A1622 55%,#2E0C15) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;
+  box-shadow:0 0 0 8px rgba(205,181,126,.14),0 40px 80px -36px rgba(46,12,21,.7)}
+.q10-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 85% 12%,rgba(243,223,178,.18),transparent 30%)}
+.q10 h2{color:#FAF0DE}
+.q10-sub{color:#E9C47E}
+.q10-card p:not(.q10-sub){color:#EADBD6}
+.q10-tag{background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;border:0;box-shadow:0 0 18px rgba(240,190,110,.45)}
+.q10-ic{display:none}
+.q10-phone{position:relative;z-index:1;width:280px;margin-block:calc(-1 * clamp(80px,7vw,110px));box-shadow:0 0 0 1px #1a1a1a,inset 0 0 0 2px rgba(255,255,255,.18),0 50px 80px -30px rgba(0,0,0,.7),0 0 70px rgba(233,196,126,.35)}
+.q10-phone::before{content:"";position:absolute;inset:-30% -40%;z-index:-1;background:radial-gradient(circle,rgba(243,210,140,.45),transparent 60%);filter:blur(10px)}
+@media (max-width:860px){
+  .q10-card{grid-template-columns:1fr;padding:40px 24px 0;overflow:hidden}
+  .q10-phone{width:210px;margin:10px 0 -90px}
+  .q10-card{padding-bottom:0}
+  .q10-tx{padding-bottom:6px}
+}
+
+/* Tal 27.12: heading above the bonus card with a winking emoji */
+.q10-pre{display:block;text-wrap:balance;margin-bottom:clamp(90px,8vw,120px)}
+.q10-wink{display:inline-block;transform-origin:50% 60%;animation:q10Wink 3.2s ease-in-out infinite}
+@keyframes q10Wink{0%,62%,100%{transform:rotate(0) scale(1)}70%{transform:rotate(-14deg) scale(1.2)}78%{transform:rotate(8deg) scale(1.1)}86%{transform:rotate(-4deg) scale(1.15)}}
+@media (max-width:860px){.q10-pre{margin-bottom:30px}}
+@media (prefers-reduced-motion:reduce){.q10-wink{animation:none}}
+
+/* ── Tal 27.12: "זה בול בשבילך אם" (bordeaux, gold ticks) + "וזה כנראה פחות בשבילך אם" (soft, light) ── */
+.q10{padding-bottom:clamp(40px,4vw,60px)}
+.q11{background:#F7F1EA;padding:clamp(40px,4vw,60px) 20px clamp(90px,9vw,130px)}
+.q11-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,36px);align-items:stretch}
+.q11-yes,.q11-no{border-radius:28px;padding:clamp(34px,3.5vw,50px) clamp(26px,3vw,44px)}
+.q11-yes{background:linear-gradient(140deg,#6E2333,#4A1622 55%,#2E0C15) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:2px solid transparent;box-shadow:0 0 0 8px rgba(205,181,126,.14),0 40px 70px -36px rgba(46,12,21,.7)}
+.q11-no{background:#FFFBF5;border:1px solid #E6D6BE;align-self:center}
+.q11 h2{font:700 clamp(28px,2.8vw,42px)/1.15 var(--display);color:#FAF0DE;margin:0 0 26px}
+.q11 h3{font:700 clamp(22px,2vw,30px)/1.2 var(--display);color:#7A5560;margin:0 0 22px}
+.q11 ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.q11 li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;font-size:clamp(17px,1.35vw,19.5px);line-height:1.6}
+.q11-yes li{color:#F1E4DE}
+.q11-no li{color:#6A5458;font-size:clamp(16px,1.25vw,18px)}
+.q11-no li b{color:#5A1E28}
+.q11-mk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1;margin-top:1px}
+.q11-yes .q11-mk{background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;box-shadow:0 0 14px rgba(240,190,110,.45)}
+.q11-no .q11-mk{background:#F3E3E5;color:#7E2A35;border:1px solid #E2C3C7;font-size:14px}
+@supports (animation-timeline:view()){.q11 li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 25%}}
+@media (max-width:860px){.q11-in{grid-template-columns:1fr}}
+
+/* ── Tal 27.12: "מי אני" – portrait with gold frame + three tilted polaroids, short text, three gold numbers, press logos ── */
+.q11{padding-bottom:clamp(50px,5vw,70px)}
+.q12{background:linear-gradient(#F7F1EA,#F2E8DD);padding:clamp(50px,5vw,80px) 20px clamp(80px,8vw,120px)}
+.q12-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.q12-pics{position:relative;aspect-ratio:1/1.05;max-width:520px;width:100%;margin-inline:auto}
+.q12-pics figure{margin:0;position:absolute;overflow:hidden}
+.q12-pics img{display:block;width:100%;height:100%;object-fit:cover}
+.q12-main{inset:4% 10% 10% 14%;border-radius:200px 200px 24px 24px;padding:8px;background:linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F);box-shadow:0 0 0 8px rgba(205,181,126,.15),0 40px 70px -30px rgba(90,30,40,.55)}
+.q12-main img{border-radius:192px 192px 18px 18px;object-position:50% 20%}
+.q12-pol{background:#FFFBF5;padding:7px 7px 7px;border-radius:10px;box-shadow:0 18px 34px -14px rgba(46,12,21,.5);transition:transform .4s,scale .4s}
+.q12-pol:hover{scale:1.06;z-index:3}
+.q12-pol img{border-radius:5px}
+.q12-pol.p1{width:44%;aspect-ratio:4/3;left:-4%;top:8%;transform:rotate(-7deg)}
+.q12-pol.p2{width:40%;aspect-ratio:4/3;left:-2%;bottom:2%;transform:rotate(5deg)}
+.q12-pol.p3{width:26%;aspect-ratio:3/5;right:-2%;bottom:6%;transform:rotate(6deg)}
+.q12-pol.p3 img{object-position:50% 0}
+.q12 h2{font:700 clamp(30px,3vw,46px)/1.15 var(--display);color:#5A1E28;margin:0 0 18px}
+.q12-hi{font:400 clamp(28px,2.4vw,36px)/1.2 var(--hand) !important;color:#B8862F !important;margin:0 0 12px !important}
+.q12-hi b{font-weight:400;color:#8E2A36}
+.q12-tx p{font-size:clamp(17px,1.3vw,19px);line-height:1.7;color:#3A2A2C;margin:0 0 12px}
+.q12-tx p b{color:#5A1E28}
+.q12-stats{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q12-stats li{text-align:center;padding:18px 10px;border-radius:18px;background:linear-gradient(140deg,#6E2333,#4A1622 60%,#2E0C15) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:1.5px solid transparent}
+.q12-stats strong{display:block;font:700 clamp(26px,2.4vw,36px)/1 var(--display);color:#F0D79E;direction:ltr}
+.q12-stats span{display:block;margin-top:8px;font-size:clamp(13px,1vw,15px);line-height:1.35;color:#EADBD6}
+.q12-press{max-width:1000px;margin:clamp(50px,5vw,70px) auto 0;text-align:center}
+.q12-press p{font:400 clamp(24px,2vw,30px)/1.2 var(--hand);color:#B8862F;margin:0 0 18px}
+.q12-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(22px,4vw,54px)}
+.q12-logos img{height:clamp(26px,2.6vw,38px);width:auto;filter:grayscale(1) sepia(.4) brightness(.55);opacity:.8;transition:filter .3s,opacity .3s}
+.q12-logos img:hover{filter:none;opacity:1}
+@supports (animation-timeline:view()){.q12-pol,.q12-stats li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}}
+@media (max-width:860px){
+  .q12-in{grid-template-columns:1fr}
+  .q12-pics{max-width:400px}
+  .q12-tx{text-align:center}
+  .q12-stats{gap:8px}
+  .q12-stats li{padding:14px 6px}
+}
+
+/* ── Tal 27.12 v2: "מתאים / לא מתאים" on its own night-bordeaux stage – three glowing glass cards, then a quiet "less for you" strip ── */
+.q11{position:relative;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(214,168,90,.22),transparent 70%),radial-gradient(ellipse 50% 50% at 50% 100%,rgba(142,42,54,.5),transparent 70%),linear-gradient(#3A0F1A,#24070F) !important;padding:clamp(80px,8vw,120px) 20px clamp(100px,9vw,140px);margin-block:80px;color:#F1E4DE}
+.q11-curve{position:absolute;left:0;width:100%;height:100px;display:block;pointer-events:none}
+.q11-curve:not(.bot){bottom:calc(100% - 1px)}
+.q11-curve.bot{top:calc(100% - 1px)}
+.q11-curve .fill{fill:#3A0F1A}
+.q11-curve.bot .fill{fill:#24070F}
+.q11-curve .line{fill:none;stroke:#CDB57E;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(240,190,120,.6))}
+.q11-in{display:block;max-width:1120px;margin:0 auto;text-align:center}
+.q11 h2{font:700 clamp(34px,3.6vw,56px)/1.1 var(--display);color:#FAF0DE;margin:0 0 clamp(36px,4vw,56px);text-shadow:0 0 30px rgba(240,190,110,.35)}
+.q11-yes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.q11-yes li{position:relative;display:block;text-align:center;padding:clamp(46px,4vw,56px) clamp(20px,2vw,30px) clamp(30px,3vw,38px);border-radius:26px;background:linear-gradient(160deg,rgba(255,240,220,.09),rgba(255,240,220,.02));border:1px solid rgba(205,181,126,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.6);backdrop-filter:blur(4px);transition:translate .4s,border-color .4s}
+.q11-yes li:hover{translate:0 -6px;border-color:#E9C47E}
+.q11-n{position:absolute;top:14px;left:20px;font:700 14px var(--display);letter-spacing:.1em;color:rgba(233,196,126,.55)}
+.q11-yes .q11-mk{position:absolute;top:0;left:50%;translate:-50% -50%;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;box-shadow:0 0 0 6px #2E0B14,0 0 0 7px rgba(205,181,126,.6),0 0 30px rgba(240,190,110,.55);margin:0}
+.q11-yes p{margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:#F1E4DE}
+.q11-no{margin:clamp(50px,5vw,70px) auto 0;max-width:900px;background:none;border:0;padding:0;align-self:auto}
+.q11-no h3{font:400 clamp(28px,2.4vw,38px)/1.2 var(--hand);color:#E9C47E;margin:0 0 22px;display:flex;align-items:center;justify-content:center;gap:18px}
+.q11-no h3::before,.q11-no h3::after{content:"";flex:1;max-width:160px;height:1px;background:linear-gradient(90deg,transparent,rgba(205,181,126,.7))}
+.q11-no h3::after{transform:scaleX(-1)}
+.q11-no ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;text-align:right}
+.q11-no li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:rgba(241,228,222,.72);padding:14px 20px;border-radius:14px;background:rgba(0,0,0,.18)}
+.q11-no li b{color:#F1E4DE;font-weight:700}
+.q11-x{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:13px;color:#E8A0A8;border:1px solid rgba(232,160,168,.45);margin-top:1px}
+.q11 li{animation:none}
+@supports (animation-timeline:view()){.q11-yes li,.q11-no li{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 25%}}
+@media (max-width:860px){.q11-yes{grid-template-columns:1fr;gap:40px}.q11-curve{height:50px}.q11{margin-block:40px}}
+
+/* fix: the list itself has no frame – only the three cards do; one smooth background */
+.q11 .q11-yes{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.q11{background:linear-gradient(#3A0F1A,#2A0912 60%,#24070F) !important}
+.q11::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 18%,rgba(214,168,90,.2),transparent 70%)}
+.q11-in{position:relative}
+
+.q11::before{background:radial-gradient(ellipse 55% 38% at 50% 32%,rgba(214,168,90,.18),transparent 75%)}
+.q11{padding-bottom:clamp(60px,6vw,90px)}
+
+/* Tal 27.12: the couple photo in the sun, with a slow cinematic drift (zoom + pan) */
+.q5-clip img.q5-kb{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 35%;transform-origin:62% 40%;animation:q5Kb 16s ease-in-out infinite alternate}
+@keyframes q5Kb{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-2.5%,1.5%)}}
+@media (prefers-reduced-motion:reduce){.q5-clip img.q5-kb{animation:none}}
+
+/* the photo keeps the oval: the frame clips, the image drifts inside */
+.q5-clip{border-radius:50%}
+.q5-clip .q5-kbw{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -20px rgba(90,31,42,.45);transform:translateZ(0)}
+.q5-clip .q5-kbw img{border-radius:0}
+
+/* Tal 27.12: whole couple inside the oval – no faces cut; the photo floats gently instead of zooming in */
+.q5-clip .q5-kbw{display:block;background:radial-gradient(circle at 50% 45%,#FBFAF8,#E9E4DF)}
+.q5-clip img.q5-kb{object-fit:cover;object-position:55% 30%;transform-origin:55% 55%;animation:q5Kb2 14s ease-in-out infinite alternate}
+@keyframes q5Kb2{0%{transform:scale(.97) translate(1%,2%)}100%{transform:scale(1.03) translate(-1.5%,1%)}}
+
+@keyframes q5Kb2{0%{transform:scale(.95) translate(1%,6%)}100%{transform:scale(1) translate(-1.5%,5%)}}
+
+/* Tal 27.12: no numbers; the cards stand out from the night background – warmer bordeaux, clear gold frame, brighter text */
+.q11{background:linear-gradient(#2A0911,#1C050B 60%,#16040A) !important}
+.q11-curve .fill{fill:#2A0911}
+.q11-curve.bot .fill{fill:#16040A}
+.q11-yes li{background:linear-gradient(160deg,#7A2738,#5A1A28 55%,#43121D) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:1.5px solid transparent;box-shadow:0 0 0 6px rgba(205,181,126,.1),0 30px 60px -26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:none}
+.q11-yes li:hover{border-color:transparent;box-shadow:0 0 0 6px rgba(205,181,126,.2),0 0 40px rgba(240,190,110,.25),0 30px 60px -26px rgba(0,0,0,.8)}
+.q11-yes p{color:#FFF6EA}
+.q11-yes .q11-mk{box-shadow:0 0 0 6px #1E060C,0 0 0 7px rgba(205,181,126,.7),0 0 30px rgba(240,190,110,.6)}
+.q11-no li{background:rgba(255,240,225,.06);border:1px solid rgba(205,181,126,.18);color:rgba(241,228,222,.82)}
+
+/* Tal 27.12 v3: "וזה כנראה פחות בשבילך אם" – one light cream panel on the dark stage, three columns, soft rose ✘ */
+.q11-no{max-width:1120px;margin-top:clamp(56px,5vw,76px);background:linear-gradient(#FFFBF5,#F6EDE2);border:1px solid #E6D6BE;border-radius:28px;padding:clamp(30px,3vw,42px) clamp(24px,3vw,44px) clamp(30px,3vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.q11-no h3{font:700 clamp(22px,2vw,30px)/1.2 var(--display);color:#5A1E28;margin:0 0 26px}
+.q11-no h3::before,.q11-no h3::after{background:linear-gradient(90deg,transparent,#CDB57E)}
+.q11-no ul{grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+.q11-no li{display:block;background:none;border:0;border-radius:0;padding:0 clamp(16px,2vw,28px);color:#6A5458;font-size:clamp(16px,1.25vw,18px);line-height:1.6}
+.q11-no li+li{border-inline-start:1px solid #E6D6BE}
+.q11-no li b{display:block;color:#5A1E28;margin-bottom:4px}
+.q11-x{width:40px;height:40px;margin:0 auto 12px;font-size:15px;color:#8E2A36;background:#F3E3E5;border:1px solid #E2C3C7}
+@media (max-width:860px){.q11-no ul{grid-template-columns:1fr;gap:20px}.q11-no li+li{border-inline-start:0;border-top:1px solid #E6D6BE;padding-top:20px}}
+
+/* Tal 27.12: the whole couple visible inside the oval – photo smaller, soft edges melting into a matching light background */
+.q5-clip .q5-kbw{background:radial-gradient(ellipse at 55% 50%,#F7F5F2,#E8E3DD 80%)}
+.q5-clip img.q5-kb{object-fit:cover;object-position:60% 35%;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);transform-origin:50% 50%;animation:q5Kb3 14s ease-in-out infinite alternate}
+@keyframes q5Kb3{0%{transform:scale(.84) translate(1%,3%)}100%{transform:scale(.89) translate(-1.5%,2%)}}
+
+.q5-clip img.q5-kb{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+@keyframes q5Kb3{0%{transform:scale(.97) translate(1%,2%)}100%{transform:scale(1.01) translate(-1%,1.5%)}}
+
+.q5-clip img.q5-kb{object-position:58% 30%;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 52% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 52% 50%,#000 78%,transparent 100%)}
+@keyframes q5Kb3{0%{transform:scale(.9) translate(1%,5%)}100%{transform:scale(.94) translate(-1%,4%)}}
+
+/* Tal 27.12: new couple photo made for the oval – fills it, gentle drift, no fading */
+.q5-clip img.q5-kb{object-fit:cover;object-position:50% 45%;-webkit-mask-image:none;mask-image:none;transform-origin:55% 45%;animation:q5Kb4 14s ease-in-out infinite alternate}
+@keyframes q5Kb4{0%{transform:scale(1.03) translate(.5%,0)}100%{transform:scale(1.09) translate(-1.5%,1%)}}
+
+/* Tal 27.12: three intimate moments between the gains and the summary – gold frames, the middle one moving */
+.q5-moments{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:center;max-width:980px;margin:clamp(34px,3.5vw,50px) auto 0}
+.q5-moments figure{margin:0;border-radius:22px;overflow:hidden;padding:3px;background:linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F);box-shadow:0 0 0 6px rgba(205,181,126,.1),0 30px 50px -24px rgba(0,0,0,.7)}
+.q5-moments img,.q5-moments video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:19px}
+.q5-moments .m2 video{aspect-ratio:4/5.4}
+.q5-moments .m1{rotate:-3deg}.q5-moments .m3{rotate:3deg}
+.q5-moments .m1 img{object-position:45% 50%;animation:q5Mom 12s ease-in-out infinite alternate}
+.q5-moments .m3 img{object-position:55% 60%;animation:q5Mom 13s 2s ease-in-out infinite alternate-reverse}
+@keyframes q5Mom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+@supports (animation-timeline:view()){.q5-moments figure{animation:q7Pop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}}
+@media (max-width:860px){.q5-moments{grid-template-columns:1fr 1.15fr 1fr;gap:8px}.q5-moments figure{border-radius:14px;padding:2px}.q5-moments img,.q5-moments video{border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.q5-moments img{animation:none}}
+
+/* Tal 27.12: each gain box turns fully gold under the mouse */
+.q5-gain li{transition:background .35s,color .35s,box-shadow .35s,translate .35s;cursor:default}
+.q5-gain li:hover{background:linear-gradient(135deg,#F3DFB2,#D9B46A 45%,#F3DFB2 75%,#C9A04E) !important;color:#3A0F1C !important;box-shadow:0 0 0 1px #F3DFB2,0 0 34px rgba(240,190,110,.55) !important;translate:0 -4px}
+.q5-gain li:hover *{color:#3A0F1C !important}
+.q5-moments{max-width:860px}
+
+/* Tal 27.12 v4: "פחות בשבילך" – three separate cream cards like the "yes" cards, with a rose ✘ medallion on top */
+.q11-no{background:none;border:0;box-shadow:none;padding:0;max-width:1120px}
+.q11-no h3{color:#F3DFB2}
+.q11-no ul{grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.q11-no li,.q11-no li+li{position:relative;display:block;text-align:center;padding:clamp(46px,4vw,56px) clamp(20px,2vw,30px) clamp(28px,3vw,36px);border-radius:26px;border:0;border-top:0;
+  background:linear-gradient(160deg,#FFFBF5,#F3E8DC) padding-box,linear-gradient(135deg,#E9D3A0,#C9A04E 45%,#E9D3A0) border-box;border:1.5px solid transparent;box-shadow:0 30px 60px -30px rgba(0,0,0,.75);color:#6A5458;margin-top:28px}
+.q11-no li b{display:block;color:#5A1E28;margin-bottom:6px}
+.q11-no .q11-x{position:absolute;top:0;left:50%;translate:-50% -50%;width:56px;height:56px;margin:0;font-size:20px;color:#8E2A36;background:linear-gradient(135deg,#F8E6E8,#E9C6CB);border:0;box-shadow:0 0 0 6px #1E060C,0 0 0 7px rgba(205,181,126,.6)}
+@media (max-width:860px){.q11-no ul{grid-template-columns:1fr;gap:40px}.q11-no li+li{padding-top:clamp(46px,4vw,56px)}}
+
+/* Tal 27.12: no arch – Tal (cut out) bursts out of a glowing gold sun with soft rays; the photos float around her */
+.q12-pics{aspect-ratio:1/1.12}
+.q12-sun{position:absolute;left:8%;right:8%;bottom:4%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#F7E3B4,#E2BD72 45%,#B8862F 78%,#8C6122);
+  box-shadow:0 0 0 10px rgba(205,181,126,.18),0 0 80px rgba(240,190,110,.55),0 40px 80px -30px rgba(90,30,40,.5)}
+.q12-sun::before{content:"";position:absolute;inset:-22%;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,rgba(205,181,126,.55) 0deg 1.2deg,transparent 1.2deg 10deg);
+  -webkit-mask:radial-gradient(circle,transparent 44%,#000 46%,#000 58%,transparent 72%);mask:radial-gradient(circle,transparent 44%,#000 46%,#000 58%,transparent 72%);
+  animation:q12Rays 60s linear infinite}
+@keyframes q12Rays{to{rotate:360deg}}
+.q12-main{inset:0 14% 4% 14%;border-radius:0;padding:0;background:none;box-shadow:none;z-index:1;overflow:visible;
+  -webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+.q12-main img{border-radius:0;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 20px 30px rgba(58,15,28,.35))}
+.q12-pol{z-index:2}
+@media (prefers-reduced-motion:reduce){.q12-sun::before{animation:none}}
+
+/* ── Tal 27.12: offer (night stage + gold-framed card), FAQ (cream accordions), close (glow + handwriting) ── */
+.q12{padding-bottom:clamp(110px,10vw,150px)}
+.q13{position:relative;background:linear-gradient(#2A0911,#1C050B 70%,#16040A);padding:clamp(60px,6vw,90px) 20px clamp(90px,9vw,130px)}
+.q13::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 45% at 50% 40%,rgba(214,168,90,.22),transparent 75%)}
+.q13-curve{position:absolute;left:0;width:100%;height:100px;bottom:calc(100% - 1px);display:block}
+.q13-curve .fill{fill:#2A0911}
+.q13-curve .line{fill:none;stroke:#CDB57E;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(240,190,120,.6))}
+.q13-card{position:relative;max-width:680px;margin:0 auto;text-align:center;padding:clamp(40px,4vw,56px) clamp(24px,4vw,56px);border-radius:32px;
+  background:linear-gradient(160deg,#7A2738,#5A1A28 55%,#3E101B) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:2px solid transparent;
+  box-shadow:0 0 0 10px rgba(205,181,126,.12),0 0 80px rgba(240,190,110,.18),0 50px 90px -40px rgba(0,0,0,.8)}
+.q13-kicker{margin:0 0 6px;font:400 clamp(24px,2vw,30px)/1 var(--hand);color:#E9C47E}
+.q13 h2{margin:0;font:700 clamp(30px,3.2vw,46px)/1.15 var(--display);color:#FAF0DE}
+.q13 h2 em{font-style:normal;color:#F0D79E}
+.q13-price{margin:22px 0 26px;display:flex;justify-content:center;align-items:baseline;gap:14px}
+.q13-price .now{font:700 clamp(46px,5vw,72px)/1 var(--display);background:linear-gradient(135deg,#FFF1CE,#E2BD72 50%,#F7E3B4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(240,190,110,.35))}
+.q13-inc{list-style:none;margin:0 auto 30px;padding:0;display:grid;gap:12px;text-align:right;max-width:470px}
+.q13-inc li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:#FFF6EA}
+.q13-inc li::before{content:"✔";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C}
+.q13-cta{display:flex;justify-content:center}
+.q13-guard{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;text-align:right;padding:20px 22px;border-radius:20px;background:rgba(0,0,0,.18);border:1px solid rgba(205,181,126,.3)}
+.q13-guard p{margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.65;color:rgba(255,246,234,.85)}
+.q13-guard p b{color:#F0D79E}
+.q13-seal{display:grid;place-items:center;align-content:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF1CE,#D9B46A 60%,#A87A2C);color:#3A0F1C;box-shadow:0 0 0 4px rgba(243,223,178,.25),0 0 24px rgba(240,190,110,.5);rotate:-8deg}
+.q13-seal b{font:700 22px/1 var(--display)}
+.q13-seal small{font:700 12px/1.2 var(--display)}
+@media (max-width:640px){.q13-guard{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+.q14{background:#F7F1EA;padding:clamp(70px,7vw,110px) 20px}
+.q14-in{max-width:840px;margin:0 auto}
+.q14 h2{text-align:center;font:700 clamp(30px,3vw,46px)/1.15 var(--display);color:#5A1E28;margin:0 0 clamp(30px,3vw,44px)}
+.q14-list{display:grid;gap:14px}
+.q14 details{border-radius:20px;background:#FFFBF5;border:1px solid #E6D6BE;box-shadow:0 14px 30px -24px rgba(90,30,40,.45);transition:border-color .3s,box-shadow .3s}
+.q14 details[open]{border-color:#CDB57E;box-shadow:0 0 0 4px rgba(205,181,126,.15),0 20px 40px -28px rgba(90,30,40,.5)}
+.q14 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font:700 clamp(17px,1.35vw,20px)/1.4 var(--display);color:#5A1E28}
+.q14 summary::-webkit-details-marker{display:none}
+.q14 summary i{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#F3DFB2,#C9A04E)}
+.q14 summary i::before,.q14 summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#3A0F1C;translate:-50% -50%;transition:rotate .3s}
+.q14 summary i::after{rotate:90deg}
+.q14 details[open] summary i::after{rotate:0deg}
+.q14 details p{margin:0;padding:0 24px 22px;font-size:clamp(16px,1.25vw,18px);line-height:1.75;color:#3A2A2C}
+
+.q15{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,8vw,120px) 20px;background:radial-gradient(ellipse 60% 70% at 50% 50%,#6E2333,#3A0F1A 60%,#24070F)}
+.q15::before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(205,181,126,.09) 0deg 1deg,transparent 1deg 9deg);animation:q12Rays 90s linear infinite;pointer-events:none}
+.q15-in{position:relative;max-width:760px;margin:0 auto}
+.q15 h2{margin:0;font:700 clamp(42px,5vw,76px)/1.05 var(--display);color:#FAF0DE}
+.q15 h2 em{font:400 1.15em/1 var(--hand);font-style:normal;color:#F0D79E;text-shadow:0 0 30px rgba(240,190,110,.5)}
+.q15 p{margin:18px auto 32px;max-width:560px;font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:#F1E4DE}
+@media (prefers-reduced-motion:reduce){.q15::before{animation:none}}
+
+/* Tal 27.12 v2: she bursts out of the gold circle – head and hair above it, body cut exactly by the circle's edge */
+.q12-pics{aspect-ratio:1/1.25;max-width:500px}
+.q12-sun{left:9%;right:9%;bottom:3%;top:auto;aspect-ratio:1;
+  background:radial-gradient(circle at 35% 30%,#FFF3D2 0%,#F0D08A 28%,#D2A452 60%,#9C6C24 100%);
+  box-shadow:inset 0 0 0 3px rgba(255,243,210,.55),inset 0 -30px 60px rgba(90,40,10,.35),0 0 0 10px rgba(205,181,126,.16),0 0 90px rgba(240,190,110,.55),0 40px 80px -30px rgba(90,30,40,.55)}
+.q12-sun::before{inset:-18%;background:repeating-conic-gradient(from 0deg,rgba(205,160,80,.7) 0deg .8deg,transparent .8deg 7.5deg);
+  -webkit-mask:radial-gradient(circle,transparent 61%,#000 62%,#000 70%,transparent 78%);mask:radial-gradient(circle,transparent 61%,#000 62%,#000 70%,transparent 78%)}
+.q12-main{left:9%;right:9%;bottom:3%;top:auto;inset-block-start:auto;aspect-ratio:1/1.6;
+  -webkit-mask-image:linear-gradient(#000 0 68.75%,transparent 68.75%),radial-gradient(ellipse 50% 31.25% at 50% 68.75%,#000 99.4%,transparent 100%);
+  mask-image:linear-gradient(#000 0 68.75%,transparent 68.75%),radial-gradient(ellipse 50% 31.25% at 50% 68.75%,#000 99.4%,transparent 100%);
+  -webkit-mask-composite:source-over;mask-composite:add}
+.q12-main img{position:absolute;inset:auto 0 0 0;width:100%;height:auto;object-fit:initial;filter:drop-shadow(0 18px 24px rgba(58,15,28,.4))}
+.q12-pol.p1{left:-7%;top:6%}
+.q12-pol.p2{left:-8%;bottom:6%}
+.q12-pol.p3{right:-8%;bottom:14%}
+
+/* Tal 27.12 v3: gold visible around her, rays shown */
+.q12-sun{z-index:0}
+.q12-sun::before{inset:-20%;-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 86%,transparent 100%);mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 86%,transparent 100%)}
+.q12-main img{width:80%;left:10%;right:auto}
+
+/* Tal 27.12: "עכשיו תורך" now opens the offer – one continuous night, no seam between them */
+.q15{background:radial-gradient(ellipse 60% 70% at 50% 45%,#6E2333,#3A0F1A 60%,#2A0911);padding-bottom:clamp(30px,3vw,50px)}
+.q15 .btn{display:none}
+.q15 + .q13 .q13-curve{display:none}
+.q15 + .q13{padding-top:clamp(10px,1vw,20px)}
+.q15 h2{padding-top:clamp(40px,4vw,70px)}
+
+.q15::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#2A0911);pointer-events:none}
+.q15-in{z-index:1}
+
+/* Tal 27.12: all the press logos, in their own colours, with thin dividers like the home page */
+.q12-press-logos,.q12-logos{flex-wrap:wrap;justify-content:center;gap:clamp(14px,2vw,30px)}
+.q12 [class*="logos"] img{filter:none !important;opacity:1 !important;height:clamp(30px,3vw,46px);width:auto}
+
+@media (min-width:861px){.q12-logos{flex-wrap:nowrap !important;gap:clamp(12px,1.6vw,26px) !important}.q12 [class*="logos"] img{height:clamp(26px,2.6vw,40px)}}
+
+/* Tal 27.12 v4: no sun – a quiet luxury frame: dark portrait, fine gold hairline inset, soft warm glow */
+.q12-sun{display:none}
+.q12-pics{aspect-ratio:1/1.18;max-width:500px}
+.q12-main{inset:4% 12% 4% 12% !important;aspect-ratio:auto !important;top:4% !important;bottom:4% !important;border-radius:6px !important;overflow:hidden !important;padding:0 !important;
+  -webkit-mask-image:none !important;mask-image:none !important;
+  background:#0E0507 !important;box-shadow:0 0 0 1px rgba(205,181,126,.55),0 0 0 9px #F7F1EA,0 0 0 10px rgba(205,181,126,.45),0 50px 90px -40px rgba(58,15,28,.65),0 0 120px -20px rgba(205,160,90,.35) !important}
+.q12-main img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 20% !important;filter:none !important;border-radius:0 !important;
+  animation:q12Breath 16s ease-in-out infinite alternate}
+.q12-main::after{content:"";position:absolute;inset:14px;border:1px solid rgba(232,205,150,.55);pointer-events:none;border-radius:2px}
+@keyframes q12Breath{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.q12-main img{animation:none}}
+
+.q12-main{background:#F3EBE2 !important}
+.q12-main img{object-position:50% 15% !important}
+
+.q12-main{background:#1A1416 !important}
+.q12-main img{object-position:50% 12% !important}
+
+/* Tal 27.12: rays across the whole "עכשיו תורך" + offer background */
+.q1513{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 45% at 50% 22%,#6E2333,#3A0F1A 55%,#1E060C)}
+.q1513::before{content:"";position:absolute;left:50%;top:22%;width:300vmax;height:300vmax;translate:-50% -50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(205,181,126,.09) 0deg 1deg,transparent 1deg 9deg);animation:q12Rays 90s linear infinite}
+.q1513 .q15,.q1513 .q13{background:none;position:relative;z-index:1}
+.q1513 .q15::before,.q1513 .q15::after{display:none}
+.q1513 .q13::before{background:radial-gradient(ellipse 50% 40% at 50% 45%,rgba(214,168,90,.16),transparent 75%)}
+@media (prefers-reduced-motion:reduce){.q1513::before{animation:none}}
+
+/* Tal 27.12: the three small photos replace the number boxes, under the text */
+.q12-pics{aspect-ratio:4/5}
+.q12-main{inset:0 !important;top:0 !important;bottom:0 !important}
+.q12-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,16px);margin-top:clamp(22px,2.4vw,32px)}
+.q12-shots figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;padding:5px;box-shadow:0 0 0 1px rgba(205,181,126,.5),0 18px 34px -20px rgba(58,15,28,.55);transition:translate .35s,box-shadow .35s}
+.q12-shots figure:nth-child(1){rotate:-2deg}.q12-shots figure:nth-child(3){rotate:2deg}
+.q12-shots figure:hover{translate:0 -5px;rotate:0deg;box-shadow:0 0 0 1px #CDB57E,0 24px 40px -20px rgba(58,15,28,.6)}
+.q12-shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.q12-shots figure:nth-child(3) img{object-position:50% 15%}
+
+.q12-shots figure:nth-child(3) img{object-position:50% 88%}
+
+/* Tal 27.12: less empty space above "עכשיו תורך" */
+.q1513 .q15{padding-top:clamp(40px,4vw,64px)}
+.q1513 .q15 h2{padding-top:0}
+
+/* Tal 27.12: four small photos with captions – the magazine one shows the "לאשה" logo */
+.q12-shots{grid-template-columns:repeat(4,1fr)}
+.q12-shots figure{position:relative;padding:5px 5px 8px}
+.q12-shots figure:nth-child(2){rotate:1.5deg}.q12-shots figure:nth-child(3){rotate:-1.5deg}.q12-shots figure:nth-child(4){rotate:2deg}
+.q12-shots figure:nth-child(3) img{object-position:50% 50%}
+.q12-shots .mag img{object-position:50% 40%}
+.q12-shots .mag .mag-logo{position:absolute;top:10px;right:10px;width:46%;height:auto;aspect-ratio:auto;padding:5px 7px;background:#fff;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.18);object-fit:contain}
+.q12-shots figcaption{margin-top:6px;text-align:center;font-size:clamp(12px,.9vw,14px);font-weight:700;color:#5A1E28;line-height:1.3}
+@media (max-width:860px){.q12-shots{grid-template-columns:repeat(2,1fr)}}
+
+.q12-shots figure{padding:5px}
+.q12-shots .mag img{object-position:50% 50%}
+
+/* Tal 27.12: bigger small photos – two per row */
+@media (min-width:861px){.q12-shots{grid-template-columns:repeat(2,1fr);gap:16px 18px;max-width:520px}}
+
+/* Tal 27.12: calmer layout – text and portrait side by side, aligned; the four photos as one wide row under both */
+@media (min-width:861px){
+  .q12-in{align-items:center !important;max-width:1120px;margin-inline:auto;gap:clamp(40px,5vw,80px) !important}
+  .q12-pics{max-width:440px;justify-self:center}
+}
+.q12 > .q12-shots,.q12-shots{max-width:1120px !important;margin:clamp(40px,4vw,60px) auto 0;padding-inline:20px;grid-template-columns:repeat(4,1fr) !important;gap:clamp(14px,1.6vw,24px) !important}
+@media (max-width:860px){.q12-shots{grid-template-columns:repeat(2,1fr) !important}}
+
+@media (max-width:860px){.q12 > .q12-shots,.q12 .q12-shots{grid-template-columns:repeat(2,1fr) !important;gap:12px !important;margin-top:28px}}
+
+/* Tal 27.12 v5: no black frame – Tal (cut out) stands in front of a soft, slowly breathing rounded shape */
+.q12-pics{position:relative;aspect-ratio:1/1.12 !important;max-width:460px}
+.q12-blob,.q12-blob-line{position:absolute;left:4%;right:4%;top:16%;bottom:0;border-radius:58% 42% 50% 50% / 52% 48% 52% 48%;animation:q12Morph 14s ease-in-out infinite alternate}
+.q12-blob{background:radial-gradient(circle at 35% 30%,#F6DDBE 0%,#D99A8C 38%,#8E2A36 78%,#5A1E28 100%);box-shadow:0 40px 80px -30px rgba(90,30,40,.55),0 0 90px -10px rgba(217,154,140,.45)}
+.q12-blob-line{inset:12% 0 -3% 0;left:0;right:0;background:none;border:1.5px solid rgba(205,181,126,.85);animation-direction:alternate-reverse;animation-duration:17s;rotate:-6deg}
+@keyframes q12Morph{
+  0%{border-radius:58% 42% 50% 50% / 52% 48% 52% 48%}
+  50%{border-radius:44% 56% 42% 58% / 58% 44% 56% 42%}
+  100%{border-radius:52% 48% 60% 40% / 46% 56% 44% 54%}}
+.q12-main.q12-cut{position:absolute !important;inset:0 10% 0 10% !important;top:0 !important;bottom:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important;z-index:1;
+  -webkit-mask-image:linear-gradient(#000 88%,transparent 100%) !important;mask-image:linear-gradient(#000 88%,transparent 100%) !important}
+.q12-main.q12-cut::after{display:none}
+.q12-main.q12-cut img{position:absolute !important;inset:auto 0 0 0 !important;width:100% !important;height:100% !important;object-fit:contain !important;object-position:50% 100% !important;animation:none !important;filter:drop-shadow(0 18px 26px rgba(58,15,28,.35)) !important}
+@media (prefers-reduced-motion:reduce){.q12-blob,.q12-blob-line{animation:none}}
+
+/* Tal 27.12: last call – small, calm, one button */
+.q16{background:#F7F1EA;padding:0 20px clamp(70px,7vw,100px)}
+.q16-in{max-width:620px;margin:0 auto;text-align:center;padding:clamp(30px,3vw,44px) 24px;border-radius:28px;
+  background:linear-gradient(160deg,#7A2738,#5A1A28 60%,#3E101B) padding-box,linear-gradient(135deg,#F3DFB2,#B8862F 40%,#F3DFB2 65%,#B8862F) border-box;border:1.5px solid transparent;
+  box-shadow:0 0 0 8px rgba(205,181,126,.12),0 40px 70px -40px rgba(58,15,28,.7)}
+.q16-t{margin:0 0 18px;font:700 clamp(26px,2.6vw,38px)/1.15 var(--display);color:#FAF0DE}
+.q16-g{margin:16px 0 0;font-size:clamp(14px,1.1vw,16px);color:#F0D79E}
+.q16-g span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;font-size:11px;margin-left:6px}
+
+/* Tal 27.12 v2: the last call – no box; a dark, candle-lit full-width stage with a slow massage clip behind, sparks and her handwriting */
+.q16{position:relative;overflow:hidden;isolation:isolate;background:#16040A;padding:clamp(90px,9vw,140px) 20px clamp(100px,10vw,150px)}
+.q16-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.38;filter:saturate(1.1) blur(1.5px);scale:1.05}
+.q16::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(90,24,38,.35),rgba(22,4,10,.92) 75%),linear-gradient(#F7F1EA 0,transparent 0)}
+.q16-glow{position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:2/1;translate:-50% -50%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(240,190,110,.28),transparent);animation:q16Glow 6s ease-in-out infinite alternate}
+@keyframes q16Glow{from{opacity:.6;scale:.92}to{opacity:1;scale:1.05}}
+.q16-sparks i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#F3DFB2;box-shadow:0 0 10px 2px rgba(243,223,178,.7);opacity:0;animation:q16Spark 9s linear infinite}
+.q16-sparks i:nth-child(1){left:4%;animation-delay:0.00s;animation-duration:8s}
+.q16-sparks i:nth-child(2){left:11.1%;animation-delay:0.67s;animation-duration:9s}
+.q16-sparks i:nth-child(3){left:18.2%;animation-delay:1.34s;animation-duration:10s}
+.q16-sparks i:nth-child(4){left:25.299999999999997%;animation-delay:2.01s;animation-duration:11s}
+.q16-sparks i:nth-child(5){left:32.4%;animation-delay:2.68s;animation-duration:12s}
+.q16-sparks i:nth-child(6){left:39.5%;animation-delay:3.35s;animation-duration:8s}
+.q16-sparks i:nth-child(7){left:46.599999999999994%;animation-delay:4.02s;animation-duration:9s}
+.q16-sparks i:nth-child(8){left:53.699999999999996%;animation-delay:4.69s;animation-duration:10s}
+.q16-sparks i:nth-child(9){left:60.8%;animation-delay:5.36s;animation-duration:11s}
+.q16-sparks i:nth-child(10){left:67.9%;animation-delay:6.03s;animation-duration:12s}
+.q16-sparks i:nth-child(11){left:75%;animation-delay:6.70s;animation-duration:8s}
+.q16-sparks i:nth-child(12){left:82.1%;animation-delay:7.37s;animation-duration:9s}
+.q16-sparks i:nth-child(13){left:89.19999999999999%;animation-delay:8.04s;animation-duration:10s}
+.q16-sparks i:nth-child(14){left:96.3%;animation-delay:8.71s;animation-duration:11s}
+@keyframes q16Spark{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.q16-in{position:relative;max-width:820px;margin:0 auto;text-align:center;background:none;border:0;box-shadow:none;padding:0}
+.q16 h2{margin:0;font:700 clamp(32px,4.2vw,62px)/1.12 var(--display);color:#FAF0DE;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.q16-hand{position:relative;display:inline-block;margin:10px 0 34px;font:400 clamp(44px,5.4vw,84px)/1.1 var(--hand);color:#F0D79E;text-shadow:0 0 30px rgba(240,190,110,.55);animation:q16Smile 3.2s ease-in-out infinite}
+.q16-hand::after{content:"";position:absolute;left:4%;right:4%;bottom:-4px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#E9C47E 20%,#F7E3B4 50%,#E9C47E 80%,transparent);transform-origin:right;animation:q16Line 2.4s .3s cubic-bezier(.6,.1,.2,1) both}
+@keyframes q16Line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes q16Smile{0%,100%{rotate:-2deg;translate:0 0}50%{rotate:2deg;translate:0 -4px}}
+.q16-g{margin:18px 0 0;font-size:clamp(14px,1.1vw,16px);color:#F0D79E}
+.q16-g span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;font-size:11px;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.q16-hand,.q16-glow,.q16-sparks i{animation:none}.q16-bg{display:none}}
+
+.q16-hand-w{margin:14px 0 34px}
+.q16-hand{margin:0}
+.q16-bg{opacity:.5;filter:saturate(1.1) blur(.5px)}
+.q16 .btn{margin-top:0}
+
+/* Tal 27.12: the rays' centre in the true middle of the section */
+.q1513::before{top:50%}
+.q1513{background:radial-gradient(ellipse 70% 55% at 50% 50%,#6E2333,#3A0F1A 60%,#1E060C)}
+
+/* Tal 27.12: discreet order box inside the offer card */
+.q13-form{margin-top:6px;padding:clamp(22px,2.4vw,30px) clamp(18px,2.4vw,30px);border-radius:22px;background:#FFFBF5;text-align:center;box-shadow:inset 0 0 0 1px rgba(205,181,126,.55)}
+.q13-form h3{margin:0 0 8px;font:700 clamp(20px,1.8vw,26px)/1.25 var(--display);color:#5A1E28}
+.q13-form-tx{margin:0 0 16px;font-size:clamp(14px,1.05vw,16px);line-height:1.6;color:#4A3A3C}
+.q13-form input[type=email],.q13-form input[type=tel]{display:block;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:12px;border:1px solid #E0CBB0;background:#fff;font:inherit;font-size:16px;color:#3A0F1C;text-align:right}
+.q13-form input:focus{outline:none;border-color:#B8862F;box-shadow:0 0 0 3px rgba(205,181,126,.3)}
+.q13-consent{display:flex;gap:8px;align-items:flex-start;justify-content:flex-start;text-align:right;margin:4px 0 16px;font-size:14px;color:#4A3A3C;cursor:pointer}
+.q13-consent input{margin-top:3px;accent-color:#8E2A36}
+.q13-form .btn{width:100%;justify-content:center;font-size:clamp(17px,1.4vw,20px)}
+.q13-pay{display:block;margin:14px auto 8px;height:auto;max-width:240px;width:80%}
+.q13-priv,.q13-agree{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#7A6A6C}
+.q13-agree a{color:#8E2A36;text-decoration:underline}
+
+/* Tal 27.12: discount shown – 699 crossed out by an animated line, 389 in gold */
+.q13-price{flex-direction:column;align-items:center;gap:4px}
+.q13-price .old{position:relative;font:700 clamp(24px,2.4vw,34px)/1 var(--display);color:rgba(250,240,222,.55)}
+.q13-price .old i{position:absolute;left:-6%;right:-6%;top:52%;height:3px;border-radius:3px;background:#E0626F;transform-origin:right;rotate:-8deg;animation:q13Strike .9s .4s cubic-bezier(.6,.1,.2,1) both}
+@supports (animation-timeline:view()){.q13-price .old i{animation:q13Strike linear both;animation-timeline:view();animation-range:entry 20% cover 40%}}
+@keyframes q13Strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.q13-price .old{line-height:1;display:inline-block;padding:0 4px}
+.q13-price .old i{top:auto;bottom:auto;inset-block-start:40%;left:-3%;right:-3%;height:2.5px;rotate:-7deg}
+
+.q13-price .old i{inset-block-start:36%;rotate:-4deg}

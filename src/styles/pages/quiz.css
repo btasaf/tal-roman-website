@@ -162,3 +162,80 @@
 @media (prefers-reduced-motion:reduce){
   .qz-step,.qz-opts li,.qz-modal,.qz-modal .box{animation:none}
 }
+/* Tal 26.12 – make Tal bigger next to the question so it feels more personal */
+@media (min-width:901px){
+  .qz-card{grid-template-columns:1fr 42%}
+  .qz-cut .qz-arch{-webkit-mask:linear-gradient(to right,#000 70%,transparent 100%);mask:linear-gradient(to right,#000 70%,transparent 100%)}
+  .qz-cut .qz-arch img{object-position:50% 20%;transform:scale(1.32);transform-origin:45% 30%}
+}
+/* Tal 26.12 – better balance between Tal and the text: text centred in its column, larger, closer to the photo;
+   photo zoomed a bit less so her hair isn't cut at the top */
+@media (min-width:901px){
+  .qz-card{grid-template-columns:1fr 40%;min-height:600px}
+  .qz-card:not(.is-reveal) .qz-body{justify-content:center;padding:48px clamp(28px,3.6vw,56px) 48px clamp(10px,1.4vw,22px)}
+  .qz-card:not(.is-reveal) .qz-intro{font-size:clamp(17px,1.3vw,19px)}
+  .qz-card:not(.is-reveal) .qz-opt{font-size:clamp(18px,1.4vw,20px);padding:20px 22px}
+  .qz-cut .qz-arch img{transform:scale(1.2);transform-origin:45% 22%;object-position:50% 12%}
+}
+@media (min-width:901px){.qz-card:not(.is-reveal) .qz-step h1{font-size:clamp(34px,3.5vw,52px)}}
+/* Tal 26.12 – photo fills its whole side and continues softly under the text, Tal sits closer to the text;
+   face never cropped (scaled from the top-left so the head stays in frame) */
+@media (min-width:901px){
+  .qz-card:not(.is-reveal) .qz-body{position:relative;z-index:1}
+  .qz-card:not(.is-reveal) .qz-cut .qz-arch{position:absolute;top:0;bottom:0;left:0;width:128%;flex:none;
+    -webkit-mask:linear-gradient(to right,#000 58%,rgba(0,0,0,.55) 72%,transparent 86%);mask:linear-gradient(to right,#000 58%,rgba(0,0,0,.55) 72%,transparent 86%)}
+  .qz-card:not(.is-reveal) .qz-cut .qz-arch img{object-position:0 0;transform:scale(1.18);transform-origin:0 6%}
+  .qz-card:not(.is-reveal) .qz-cut .qz-note{left:34px;z-index:2}
+}
+@media (min-width:901px){
+  .qz-card:not(.is-reveal) .qz-cut .qz-arch img{transform:none;object-position:0 8%}
+  .qz-card:not(.is-reveal) .qz-cut .qz-arch{width:122%;-webkit-mask:linear-gradient(to right,#000 52%,rgba(0,0,0,.7) 64%,rgba(0,0,0,.25) 78%,transparent 92%);mask:linear-gradient(to right,#000 52%,rgba(0,0,0,.7) 64%,rgba(0,0,0,.25) 78%,transparent 92%)}
+}
+/* Tal 26.12 – the quiz box keeps one size on every question (sized for the longest one) */
+@media (min-width:901px){
+  .qz-card{min-height:750px}
+  .qz-card:not(.is-reveal) .qz-body{justify-content:center}
+}
+@media (min-width:901px){.qz-card:not(.is-reveal) .qz-cut .qz-arch img{transform:scale(1.16);transform-origin:32% 8%}}
+/* Tal 26.12 – gift screen: Tal fully in frame (narrow column) – show her whole figure, a touch wider column */
+@media (min-width:901px){
+  .qz-card.is-reveal{grid-template-columns:1fr 28%}
+  .qz-card.is-reveal .qz-cut .qz-arch img{object-position:22% 0;-webkit-mask:none;mask:none}
+  .qz-card.is-reveal .qz-cut .qz-arch{-webkit-mask:linear-gradient(to right,#000 78%,transparent 100%);mask:linear-gradient(to right,#000 78%,transparent 100%)}
+}
+/* Tal 26.12 – answers keep the check mark only, no arrow */
+.qz-opt .go{display:none}
+/* Tal 26.12 – small moving gift at the end of the intro sentence */
+.qz-gift{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.25em;margin-inline-start:2px;overflow:visible;animation:qzGift 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.qz-gift .lid,.qz-gift .body{fill:var(--red)}
+.qz-gift .rib{fill:#F6D58E}
+.qz-gift .lid{transform-box:fill-box;transform-origin:50% 100%;animation:qzGiftLid 2.6s ease-in-out infinite}
+@keyframes qzGift{0%,55%,100%{rotate:0deg}62%{rotate:-12deg}70%{rotate:10deg}78%{rotate:-6deg}86%{rotate:3deg}}
+@keyframes qzGiftLid{0%,58%,100%{translate:0 0;rotate:0deg}68%{translate:0 -5px;rotate:-10deg}80%{translate:0 -2px;rotate:6deg}90%{translate:0 0;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.qz-gift,.qz-gift .lid{animation:none}}
+.qz-gift{margin-inline-start:3px}
+/* Tal 26.12 – gift form colours alive: button always in full brand red (browser asks to tick the box if needed),
+   warmer field + checkbox borders */
+.qz-form input[type=email]{border-color:rgba(163,49,61,.35);background:#fff}
+.qz-consent input{border-color:var(--red);background:#fff}
+.qz-consent{color:var(--ink)}
+.qz-gift-q{font:700 clamp(18px,1.4vw,21px)/1.35 var(--body);color:var(--forest);text-align:center;margin:18px 0 8px;text-wrap:balance}
+.qz-gift-why{margin-top:16px}.qz-gift-lead{font-weight:700;color:var(--forest)}
+/* Tal 26.12 – excited smiley next to "כמו שהבטחתי" */
+.qz-smile{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;overflow:visible;transform-origin:50% 80%;animation:qzSmile 2.4s ease-in-out infinite}
+.qz-smile .face{fill:#F2C14E;stroke:#D99A2B;stroke-width:1.5}
+.qz-smile .eye{fill:none;stroke:#3B2A20;stroke-width:2.6;stroke-linecap:round}
+.qz-smile .mouth{fill:var(--red);stroke:#3B2A20;stroke-width:1.6;stroke-linejoin:round}
+.qz-smile .cheek{fill:#E8836B;opacity:.55}
+@keyframes qzSmile{0%,40%,100%{translate:0 0;rotate:0deg;scale:1}48%{translate:0 -8px;rotate:-10deg;scale:1.08}56%{translate:0 0;rotate:8deg;scale:.97}64%{translate:0 -5px;rotate:-6deg;scale:1.05}72%{translate:0 0;rotate:0deg;scale:1}}
+@media (prefers-reduced-motion:reduce){.qz-smile{animation:none}}
+/* Tal 26.12 – nicer "watch or just listen" line: soft rose pill with play + headphones icons */
+.qz-why .listen{gap:10px;padding:6px 8px;border:0;background:linear-gradient(180deg,#F6E7E3,#EFD9D4);box-shadow:inset 0 0 0 1px rgba(163,49,61,.18),0 6px 14px -10px rgba(110,42,53,.5);font:600 15px/1 var(--body);color:var(--bordeaux)}
+.qz-why .listen .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--red);box-shadow:0 2px 6px -2px rgba(110,42,53,.35)}
+.qz-why .listen .ic svg{width:15px;height:15px;color:inherit}
+.qz-why .listen .ic:first-child{animation:qzPulse 2.4s ease-in-out infinite}
+@keyframes qzPulse{0%,100%{box-shadow:0 2px 6px -2px rgba(110,42,53,.35),0 0 0 0 rgba(163,49,61,.3)}50%{box-shadow:0 2px 6px -2px rgba(110,42,53,.35),0 0 0 6px rgba(163,49,61,0)}}
+@media (prefers-reduced-motion:reduce){.qz-why .listen .ic:first-child{animation:none}}
+.qz-why .listen{gap:6px;padding:6px 18px}.qz-why .listen .ic{width:28px;height:28px}.qz-why .listen .ic:first-child{animation:none}.qz-why .listen .ic:first-of-type{animation:qzPulse 2.4s ease-in-out infinite}
+.qz-why .listen{gap:0}.qz-why .listen .ic{margin-inline:6px}.qz-why .listen .ic:last-child{margin-inline-end:0}
+.qz-why .listen{display:inline-block;line-height:28px;padding:6px 18px}.qz-why .listen .ic{display:inline-grid;vertical-align:middle;margin-inline:6px 2px}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from '@/components/SanityImage'
-import { fetchCourseBySlug, fetchCourses, fetchTestimonials } from '@/lib/queries'
+import { fetchAllTestimonials, fetchCourseBySlug, fetchCourses, fetchTestimonials } from '@/lib/queries'
 import { getImageUrl } from '@/lib/image-utils'
 import type { Course } from '@/lib/types'
 import { CourseJsonLd, BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd'
@@ -14,6 +14,7 @@ import CourseWhoSection from '@/components/course/CourseWhoSection'
 import CoursePricingSection from '@/components/course/CoursePricingSection'
 import CourseFAQSection from '@/components/course/CourseFAQSection'
 import CourseDetailsSection from '@/components/course/CourseDetailsSection'
+import WomanWantsSales, { WOMAN_WANTS_FAQ } from '@/components/course/WomanWantsSales'
 import '@/styles/pages/course.css'
 
 interface Props { params: Promise<{ slug: string }> }
@@ -67,9 +68,11 @@ export default async function CourseDetailPage({ params }: Props) {
   const { slug } = await params
   const [course, testimonials] = await Promise.all([
     fetchCourseBySlug(slug).catch(() => null),
-    fetchTestimonials().catch(() => []),
+    (slug === 'what-woman-wants' ? fetchAllTestimonials() : fetchTestimonials()).catch(() => []),
   ])
   if (!course) notFound()
+  // Tal's new sales page (copy from her final content sketch) – other courses keep the shared layout for now.
+  const isSalesPage = slug === 'what-woman-wants'
 
   const heroImageUrl = getImageUrl(course.primaryImage ?? course.thumbnail, 'banner')
   const photo = COURSE_PHOTOS[slug]
@@ -90,9 +93,21 @@ export default async function CourseDetailPage({ params }: Props) {
         { name: 'SexAcademy', url: 'https://www.talroman.com/sexacademy' },
         { name: course.title, url: `https://www.talroman.com/courses/${slug}` },
       ]} />
-      {course.faq && course.faq.length > 0 && (
-        <FaqJsonLd items={course.faq} />
+      {isSalesPage ? (
+        <FaqJsonLd items={WOMAN_WANTS_FAQ} />
+      ) : (
+        course.faq && course.faq.length > 0 && <FaqJsonLd items={course.faq} />
       )}
+
+      {isSalesPage ? (
+        <WomanWantsSales
+          slug={slug}
+          ctaUrl={ctaUrl}
+          price={course.price}
+          guarantee={course.cancellationPolicy}
+          testimonials={testimonials}
+        />
+      ) : (<>
 
       {/* ── HERO ── */}
       <section className="phero crs-hero">
@@ -189,6 +204,7 @@ export default async function CourseDetailPage({ params }: Props) {
           </div>
         </section>
       )}
+      </>)}
     </main>
   )
 }

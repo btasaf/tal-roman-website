@@ -1,0 +1,257 @@
+/* temporary: 3 opening options for Tal */
+.op{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
+.op img{display:block}
+.op-t{font:700 clamp(50px,6vw,96px)/.98 var(--display);margin:14px 0 24px}
+.op-t span{display:block;animation:opUp 1.1s var(--ease) both}
+.op-t span+span{animation-delay:.15s}
+.op-kick{font-size:16px;opacity:.8}
+.op-lead{font-size:clamp(18px,1.35vw,21px);line-height:1.65;max-width:34em;animation:opFade 1s .5s both}
+.op-buy{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px;animation:opFade 1s .7s both}
+.op-price{font:700 clamp(28px,2.6vw,40px)/1 var(--display)}
+@keyframes opUp{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@keyframes opFade{from{opacity:0}to{opacity:1}}
+
+/* 1 – daylight: the site's warm paper, Tal in golden light, calm and natural */
+.op1{background:var(--paper);color:var(--forest);padding:120px 0 60px}
+.op1-pic{position:absolute;inset:110px auto 50px 4vw;width:44vw;border-radius:50vw 50vw 0 0;overflow:hidden;box-shadow:0 40px 80px -40px rgba(47,79,63,.45)}
+.op1-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:opZoom 14s var(--ease) both}
+.op1-copy{position:relative;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding-inline-end:50vw}
+.op1 .op-lead{color:var(--ink)}
+.op1 .op-price{color:var(--red)}
+@keyframes opZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* 2 – intimate: a full-screen photo, warm darkness on the text side, like a film poster */
+.op2{color:var(--cream,#FAF5EF);background:#1B0A0E}
+.op2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 40%;animation:opZoom 16s var(--ease) both}
+.op2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to left,rgba(27,10,14,.92) 0%,rgba(27,10,14,.75) 38%,rgba(27,10,14,0) 70%)}
+.op2-copy{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding:120px 0 60px}
+.op2-copy>*{max-width:600px}
+.op2 .op-lead{color:rgba(250,245,239,.85)}
+.op2 .op-price{color:#F0BE93}
+
+/* 3 – his questions: deep wine, his questions drift softly behind, Tal with a glass of wine */
+.op3{background:radial-gradient(70% 90% at 25% 60%,#4A1720 0%,#1B0A0E 75%);color:#FAF5EF;padding:120px 0 60px}
+.op3-copy{position:relative;z-index:1;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding-inline-end:46vw}
+.op3 .op-lead{color:rgba(250,245,239,.85)}
+.op3 .op-price{color:#F0BE93}
+
+
+@media (max-width:900px){
+  .op{display:block}
+  .op1{padding-top:90px}
+  .op1-pic{position:relative;inset:auto;width:auto;height:52vh;margin:0 20px 24px}
+  .op1-copy,.op3-copy{padding-inline-end:0}
+  .op2::before{background:linear-gradient(to top,rgba(27,10,14,.95) 0%,rgba(27,10,14,.8) 45%,rgba(27,10,14,.1) 75%)}
+  .op2-copy{padding-top:46vh}
+}
+@media (prefers-reduced-motion:reduce){.op *{animation:none!important;opacity:1}}
+.op1 .op-t,.op3 .op-t{font-size:clamp(44px,4.7vw,80px)}
+.op1-copy{padding-inline-end:48vw}
+.op2-bg{object-position:25% 0}
+.op2-copy{padding-top:190px}
+.op2 .op-t{font-size:clamp(46px,5.2vw,88px)}
+
+/* 4 – inspired by Tal's reference: luminous, soft, warm light; Tal cut-out; frosted card */
+.op4{background:linear-gradient(160deg,#FBF1E6 0%,var(--rose) 55%,#F6E2CF 100%);color:var(--forest);padding:110px 0 0;align-items:stretch}
+.op4-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.op4-sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:opDrift 18s ease-in-out infinite alternate}
+.op4-sky .b1{width:46vw;height:46vw;left:-8vw;top:6vh;background:#FFE3A6}
+.op4-sky .b2{width:38vw;height:38vw;left:22vw;top:38vh;background:#F0B9B0;animation-duration:22s;animation-delay:-6s}
+.op4-sky .b3{width:34vw;height:34vw;right:-6vw;top:-8vh;background:#FFF4E2;animation-duration:26s}
+@keyframes opDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,-4vh) scale(1.15)}}
+.op4-silk{position:absolute;inset:0;width:100%;height:100%;filter:blur(1.5px);mix-blend-mode:soft-light}
+.op4-silk path{fill:none;stroke:url(#silk);stroke-width:26;stroke-linecap:round;opacity:.9;animation:opSilk 14s ease-in-out infinite alternate}
+.op4-silk path:nth-child(odd){stroke-width:12;animation-duration:19s}
+.op4-silk path:nth-child(3){stroke-width:44;opacity:.6}
+@keyframes opSilk{from{transform:translateY(-14px)}to{transform:translateY(22px)}}
+.op4-sky b{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,236,190,.9);
+  left:calc(4% + var(--k)*3.6%);top:calc(20% + mod(var(--k)*37,60)*1%);animation:opTw 4s calc(var(--k)*-.7s) ease-in-out infinite}
+@keyframes opTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.op4-pic{position:absolute;bottom:0;left:9vw;height:calc(100% - 120px);width:auto;z-index:1;filter:drop-shadow(0 30px 40px rgba(110,42,53,.18));animation:opRise 1.6s var(--ease) both}
+@keyframes opRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.op4-wrap{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;display:flex;align-items:center;padding-bottom:70px}
+.op4-card{width:min(600px,46vw);padding:clamp(34px,3.4vw,56px);border-radius:40px;background:rgba(255,251,246,.55);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  border:1px solid rgba(205,181,126,.55);box-shadow:0 30px 80px -30px rgba(110,42,53,.3),inset 0 1px 0 rgba(255,255,255,.8);animation:opFade 1.2s .2s both}
+.op4 .op-kick{color:var(--red);opacity:1}
+.op4 .op-t{font-size:clamp(42px,4.2vw,72px)}
+.op4-hand{font-family:var(--hand);font-weight:400;color:var(--red);font-size:1.25em;line-height:1}
+.op4 .op-lead{color:var(--ink)}
+.op4 .op-price{color:var(--red)}
+@media (max-width:900px){
+  .op4{padding-top:80px}
+  .op4-pic{position:relative;left:auto;height:56vh;margin:0 auto}
+  .op4-wrap{margin-top:-14vh}
+  .op4-card{width:100%}
+}
+.op4-silk{mix-blend-mode:normal;filter:blur(6px);opacity:.85}
+.op4-silk path{stroke-width:34}
+.op4-silk path:nth-child(odd){stroke-width:16}
+.op4-silk path:nth-child(3){stroke-width:70;opacity:.5}
+
+
+/* 3 (v2) – wine night, Tal in an arch, a thought bubble where his questions keep changing */
+.op3{background:radial-gradient(70% 90% at 25% 55%,#4A1720 0%,#1B0A0E 75%);color:#FAF5EF;padding:120px 0 60px}
+.op3::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 50% at 28% 50%,rgba(240,190,147,.16),transparent 70%);animation:opGlow 6s ease-in-out infinite alternate}
+@keyframes opGlow{from{opacity:.5}to{opacity:1}}
+.op3-embers i{position:absolute;bottom:-10px;left:calc(2% + var(--k)*2.6%);width:5px;height:5px;border-radius:50%;background:#F0BE93;box-shadow:0 0 12px 4px rgba(240,190,147,.55);opacity:0;
+  animation:opEmber calc(9s + mod(var(--k),5)*1.6s) calc(var(--k)*-.9s) linear infinite}
+@keyframes opEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--k)*3px - 25px),-90vh)}}
+.op3-frame{position:absolute;z-index:1;left:6vw;top:140px;bottom:56px;width:min(40vw,640px);border-radius:999px 999px 30px 30px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(205,181,126,.55),0 0 0 12px rgba(205,181,126,.08),0 50px 100px -30px rgba(0,0,0,.8);animation:opRise 1.4s var(--ease) both}
+.op3-frame img{width:100%;height:100%;object-fit:cover;object-position:28% 30%;animation:opKen 20s ease-in-out infinite alternate}
+.op3-b .op3-frame img{object-position:22% 20%}
+@keyframes opKen{from{transform:scale(1.04)}to{transform:scale(1.16) translate(1.5%,-1%)}}
+.op3-bubble{position:absolute;z-index:3;left:calc(6vw + min(40vw,640px)*.55);top:150px;width:min(380px,30vw);animation:opBob 5s ease-in-out infinite alternate,opFade 1s 1s both}
+@keyframes opBob{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.op3-bubble .cloud{position:relative;display:grid;place-items:center;min-height:150px;padding:26px 34px;border-radius:50% 50% 48% 52%/60% 56% 44% 40%;
+  background:rgba(250,245,239,.94);box-shadow:0 20px 50px -15px rgba(0,0,0,.6),inset 0 -6px 16px rgba(205,181,126,.25)}
+.op3-bubble .cloud span{grid-area:1/1;text-align:center;font:400 clamp(26px,2.3vw,38px)/1.15 var(--hand);color:var(--bordeaux);opacity:0;
+  animation:opThink 15s calc(var(--i)*3s) infinite}
+@keyframes opThink{0%{opacity:0;transform:translateY(12px) scale(.96);filter:blur(6px)}4%,17%{opacity:1;transform:none;filter:none}21%,100%{opacity:0;transform:translateY(-12px) scale(.98);filter:blur(6px)}}
+.op3-bubble i{position:absolute;border-radius:50%;background:rgba(250,245,239,.94);box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+.op3-bubble .d1{width:34px;height:34px;left:4%;bottom:-30px}
+.op3-bubble .d2{width:18px;height:18px;left:-6%;bottom:-62px}
+.op3-b .op3-bubble{top:120px;left:calc(6vw + min(40vw,640px)*.5)}
+.op3-copy{position:relative;z-index:2;width:min(var(--wrap),100% - 40px);margin-inline:auto;padding-inline-end:min(48vw,760px)}
+.op3 .op-t{font-size:clamp(44px,4.7vw,80px)}
+@media (max-width:900px){
+  .op3-frame{position:relative;left:auto;top:auto;bottom:auto;width:auto;height:58vh;margin:0 20px 28px}
+  .op3-bubble,.op3-b .op3-bubble{top:110px;left:auto;right:24px;width:62vw}
+  .op3-copy{padding-inline-end:0}
+}
+.op3-bubble{width:min(340px,26vw)}
+.op3-bubble .cloud{min-height:140px}
+.op3-bubble .cloud span{font-size:clamp(30px,2.7vw,44px)}
+.op3-bubble .cloud,.op3-bubble i{border:1.5px solid rgba(205,181,126,.7)}
+.op3-c .op3-frame img{object-position:58% 0}
+.op3-c .op3-bubble{top:118px;left:calc(6vw + min(40vw,640px)*.62)}
+/* string of warm fairy lights (echoes the couple photo), twinkling */
+.op3-lights{position:absolute;z-index:0;left:0;right:0;top:90px;width:100%;height:220px;overflow:visible;pointer-events:none}
+.op3-lights path{fill:none;stroke:rgba(205,181,126,.45);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.op3-lights circle{fill:#FFD9A0;filter:drop-shadow(0 0 6px #FFC46B) drop-shadow(0 0 14px rgba(255,170,80,.8));animation:opBulb 2.8s calc(var(--k)*-.37s) ease-in-out infinite}
+@keyframes opBulb{0%,100%{opacity:.35}50%{opacity:1}}
+/* photo C: bigger, warmer glow + a slow-motion touch from the course */
+.op3-c .op3-frame{width:min(44vw,700px);box-shadow:0 0 0 1px rgba(205,181,126,.55),0 0 0 12px rgba(205,181,126,.08),0 0 120px 10px rgba(200,60,60,.35),0 50px 100px -30px rgba(0,0,0,.8)}
+.op3-clip{position:absolute;z-index:2;left:calc(6vw + min(44vw,700px) - 120px);bottom:70px;width:min(240px,17vw);aspect-ratio:3/4;border-radius:999px 999px 20px 20px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(205,181,126,.7),0 0 0 7px rgba(27,10,14,.9),0 30px 60px -20px rgba(0,0,0,.9);animation:opRise 1.4s .5s var(--ease) both}
+.op3-clip video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) sepia(.15)}
+@media (max-width:900px){.op3-clip{left:auto;right:30px;bottom:auto;top:calc(58vh + 40px);width:34vw}.op3-lights{top:70px;height:140px}}
+/* photo C: the whole photo, no frame – it melts into the bordeaux at the edges */
+.op3-c .op3-frame{left:0;top:50%;bottom:auto;translate:0 -45%;width:min(60vw,1000px);aspect-ratio:1748/1240;border-radius:0;box-shadow:none;
+  -webkit-mask:radial-gradient(120% 120% at 30% 50%,#000 45%,transparent 72%);mask:radial-gradient(120% 120% at 30% 50%,#000 45%,transparent 72%)}
+.op3-c .op3-frame img{object-position:50% 50%;animation-duration:24s}
+.op3-c::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 28% 52%,rgba(210,50,55,.35),transparent 70%);pointer-events:none}
+.op3-c .op3-bubble{top:130px;left:calc(min(60vw,1000px)*.52)}
+@media (max-width:900px){.op3-c .op3-frame{translate:none;width:100%;margin:0;-webkit-mask:linear-gradient(to top,transparent,#000 30%);mask:linear-gradient(to top,transparent,#000 30%)}}
+.op3-c .op3-frame{-webkit-mask:radial-gradient(ellipse 62% 64% at 46% 50%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 62% 64% at 46% 50%,#000 58%,transparent 100%);width:min(64vw,1060px)}
+.op3-c .op3-bubble{left:calc(min(64vw,1060px)*.5)}
+.op3-c .op3-frame{-webkit-mask:radial-gradient(ellipse 64% 58% at 44% 52%,#000 52%,transparent 100%);mask:radial-gradient(ellipse 64% 58% at 44% 52%,#000 52%,transparent 100%)}
+.op3-c .op3-bubble{top:118px;left:calc(min(64vw,1060px)*.7)}
+.op3-c .op3-bubble .d1{left:-2%;bottom:-22px}
+.op3-c .op3-bubble .d2{left:-12%;bottom:-48px}
+/* the 4 promises inside the first screen (Tal's sketch order: lead → 4 promises → button) */
+.op3 .op-t{font-size:clamp(40px,4.2vw,70px);margin:8px 0 16px}
+.op3 .op-lead{font-size:clamp(16px,1.2vw,19px);line-height:1.6}
+.op3-feats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;max-width:620px}
+.op3-feats li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:12px 0;border-top:1px solid rgba(205,181,126,.28);animation:opFade .9s calc(.9s + var(--k)*.15s) both}
+.op3-feats svg{grid-row:span 2;width:28px;height:28px;color:#F0BE93}
+.op3-feats b{font:700 18px/1.2 var(--display);color:#FAF5EF}
+.op3-feats span{font-size:14.5px;line-height:1.45;color:rgba(250,245,239,.7);margin-top:3px}
+.op3 .op-buy{margin-top:24px}
+.op3{padding-top:110px;padding-bottom:40px}
+@media (max-width:900px){.op3-feats{grid-template-columns:1fr 1fr;gap:6px 16px}.op3-feats span{font-size:13.5px}}
+.op3-c .op3-bubble{top:104px;left:calc(min(64vw,1060px)*.6);width:min(290px,22vw)}
+.op3-c .op3-bubble .cloud{min-height:112px;padding:18px 26px}
+.op3-c .op3-bubble .cloud span{font-size:clamp(26px,2.2vw,36px)}
+.op3-feats li{padding:10px 0}
+.op3-feats{gap:6px 26px}
+/* smoother melt into the bordeaux: soft fades on every edge, wider on the text side */
+.op3-c .op3-frame{
+  -webkit-mask:linear-gradient(to right,#000 55%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 22%,#000 70%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(to right,#000 55%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 22%,#000 70%,transparent 100%);
+  mask-composite:intersect}
+.op3-c .op3-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(27,10,14,0) 40%,rgba(27,10,14,.55) 85%),radial-gradient(90% 80% at 40% 55%,transparent 55%,rgba(27,10,14,.5) 100%);pointer-events:none}
+.op3-c .op3-frame img{filter:saturate(.92) brightness(.95)}
+/* thoughts without a bubble: glowing handwriting floating above the couple */
+.op3-bubble i{display:none}
+.op3-bubble .cloud{background:none;box-shadow:none;border:0;padding:0;min-height:90px}
+.op3-c .op3-bubble{width:min(420px,30vw);top:118px;left:calc(min(64vw,1060px)*.5)}
+.op3-bubble .cloud span,.op3-c .op3-bubble .cloud span{font-size:clamp(34px,3vw,50px);color:#F6CFA4;text-shadow:0 0 24px rgba(240,160,110,.7),0 2px 10px rgba(27,10,14,.8)}
+.op3-bubble{display:none}
+/* "באמת" – warm candle shimmer sweeping through it + a hand-drawn underline */
+.op3-real{position:relative;display:inline-block;font-style:normal;color:transparent;
+  background:linear-gradient(100deg,#F0BE93 0%,#F0BE93 38%,#FFF3DC 50%,#F0BE93 62%,#F0BE93 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;
+  animation:opShine 4.5s 1.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(240,170,110,.45))}
+@keyframes opShine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+.op3-real svg{position:absolute;left:-2%;right:-2%;bottom:-.08em;width:104%;height:.22em;overflow:visible}
+.op3-real path{fill:none;stroke:#F0BE93;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:220;stroke-dashoffset:220;animation:opDraw 1.1s 1.2s var(--ease) forwards}
+@keyframes opDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.op3-real{color:#F0BE93}.op3-real path{stroke-dashoffset:0}}
+
+/* the 4 promises as a frosted glass strip along the bottom of the first screen (swipe carousel on phones) */
+.op3{padding-bottom:190px}
+.op3-strip{position:absolute;z-index:3;left:0;right:0;bottom:30px;width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.op3-strip .op3-feats{max-width:none;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.op3-strip .op3-feats li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px 18px 18px 16px;border:1px solid rgba(205,181,126,.28);border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,236,214,.10),rgba(255,236,214,.03));-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,240,220,.14);overflow:hidden;
+  animation:opCard .9s calc(1.1s + var(--k)*.14s) var(--ease) both;transition:transform .5s var(--ease),border-color .5s}
+.op3-strip .op3-feats li::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,230,200,.16) 50%,transparent 65%) 0 0/250% 100%;animation:opSweep 7s calc(2.4s + var(--k)*.35s) ease-in-out infinite;pointer-events:none}
+@keyframes opSweep{0%{background-position:120% 0}35%,100%{background-position:-60% 0}}
+@keyframes opCard{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.op3-strip .op3-feats li:hover{transform:translateY(-4px);border-color:rgba(240,190,147,.6)}
+.op3-strip .ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7D3AC,#C98A5C);box-shadow:0 0 0 4px rgba(240,190,147,.12),0 0 22px rgba(240,170,110,.35)}
+.op3-strip .ic svg{width:24px;height:24px;color:#3A1219}
+.op3-strip b{display:block;font:700 18px/1.2 var(--display);color:#FAF5EF;margin-bottom:5px}
+.op3-strip span{display:block;font-size:14px;line-height:1.45;color:rgba(250,245,239,.72)}
+@media (max-width:1100px){.op3-strip .op3-feats{grid-template-columns:repeat(2,1fr)}.op3{padding-bottom:300px}}
+@media (max-width:900px){
+  .op3{padding-bottom:30px}
+  .op3-strip{position:relative;bottom:auto;width:auto;margin:24px 0 0}
+  .op3-strip .op3-feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px 8px;scrollbar-width:none}
+  .op3-strip .op3-feats li{flex:0 0 78%;scroll-snap-align:center}
+}
+@media (min-width:901px){
+  .op3{height:100svh;min-height:680px;padding-top:96px;padding-bottom:150px}
+  .op3-strip{bottom:22px}
+  .op3-strip .op3-feats li{padding:14px 16px;align-items:center}
+  .op3-strip span{font-size:13.5px}
+  .op3 .op-t{font-size:clamp(40px,4vw,66px)}
+}
+@media (min-width:901px){.op3{height:calc(100svh - 64px);padding-top:70px}}
+/* the cards glide slowly in an endless loop (pauses when he points at one) */
+.op3-strip{overflow:hidden;padding:10px 0;-webkit-mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.op3-strip .op3-feats{display:flex;width:max-content;direction:ltr;gap:18px;grid-template-columns:none;animation:opGlide 38s linear infinite}
+.op3-strip:hover .op3-feats{animation-play-state:paused}
+.op3-strip .op3-feats li{direction:rtl;flex:0 0 360px}
+@keyframes opGlide{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+/* icons breathe softly, each in its own rhythm */
+.op3-strip .ic{animation:opBreath 3.6s calc(var(--k)*-.9s) ease-in-out infinite}
+@keyframes opBreath{0%,100%{box-shadow:0 0 0 4px rgba(240,190,147,.12),0 0 18px rgba(240,170,110,.3)}50%{box-shadow:0 0 0 8px rgba(240,190,147,.06),0 0 34px rgba(240,170,110,.6)}}
+.op3-strip .op3-feats li:hover .ic svg{animation:opWiggle .6s var(--ease)}
+@keyframes opWiggle{30%{transform:rotate(-10deg) scale(1.1)}60%{transform:rotate(6deg)}}
+@media (max-width:900px){.op3-strip .op3-feats{padding:0;overflow:visible}.op3-strip .op3-feats li{flex:0 0 280px}}
+@media (prefers-reduced-motion:reduce){.op3-strip .op3-feats{animation:none;flex-wrap:wrap;width:auto}}
+@keyframes opGlide{from{transform:translateX(0)}to{transform:translateX(calc(50% + 9px))}}
+.op3-strip .op3-feats{direction:rtl}
+/* slimmer, square-cornered, a little higher (Tal 26.12) */
+.op3-strip .op3-feats li{border-radius:2px;padding:10px 16px;flex-basis:340px}
+.op3-strip .ic{width:36px;height:36px}
+.op3-strip .ic svg{width:19px;height:19px}
+.op3-strip b{font-size:16.5px;margin-bottom:2px}
+.op3-strip span{font-size:13px;line-height:1.4}
+@media (min-width:901px){.op3-strip{bottom:64px}}
+.op3 .op-buy .btn{min-width:min(460px,100%);justify-content:center;padding-block:22px;font-size:1.08em}
+.op3 .op-buy .btn{min-width:min(400px,100%);padding-block:15px;font-size:1.02em}
+@media (max-width:900px){
+  .op3{padding-top:70px}
+  .op3-c .op3-frame{position:relative;inset:auto;top:auto;left:auto;bottom:auto;translate:none;width:100%;height:auto;aspect-ratio:4/4.4;margin:0 0 -70px;
+    -webkit-mask:linear-gradient(to bottom,transparent 0,#000 14%,#000 66%,transparent 100%);mask:linear-gradient(to bottom,transparent 0,#000 14%,#000 66%,transparent 100%)}
+  .op3-c .op3-frame img{object-position:42% 30%}
+  .op3-c .op3-frame::after{background:none}
+  .op3-copy{position:relative;z-index:2;padding:0 20px}
+  .op3 .op-buy .btn{width:100%;min-width:0}
+}
+/* melt the bottom edge into the next night section */
+.op3{background:linear-gradient(transparent 72%,#1B0A0E 99%),radial-gradient(70% 90% at 25% 55%,#4A1720 0%,#1B0A0E 75%)}

@@ -82,7 +82,7 @@ export default async function Footer() {
             <a href="/privacy">מדיניות פרטיות</a>
           </span>
           <span>
-            <a href="https://s-lerman.com/" target="_blank" rel="noopener">עיצוב ובניה סטודיו בי בראנד - שרון לרמן</a>
+            <a href="https://s-lerman.com/" target="_blank" rel="noopener">עיצוב: סטודיו בי בראנד-שרון לרמן וטל רומן</a>
           </span>
         </div>
       </div>
