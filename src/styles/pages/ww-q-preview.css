@@ -1145,3 +1145,48 @@
   .q10-phone{width:200px !important;margin:0 auto !important;transform:rotate(-3deg) !important;animation:none}
   .q10-phone .q10-scr{height:380px}
 }
+
+/* ── Tal 27.12: sales pages of the other courses (shared look) ── */
+.sl-intro{padding-top:clamp(60px,6vw,100px)}
+.sl-intro .q5-talk{margin-top:0}
+.sl-intro-h{font:700 clamp(28px,3vw,46px)/1.2 var(--display);color:#5A1E28;margin:0 0 22px;text-wrap:balance}
+.sl-intro .q5-band{margin-top:clamp(20px,3vw,40px)}
+.sl-intro .q5-band-head p{max-width:720px;margin-inline:auto}
+.sl-fit{list-style:none;padding:0;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:1040px}
+.sl-fit li{position:relative;padding:18px 54px 18px 20px;border:1px solid #CDB57E;border-radius:14px;color:#FAF0DE;font-size:clamp(16px,1.25vw,19px);line-height:1.5;text-align:right;box-shadow:0 0 14px rgba(205,181,126,.18),inset 0 0 14px rgba(205,181,126,.08);transition:background .35s,color .35s,translate .35s}
+.sl-fit li::before{content:"✔";position:absolute;right:16px;top:50%;translate:0 -50%;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#F3DFB2,#C9A04E);color:#3A0F1C;font-size:13px}
+.sl-fit li:hover{background:linear-gradient(135deg,#F3DFB2,#D9B46A 45%,#F3DFB2 75%,#C9A04E);color:#3A0F1C;translate:0 -4px}
+.sl-fit li:hover::before{background:#3A0F1C;color:#F3DFB2}
+.sl-learn .q6-ch{grid-template-columns:auto 1fr}
+.sl-learn .q6-ch .q6-txt{grid-column:2}
+.sl-wait{margin:30px auto 0;max-width:760px;padding:60px 24px;border:2px dashed rgba(205,181,126,.6);border-radius:22px;text-align:center;color:#F3DFB2;font-size:18px}
+.sl-wait-v{position:relative;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+.sl-wait-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.sl-wait-v p{position:relative;align-self:end;margin:0 0 22px;color:#FAF0DE;font-size:17px}
+.sl-play{position:absolute;width:84px;height:84px;border-radius:50%;background:rgba(243,223,178,.92);box-shadow:0 0 40px rgba(240,190,110,.6)}
+.sl-play::after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid #3A0F1C;border-top:16px solid transparent;border-bottom:16px solid transparent}
+@media (max-width:860px){.sl-fit{grid-template-columns:1fr}}
+
+/* sales pages: fixes */
+.sl-intro .q5-band-head,.sl-intro .q5-band-head *{position:static !important;transform:none !important;translate:none !important}
+.sl-intro .q5-band-head h2{font:700 clamp(30px,3vw,46px)/1.2 var(--display);margin:0 0 14px}
+.sl-intro .q5-band-head p{font-size:clamp(17px,1.35vw,20px);line-height:1.7}
+.sl-intro .q5-band-in{max-width:1080px}
+.sl-intro .q5-gain{margin-top:10px}
+.sl-intro .q5-gain .sl-fit{grid-template-columns:repeat(2,1fr)}
+.sl-intro .q5-gain .sl-fit li{display:block;min-height:0;text-align:right;padding:18px 58px 18px 22px;font-weight:600}
+.sl-learn{display:block}
+.sl-learn .q6-head{display:block;width:auto;float:none;position:static;text-align:center;margin:0 auto clamp(40px,5vw,60px)}
+.sl-learn .q6-ch{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,7vw,110px)}
+.sl-learn .q6-ch .q6-txt{grid-column:1;padding:24px 28px;background:#FFFBF5;border:1px solid rgba(205,181,126,.7);border-radius:18px;box-shadow:0 18px 40px -26px rgba(90,30,40,.45)}
+.sl-learn .q6-ch:nth-child(even) .q6-txt{grid-column:2}
+.sl-learn .q6-txt p{max-width:none}
+@media (max-width:860px){
+  .sl-intro .q5-gain .sl-fit{grid-template-columns:1fr}
+  .sl-learn .q6-path::before{left:auto;right:22px}
+  .sl-learn .q6-ch{grid-template-columns:1fr;padding-right:60px}
+  .sl-learn .q6-ch .q6-txt,.sl-learn .q6-ch:nth-child(even) .q6-txt{grid-column:1}
+  .sl-learn .q6-dot{left:auto;right:22px;translate:50% -50%}
+}
+
+.sl-learn .q6-path{gap:28px}

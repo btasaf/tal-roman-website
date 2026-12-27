@@ -1,0 +1,239 @@
+import Btn from '@/components/site/Btn'
+import WwOrderForm from '@/components/course/WwOrderForm'
+import type { SalesPage } from '@/lib/sales-pages'
+import '@/styles/pages/ww-hero.css'
+import '@/styles/pages/ww-q-preview.css'
+
+// Tal 27.12: one sales page for each of the other courses, built from the "מה נשים באמת רוצות במיטה" page
+// (same sections and look), with each course's own copy, photo, price and grammar (her / both of you).
+
+const ICONS = [
+  <path key="a" d="M4 19V5a1 1 0 0 1 1-1h6v15H5a1 1 0 0 0-1 1Zm16 0V5a1 1 0 0 0-1-1h-6v15h6a1 1 0 0 1 1 1Z" />,
+  <><circle cx="12" cy="12" r="8.5" /><path d="M10.5 9v6l4.5-3z" fill="currentColor" /></>,
+  <path key="c" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+  <><circle cx="8.5" cy="8" r="3" /><circle cx="15.5" cy="8" r="3" /><path d="M3 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M11 19c.6-3 2.3-5 4.5-5 2.7 0 4.9 2 5.5 5" /></>,
+]
+const UNDER = <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M196 10C120 2 50 4 4 14" /></svg>
+// "*word*" in a line shimmers in gold with a hand-drawn underline
+const line = (s: string) => s.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <em key={i} className="op3-real">{p.slice(1, -1)}{UNDER}</em> : p))
+
+const wireY = (t: number) => 40 + Math.sin(t * Math.PI * 1.6) * 110 + t * 20
+const BULBS = Array.from({ length: 22 }, (_, k) => [-20 + (k / 21) * 1480, wireY(k / 21) + 6] as const)
+const WIRE = 'M' + Array.from({ length: 121 }, (_, i) => {
+  const t = i / 120, seg = (t * 21) % 1
+  return `${(-20 + t * 1480).toFixed(1)} ${(wireY(t) + Math.sin(seg * Math.PI) * 10 - 2).toFixed(1)}`
+}).join(' L')
+
+const T = {
+  f: { about: 'מי אני ולמה שתקשיבי לי?', review: 'ההמלצות של המשתתפות בקורס', start: 'בואי נתחיל', guard: '100% אחריות ל-14 ימים' },
+  pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
+}
+
+export default function SalesLanding({ c }: { c: SalesPage }) {
+  const t = T[c.who]
+  const buy = (label: string) => <Btn href="#" variant="copper" arrow={false}>{label}</Btn>
+  return (
+    <div className={`sl sl-${c.slug}`}>
+      {/* ── opening ── */}
+      <section className="op op3 op3-c">
+        <div className="op3-embers" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, k) => <i key={k} style={{ '--k': k } as React.CSSProperties} />)}
+        </div>
+        <div className="op3-frame" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={c.photo} alt="" fetchPriority="high" />
+        </div>
+        <svg className="op3-lights" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d={WIRE} />
+          {BULBS.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="5" style={{ '--k': k } as React.CSSProperties} />)}
+        </svg>
+        <div className="op3-copy">
+          <p className="op-kick">{c.kick}</p>
+          <h1 className="op-t"><span>{line(c.title[0])}</span><span>{line(c.title[1])}</span></h1>
+          <p className="op-lead">{c.lead}</p>
+          <div className="op-buy">{buy(c.cta)}</div>
+        </div>
+        <div className="op3-strip">
+          <ul className="op3-feats">
+            {[...c.feats, ...c.feats].map((f, k) => (
+              <li key={k} aria-hidden={k >= c.feats.length || undefined} style={{ '--k': k % c.feats.length } as React.CSSProperties}>
+                <i className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[k % 4]}</svg></i>
+                <div><b>{f.t}</b><span>{f.d}</span></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── the opening words, next to Tal ── */}
+      <section className="q5 sl-intro">
+        <div className="q5-talk">
+          <div className="q5-say">
+            <h2 className="sl-intro-h">{c.intro.h}</h2>
+            <div className="q5-after">{c.intro.p.map((p) => <p key={p}>{p}</p>)}</div>
+          </div>
+          <div className="q5-tal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/img/tal-green-cut.webp" alt="טל רומן" loading="lazy" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="q5-tal-arm" src="/assets/img/tal-green-arm2.webp" alt="" aria-hidden="true" loading="lazy" />
+          </div>
+        </div>
+        <div className="q5-band">
+          <svg className="q5-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path className="fill" d="M0 70C360 10 1080 10 1440 70V120H0Z" />
+            <path className="line" d="M-10 72C360 12 1080 12 1450 72" />
+          </svg>
+          <div className="q5-band-in">
+            <header className="q-head q5-band-head">
+              <h2>{c.deep.h}</h2>
+              {c.deep.p.map((p) => <p key={p}>{p}</p>)}
+            </header>
+            <div className="q5-gain">
+              <h3>{c.fitH}</h3>
+              <ul className="sl-fit">{c.fit.map((g) => <li key={g}>{g}</li>)}</ul>
+              <div className="q5-buy">{buy(c.cta)}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── the chapters along the gold thread ── */}
+      <section className="q6 sl-learn" aria-labelledby="sl-learn-h">
+        <header className="q6-head">
+          <h2 id="sl-learn-h">{c.learnH}</h2>
+          <p className="q6-stars" role="img" aria-label="5 כוכבים">{[0, 1, 2, 3, 4].map((s) => <svg key={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>)}</p>
+        </header>
+        <ol className="q6-path">
+          {c.chapters.map((m, i) => (
+            <li key={m.t} className="q6-ch">
+              <span className="q6-dot" aria-hidden="true">{i + 1}</span>
+              <div className="q6-txt">
+                <span className="q6-n">פרק {i + 1}</span>
+                <h3>{m.t}</h3>
+                {m.p && <p>{m.p}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="q6-cta">{buy(c.cta)}</div>
+      </section>
+
+      {/* ── what participants say: waiting for this course's own screenshots ── */}
+      <section className="q8" aria-labelledby="sl-rev-h">
+        <svg className="q8-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path className="fill" d="M0 70C360 10 1080 10 1440 70V120H0Z" />
+          <path className="line" d="M-10 72C360 12 1080 12 1450 72" />
+        </svg>
+        <div className="q8-in">
+          <h2 id="sl-rev-h">{c.reviewsH}</h2>
+          <div className="sl-wait"><p>כאן ייכנסו צילומי המסך של {t.review}</p></div>
+        </div>
+      </section>
+
+      {/* ── a taste: a short clip from one of the chapters ── */}
+      <section className="q9" aria-labelledby="sl-taste-h">
+        <svg className="q9-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path className="fill" d="M0 70C360 10 1080 10 1440 70V120H0Z" />
+          <path className="line" d="M-10 72C360 12 1080 12 1450 72" />
+        </svg>
+        <div className="q9-in">
+          <h2 id="sl-taste-h">{c.tasteH}</h2>
+          <div className="q9-frame sl-wait-v">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={c.photo} alt="" loading="lazy" />
+            <span className="sl-play" aria-hidden="true" />
+            <p>כאן ייכנס סרטון טעימה מתוך הקורס</p>
+          </div>
+          <div className="q9-cta">{buy(c.tasteCta)}</div>
+        </div>
+      </section>
+
+      {/* ── who I am ── */}
+      <section className="q12" aria-labelledby="sl-me-h">
+        <div className="q12-in">
+          <div className="q12-pics">
+            <span className="q12-blob" aria-hidden="true" /><span className="q12-blob-line" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <figure className="q12-main q12-cut"><img src="/assets/img/ww-me-shirt-cut.webp" alt="טל רומן" loading="lazy" /></figure>
+          </div>
+          <div className="q12-tx">
+            <h2 id="sl-me-h">{t.about}</h2>
+            <p className="q12-hi">נעים מאוד, אני <b>טל רומן</b>.</p>
+            <p>אני מנחה, מרצה ומלווה בתחומי היחסים והמיניות הבריאה כבר <b>מעל לעשור</b>.</p>
+            <p>לאורך השנים הנחיתי סדנאות וקורסים, וליוויתי <b>עשרות אלפי גברים, נשים וזוגות</b> בארץ ובחו"ל שהרגישו שמשהו במיטה כבר לא עובד כמו פעם, ורצו להחזיר את התשוקה, את הקרבה ואת החשק.</p>
+            <p>עליתי על במות של כנסים מקצועיים מול אלפי אנשים, הנחיתי בפסטיבלים בארץ ובעולם, ודיברתי על זה גם באתרי החדשות הגדולים בארץ וברשתות החברתיות.</p>
+          </div>
+        </div>
+        <div className="q12-shots">
+          {/* eslint-disable @next/next/no-img-element */}
+          <figure><img src="/assets/img/ww-me-ynet.webp" alt="טל באולפן ynet live" loading="lazy" /></figure>
+          <figure><img src="/assets/img/ww-me-hall.webp" alt="טל מרצה מול אולם מלא" loading="lazy" /></figure>
+          <figure><img src="/assets/img/ww-me-stage.webp" alt="טל מרצה בכנס" loading="lazy" /></figure>
+          <figure className="mag"><img src="/assets/img/ww-me-laisha3.webp" alt="כתבה על טל במגזין לאשה" loading="lazy" /></figure>
+          {/* eslint-enable @next/next/no-img-element */}
+        </div>
+        <div className="q12-press">
+          <p>התארחתי גם ב:</p>
+          <div className="q12-logos">
+            {['keshet12', 'mako', 'kan11', 'ynet', 'at', 'laisha', 'sexapil', 'sheee', '102fm'].map((l) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={l} src={`/assets/img/logos/${l}.webp`} alt={l} loading="lazy" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── the offer: price, discreet order box, guarantee ── */}
+      <div className="q1513">
+        <section className="q13" aria-labelledby="sl-price-h">
+          <svg className="q13-curve" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className="fill" d="M0 100V60C360 0 1080 0 1440 60V100Z" />
+            <path className="line" d="M-10 62C360 2 1080 2 1450 62" />
+          </svg>
+          <div className="q13-card">
+            <h2 id="sl-price-h">אז כמה זה עולה?</h2>
+            <p className="q13-price">
+              {c.price.was && <span className="lead">עכשיו במחיר מיוחד של רק</span>}
+              <span className="now">{c.price.now}</span>
+              {c.price.was && <span className="was">במקום <span className="old">{c.price.was}<i aria-hidden="true" /></span></span>}
+            </p>
+            <WwOrderForm who={c.who} />
+            <div className="q13-guard">
+              <span className="q13-seal" aria-hidden="true"><b>100%</b><small>אחריות</small></span>
+              <p><b>100% אחריות!</b> <span dangerouslySetInnerHTML={{ __html: c.guarantee }} /></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ── questions and answers ── */}
+      <section className="q14" aria-labelledby="sl-faq-h">
+        <div className="q14-in">
+          <h2 id="sl-faq-h">שאלות ותשובות</h2>
+          <div className="q14-list">
+            {c.faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}<i aria-hidden="true" /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── last call ── */}
+      <section className="q16" aria-labelledby="sl-close-h">
+        <video className="q16-bg" src="/assets/video/ww-ms-back.mp4" poster="/assets/img/ww-ms-back-poster.webp" autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+        <span className="q16-glow" aria-hidden="true" />
+        <span className="q16-sparks" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
+        <div className="q16-in">
+          <h2 id="sl-close-h">{c.closeH}</h2>
+          <p className="q16-hand-w"><span className="q16-hand">{t.start} <span dir="ltr">:)</span></span></p>
+          {buy(c.closeCta)}
+          <p className="q16-g"><span aria-hidden="true">✔</span> {t.guard}</p>
+        </div>
+      </section>
+    </div>
+  )
+}
