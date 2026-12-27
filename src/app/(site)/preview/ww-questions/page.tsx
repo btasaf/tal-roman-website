@@ -412,8 +412,13 @@ export default function Page() {
           <path className="line" d="M-10 62C360 2 1080 2 1450 62" />
         </svg>
         <div className="q13-card">
+          <div className="q13-why">
+            <p>סדנה זוגית או כמה פגישות<br />אצל מטפל/ת זוגי/ת<br />יכולות לעלות <b>מאות ואלפי שקלים.</b></p>
+            <p>ורוב הגברים בכלל לא מגיעים לשם,<br />כי <span className="hl">קשה לשכנע אותה ללכת.</span></p>
+            <p>את הקורס הזה <b>אתה רואה לבד,</b><br />בזמן שלך, בפרטיות מלאה,<br />ומיישם כבר הערב.</p>
+          </div>
           <h2 id="q13-h">אז כמה זה עולה?</h2>
-          <p className="q13-price"><span className="lead">עכשיו במחיר מיוחד של רק</span><span className="now">389 ש״ח</span><span className="was">במקום <span className="old">699 ש״ח<i aria-hidden="true" /></span></span></p>
+          <p className="q13-price"><span className="lead">עכשיו במחיר מיוחד של רק</span><span className="now">389 ש״ח</span><span className="pay3">בתשלום אחד, או 3 תשלומים של 129.67 ש״ח</span><span className="was">במקום <span className="old">699 ש״ח<i aria-hidden="true" /></span></span></p>
           <WwOrderForm />
           <div className="q13-guard">
             <span className="q13-seal" aria-hidden="true"><b>100%</b><small>אחריות</small></span>

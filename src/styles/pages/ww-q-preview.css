@@ -1089,3 +1089,11 @@
 .q13-price .was .old i{inset-block-start:44%;height:2px;rotate:-5deg}
 
 .q13-price .was .old i{inset-block-start:38%}
+
+/* Tal 27.12: the three selling lines before the price (from her massage page) + payments line */
+.q13-why{margin:0 auto 26px;max-width:460px}
+.q13-why p{margin:0 0 14px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#F1E4DE}
+.q13-why b{color:#F0D79E}
+.q13-why .hl{background:linear-gradient(transparent 55%,rgba(224,98,111,.45) 55%);color:#FFF6EA}
+.q13-why::after{content:"";display:block;width:90px;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#CDB57E,transparent)}
+.q13-price .pay3{font-size:clamp(15px,1.2vw,17px);color:#FAF0DE;margin-top:2px}
