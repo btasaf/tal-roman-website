@@ -6,7 +6,7 @@ export default function WwOrderForm() {
   return (
     <form className="q13-form" onSubmit={(e) => e.preventDefault()}>
       <h3>כדי לקבל גישה דיסקרטית לחלוטין</h3>
-      <p className="q13-form-tx">הכנס את המייל והטלפון בטופס למטה, לחץ על הכפתור, מלא פרטים, אשר תשלום – ותוך 17 שניות כל התכנים והבונוסים יחכו אצלך במייל.</p>
+      <p className="q13-form-tx">הכנס את המייל והטלפון בטופס למטה, לחץ על הכפתור, מלא פרטים, אשר תשלום – ותוך 17 שניות כל התכנים והבונוס יחכו אצלך במייל.</p>
       <input type="email" name="email" placeholder="לאיזה מייל לשלוח את התכנים?" required autoComplete="email" dir="rtl" />
       <input type="tel" name="phone" placeholder="טלפון, למשל 0501234567" required autoComplete="tel" dir="rtl" />
       <label className="q13-consent"><input type="checkbox" name="marketing" /><span>אני רוצה לקבל מטל טיפים ותכנים על אינטימיות וזוגיות</span></label>

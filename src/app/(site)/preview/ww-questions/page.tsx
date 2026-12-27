@@ -412,9 +412,8 @@ export default function Page() {
           <path className="line" d="M-10 62C360 2 1080 2 1450 62" />
         </svg>
         <div className="q13-card">
-          <p className="q13-kicker">הקורס הדיגיטלי</p>
-          <h2 id="q13-h">מה נשים <em>באמת</em> רוצות במיטה</h2>
-          <p className="q13-price"><span className="old">699 ש״ח<i aria-hidden="true" /></span><span className="now">389 ש״ח</span></p>
+          <h2 id="q13-h">אז כמה זה עולה?</h2>
+          <p className="q13-price"><span className="lead">עכשיו במחיר מיוחד של רק</span><span className="now">389 ש״ח</span><span className="was">במקום <span className="old">699 ש״ח<i aria-hidden="true" /></span></span></p>
           <ul className="q13-inc">
             {INCLUDES.map((t) => <li key={t}>{t}</li>)}
           </ul>
