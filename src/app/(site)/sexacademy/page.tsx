@@ -31,7 +31,7 @@ export default function SexAcademyPage() {
           <div className="sphoto rv">
             <span className="glow2" aria-hidden="true"></span>
             <img className="haze" src="/assets/img/wide-haze.webp" alt="" aria-hidden="true" />
-            <img className="cut wide" src="/assets/img/wide-cut.webp" alt="טל רומן" fetchPriority="high" />
+            <img className="cut wide" src="/assets/img/sa-cut.webp" alt="טל רומן" fetchPriority="high" />
             <span className="badge3">
               <img className="pop" src="/assets/img/logo-art.webp" alt="" />
             </span>
