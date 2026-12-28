@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // The designer's photos for the SexAcademy courses (with face position for the crop).
 const COURSE_PHOTOS: Record<string, { src: string; fx: number; fy: number }> = {
   'what-woman-wants': { src: '/assets/img/course-ww-banner.webp', fx: 0.5, fy: 0 },
-  'what-man-wants': { src: '/assets/img/course-mw-banner.webp', fx: 0.5, fy: 0.4 },
+  'what-man-wants': { src: '/assets/img/course-mw-banner2.webp', fx: 0.45, fy: 0.52 },
   'two-for-tantra': { src: '/assets/img/tantra.webp', fx: 0.487, fy: 0.349 },
   'talk-me-into-it': { src: '/assets/img/course-talk.webp', fx: 0.395, fy: 0.29 },
 }
