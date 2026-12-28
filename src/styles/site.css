@@ -2255,3 +2255,6 @@ img.pop{position:absolute!important;left:50%;top:50%;width:var(--pw,122%)!import
 .shero{background:linear-gradient(0deg,var(--paper) 0,rgba(247,241,236,0) 26%),linear-gradient(90deg,#6e4128 0%,#8a5b3e 22%,#b89077 40%,#e6d5c8 58%,var(--paper) 74%)}
 .shero .sphoto::after{background:none}
 @media (max-width:860px){.shero{background:linear-gradient(180deg,#6e4128 0%,#8a5b3e 30%,#c9a790 52%,var(--paper) 70%)}}
+/* Tal 28.12 v2: lighter warm tone, hair stays visible */
+.shero{background:linear-gradient(0deg,var(--paper) 0,rgba(247,241,236,0) 26%),linear-gradient(90deg,#dcc3b2 0%,#e6d3c6 30%,#efe3da 52%,var(--paper) 72%)}
+@media (max-width:860px){.shero{background:linear-gradient(180deg,#dcc3b2 0%,#e8d6ca 40%,var(--paper) 70%)}}
