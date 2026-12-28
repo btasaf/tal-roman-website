@@ -114,7 +114,7 @@ export default async function PersonalCoachingPage() {
           </div>
           <div className="pic">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/img/soft-wine.webp" alt="טל רומן" fetchPriority="high" />
+            <img src="/assets/img/coaching-tal.webp" alt="טל רומן" fetchPriority="high" />
           </div>
         </div>
       </section>
