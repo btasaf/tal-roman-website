@@ -30,8 +30,8 @@ export default function SexAcademyPage() {
           <span className="vert" aria-hidden="true">טל רומן | מנטורית ליחסים ואינטימיות בריאה</span>
           <div className="sphoto rv">
             <span className="glow2" aria-hidden="true"></span>
-            <img className="haze" src="/assets/img/wide-haze.webp" alt="" aria-hidden="true" />
-            <img className="cut wide" src="/assets/img/sa-cut.webp" alt="טל רומן" fetchPriority="high" />
+            <img className="haze" src="/assets/img/sa-haze.webp" alt="" aria-hidden="true" />
+            <img className="cut wide" src="/assets/img/sa-cut.webp?v=2" alt="טל רומן" fetchPriority="high" />
             <span className="badge3">
               <img className="pop" src="/assets/img/logo-art.webp" alt="" />
             </span>
