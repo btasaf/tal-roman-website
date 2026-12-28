@@ -32,7 +32,7 @@ export const SALES_PAGES: SalesPage[] = [
   {
     slug: 'what-man-wants',
     who: 'f',
-    photo: '/assets/img/course-mw-banner2.webp',
+    photo: '/assets/img/course-mw-banner.webp',
     kick: 'קורס דיגיטלי לנשים',
     title: ['מה *גברים*', 'רוצים במיטה'],
     lead: 'איך לסחוף את הפרטנר שלך כך שיהיה המאהב המושלם עבורך, כולל הדרכה מעשית על דוגמן (ללא עירום) והסברים פשוטים ויעילים לאינטימיות שמענגת את שניכם.',
@@ -158,7 +158,7 @@ export const SALES_PAGES: SalesPage[] = [
   {
     slug: 'talk-me-into-it',
     who: 'pl',
-    photo: '/assets/img/course-talk.webp',
+    photo: '/assets/img/course-talk-ear.webp',
     kick: 'צופן השיח האינטימי',
     title: ['*TALK ME*', 'INTO IT'],
     lead: 'הקורס שילמד אתכם להשתמש במילים, בטון ובקול כדי לעורר תשוקה ולהכניס עוד משחק ועונג למיטה, בקלות ובמהירות.',

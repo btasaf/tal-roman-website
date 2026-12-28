@@ -134,7 +134,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
               <article className="ty-course rv" data-c="men">
                 <div className="ty-chead">
                   <span className="ty-cimg">
-                    <img src="/assets/img/course-mw-banner2.webp" alt="" loading="lazy" />
+                    <img src="/assets/img/course-mw-banner.webp" alt="" loading="lazy" />
                   </span>
                   <h3>
                     <span>לקורס:</span>
@@ -213,7 +213,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
               <article className="ty-course rv" data-c="talk">
                 <div className="ty-chead">
                   <span className="ty-cimg">
-                    <img src="/assets/img/course-talk.webp" alt="" loading="lazy" />
+                    <img src="/assets/img/course-talk-ear.webp" alt="" loading="lazy" />
                   </span>
                   <h3>
                     <span>לקורס:</span>

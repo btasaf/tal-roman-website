@@ -383,7 +383,7 @@ export default function HomePage() {
                       </div>
                     </div>
                     <div className="slide">
-                      <img data-fx="0.45" data-fy="0.52" src="/assets/img/course-mw-banner2.webp" alt="" loading="lazy" />
+                      <img data-fx="0.5" data-fy="0.4" src="/assets/img/course-mw-banner.webp" alt="" loading="lazy" />
                       <div className="cap">
                         <h4>מה גברים רוצים במיטה?</h4>
                         <span className="pl">
