@@ -8,6 +8,13 @@ import { getImageUrl } from '@/lib/image-utils'
 import Arrow from '@/components/site/Arrow'
 
 // Designer photos of Tal, used when an article has no thumbnail in Sanity
+// Tal 28.12: free stock couple photos chosen per article (Pexels)
+const ARTICLE_IMGS: Record<string, string> = {
+  'how-to-fight-right-for-men': '/assets/img/article-how-to-fight-right-for-men.webp',
+  'how-to-fight-right-for-women': '/assets/img/article-how-to-fight-right-for-women.webp',
+  'how-to-bring-back-passion': '/assets/img/article-how-to-bring-back-passion.webp',
+  'why-she-doesnt-want-sex': '/assets/img/article-why-she-doesnt-want-sex.webp',
+}
 const FALLBACK_IMGS = ['/assets/img/soft-laugh2.webp', '/assets/img/side-1.webp', '/assets/img/soft-wine.webp', '/assets/img/side-8.webp', '/assets/img/ab-7.webp', '/assets/img/hero-3.webp']
 
 function formatDate(iso?: string) {
@@ -68,7 +75,7 @@ export default function ArticlesClient({ posts, showSearch = true }: { posts: Bl
       <ul className="sx-grid">
         {filtered.map((post, i) => {
           const isFeat = featured && i === 0
-          const imgUrl = getImageUrl(post.thumbnail, isFeat ? 'detail' : 'media') ?? FALLBACK_IMGS[posts.indexOf(post) % FALLBACK_IMGS.length]
+          const imgUrl = getImageUrl(post.thumbnail, isFeat ? 'detail' : 'media') ?? ARTICLE_IMGS[post.slug] ?? FALLBACK_IMGS[posts.indexOf(post) % FALLBACK_IMGS.length]
           const date = formatDate(post.publishedAt)
           return (
             <li key={post.slug} className={`rv d${(i % 3) + 1}${isFeat ? ' feat' : ''}`}>
