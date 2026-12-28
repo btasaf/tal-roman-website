@@ -361,7 +361,7 @@ export default function HomePage() {
                       <span>SexAcademy</span>
                     </div>
                     <div className="slide">
-                      <img data-fx="0.5" data-fy="0.12" src="/assets/img/course-women.webp" alt="" loading="lazy" />
+                      <img data-fx="0.5" data-fy="0" src="/assets/img/course-ww-banner.webp" alt="" loading="lazy" />
                       <div className="cap">
                         <h4>מה נשים *באמת* רוצות במיטה?</h4>
                         <span className="pl">

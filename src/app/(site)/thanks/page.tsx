@@ -91,7 +91,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
               <article className="ty-course rv" data-c="women">
                 <div className="ty-chead">
                   <span className="ty-cimg">
-                    <img src="/assets/img/course-women.webp" alt="" loading="lazy" />
+                    <img src="/assets/img/course-ww-banner.webp" alt="" loading="lazy" />
                   </span>
                   <h3>
                     <span>לקורס:</span>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Tal 26.12 – courses with their filter tags (see AcademyCourses)
 const COURSES: AcademyCourse[] = [
-  { href: '/courses/what-woman-wants', tags: ['digital', 'men'], img: '/assets/img/course-women.webp', fx: '0.5', fy: '0.12', title: 'מה נשים *באמת* רוצות במיטה?', text: 'לגברים ששואפים להוביל את האישה שאיתם לעונג שהיא לא חוותה מעולם, ולהרגיש נחשקים ומוערכים כמו שמגיע להם' },
+  { href: '/courses/what-woman-wants', tags: ['digital', 'men'], img: '/assets/img/course-ww-banner.webp', fx: '0.5', fy: '0', title: 'מה נשים *באמת* רוצות במיטה?', text: 'לגברים ששואפים להוביל את האישה שאיתם לעונג שהיא לא חוותה מעולם, ולהרגיש נחשקים ומוערכים כמו שמגיע להם' },
   { href: '/courses/two-for-tantra', tags: ['digital', 'couples'], img: '/assets/img/tantra.webp', fx: '0.487', fy: '0.349', title: 'שניים לטנטרה', text: 'לזוגות שרוצים לקחת את האינטימיות ביניהם לשלב הבא' },
   { href: '/courses/talk-me-into-it', tags: ['digital', 'women', 'men', 'couples'], img: '/assets/img/course-talk.webp', fx: '0.395', fy: '0.29', title: 'TALK ME INTO IT – צופן השיח האינטימי', text: 'הקורס שילמד אתכם להשתמש במילים, בטון ובקול כדי לעורר תשוקה ולהכניס עוד משחק ועונג למיטה, בקלות ובמהירות.' },
   { href: '/courses/what-man-wants', tags: ['digital', 'women'], img: '/assets/img/course-men.webp', fx: '0.36', fy: '0.339', title: 'מה גברים רוצים במיטה?', text: 'לנשים שרוצות לסחוף אותו, להעצים את התשוקה ביחד ולגרום לו להיפתח אליהן יותר' },
