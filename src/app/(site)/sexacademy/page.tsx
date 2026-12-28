@@ -20,7 +20,7 @@ const COURSES: AcademyCourse[] = [
   { href: '/courses/talk-me-into-it', tags: ['digital', 'women', 'men', 'couples'], img: '/assets/img/course-talk-ear.webp', fx: '0.45', fy: '0.52', title: 'TALK ME INTO IT – צופן השיח האינטימי', text: 'הקורס שילמד אתכם להשתמש במילים, בטון ובקול כדי לעורר תשוקה ולהכניס עוד משחק ועונג למיטה, בקלות ובמהירות.' },
   { href: '/courses/what-man-wants', tags: ['digital', 'women'], img: '/assets/img/course-mw-banner.webp', fx: '0.5', fy: '0.4', title: 'מה גברים רוצים במיטה?', text: 'לנשים שרוצות לסחוף אותו, להעצים את התשוקה ביחד ולגרום לו להיפתח אליהן יותר' },
   { href: '/courses/personal-tantra', tags: ['physical', 'couples', 'personal'], img: 'https://cdn.sanity.io/images/f2dms55f/production/0256cbe4e89c738f88c0fc6590bda3da4dde6389-1280x853.jpg?w=900&fm=webp', fx: '0.5', fy: '0.4', title: 'סדנת טנטרה פרטית לזוגות', text: 'סדנה ייחודית שנועדה להעצים את העונג, התקשורת והחיבור הזוגי באופן חוויתי, אינטימי ומרגש' },
-  { href: '/personal-coaching', tags: ['physical', 'digital', 'personal', 'women', 'men', 'couples'], img: '/assets/img/coaching-tal.webp', fx: '0.45', fy: '0.2', title: 'ליווי אישי', text: 'ליווי רגשי אישי ומקצועי בנושא מיניות, אינטימיות ויחסים — תהליך מעמיק במרחב בטוח ולא שיפוטי' },
+  { href: '/personal-coaching', tags: ['physical', 'digital', 'personal', 'women', 'men', 'couples'], img: '/assets/img/coaching-tal.webp?v=2', fx: '0.5', fy: '0.12', title: 'ליווי אישי', text: 'ליווי רגשי אישי ומקצועי בנושא מיניות, אינטימיות ויחסים — תהליך מעמיק במרחב בטוח ולא שיפוטי' },
 ]
 
 export default function SexAcademyPage() {
