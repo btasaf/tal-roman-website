@@ -11,8 +11,8 @@ import Arrow from '@/components/site/Arrow'
 // Tal 28.12: free stock couple photos chosen per article (Pexels)
 const ARTICLE_IMGS: Record<string, string> = {
   'how-to-fight-right-for-men': '/assets/img/article-how-to-fight-right-for-men.webp',
-  'how-to-fight-right-for-women': '/assets/img/article-how-to-fight-right-for-women.webp',
-  'how-to-bring-back-passion': '/assets/img/article-how-to-bring-back-passion.webp',
+  'how-to-fight-right-for-women': '/assets/img/article-how-to-fight-right-for-women-2.webp',
+  'how-to-bring-back-passion': '/assets/img/article-how-to-bring-back-passion-2.webp',
   'why-she-doesnt-want-sex': '/assets/img/article-why-she-doesnt-want-sex.webp',
 }
 const FALLBACK_IMGS = ['/assets/img/soft-laugh2.webp', '/assets/img/side-1.webp', '/assets/img/soft-wine.webp', '/assets/img/side-8.webp', '/assets/img/ab-7.webp', '/assets/img/hero-3.webp']
