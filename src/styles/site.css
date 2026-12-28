@@ -2248,3 +2248,10 @@ img.pop{position:absolute!important;left:50%;top:50%;width:var(--pw,122%)!import
 @media (min-width:981px){.shero .acad-ask{position:absolute;top:calc(100% - 50px);inset-inline:0;margin:0}}
 .acad-list{padding-top:clamp(40px,5vw,70px)}
 @media (min-width:981px){.shero .acad-ask{top:calc(100% - 8px);left:-150px;right:max(16px,calc((100vw - 1240px)/2 - 56px))}}
+
+/* Tal 28.12: SexAcademy hero – warm brown on the photo side (the photo's own backdrop), melting into cream behind the text */
+.shero{background:linear-gradient(90deg,#6e4128 0%,#8a5b3e 22%,#b89077 40%,#e6d5c8 58%,var(--paper) 74%)}
+@media (max-width:860px){.shero{background:linear-gradient(180deg,#6e4128 0%,#8a5b3e 30%,#c9a790 52%,var(--paper) 70%)}}
+.shero{background:linear-gradient(0deg,var(--paper) 0,rgba(247,241,236,0) 26%),linear-gradient(90deg,#6e4128 0%,#8a5b3e 22%,#b89077 40%,#e6d5c8 58%,var(--paper) 74%)}
+.shero .sphoto::after{background:none}
+@media (max-width:860px){.shero{background:linear-gradient(180deg,#6e4128 0%,#8a5b3e 30%,#c9a790 52%,var(--paper) 70%)}}
