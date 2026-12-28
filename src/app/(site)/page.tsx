@@ -76,8 +76,9 @@ export default function HomePage() {
             <span className="halo" aria-hidden="true"></span>
             <div className="frame big" data-pool="">
               <img data-fx="0.474" data-fy="0.312" src="/assets/img/hero-1.webp" alt="טל רומן" className="on" fetchPriority="high" />
-              <img data-fx="0.502" data-fy="0.245" data-src="/assets/img/hero-3.webp" alt="" />
-              <img data-fx="0.516" data-fy="0.288" data-src="/assets/img/hero-4.webp" alt="" />
+              <img data-fx="0.5" data-fy="0.4" data-src="/assets/img/hero-group.webp" alt="" />
+              <img data-fx="0.5" data-fy="0.4" data-src="/assets/img/hero-dance.webp" alt="" />
+              <img data-fx="0.5" data-fy="0.35" data-src="/assets/img/hero-jump.webp" alt="" />
             </div>
           </div>
         </div>
