@@ -32,7 +32,7 @@ export const SALES_PAGES: SalesPage[] = [
   {
     slug: 'what-man-wants',
     who: 'f',
-    photo: '/assets/img/course-men.webp',
+    photo: '/assets/img/course-mw-banner.webp',
     kick: 'קורס דיגיטלי לנשים',
     title: ['מה *גברים*', 'רוצים במיטה'],
     lead: 'איך לסחוף את הפרטנר שלך כך שיהיה המאהב המושלם עבורך, כולל הדרכה מעשית על דוגמן (ללא עירום) והסברים פשוטים ויעילים לאינטימיות שמענגת את שניכם.',
