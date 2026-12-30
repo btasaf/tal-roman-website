@@ -367,3 +367,30 @@
 @supports (animation-timeline:view()){.sl-deep-ph,.sl-deep-tx>*{animation:slDeepIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
 @media (max-width:860px){.sl-deep-in{grid-template-columns:1fr}.sl-deep-ph{min-height:300px}.sl-deep-tx{text-align:center}}
 @media (max-width:860px){.sl-deep{padding-bottom:60px}}
+
+/* Tal 30.12: photo on the left; instead of the purple circle – a soft blush glow with two intertwined gold rings */
+.sl-deep-ph{order:2}
+.sl-deep-tx{order:1}
+.sl-deep-ph .glow{inset:8% -4% 4% -4%;aspect-ratio:auto;border-radius:50%;box-shadow:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(244,206,196,.95) 0%,rgba(236,190,200,.6) 35%,rgba(250,243,240,0) 70%)}
+.sl-deep-ph .glow::before,.sl-deep-ph .glow::after{content:"";position:absolute;top:12%;width:62%;aspect-ratio:1;border-radius:50%;inset-inline:auto;
+  border:1.5px solid rgba(201,154,92,.75);box-shadow:0 0 18px rgba(232,190,120,.35),inset 0 0 18px rgba(232,190,120,.2);animation:slRings 9s ease-in-out infinite alternate}
+.sl-deep-ph .glow::before{left:10%}
+.sl-deep-ph .glow::after{right:10%;left:auto;animation-direction:alternate-reverse}
+@keyframes slRings{from{translate:-10px 0}to{translate:10px 0}}
+@media (prefers-reduced-motion:reduce){.sl-deep-ph .glow::before,.sl-deep-ph .glow::after{animation:none}}
+@media (max-width:860px){.sl-deep-ph{order:0}}
+
+/* Tal 30.12: the section gets its own warm sunset background; the couple stands inside it (no circle, no rings) */
+.sl-deep{background:
+  radial-gradient(ellipse 38% 60% at 28% 42%,rgba(255,226,190,.9) 0%,rgba(246,200,180,.55) 40%,rgba(246,200,180,0) 75%),
+  linear-gradient(180deg,#FAF3F0 0%,#F4DDD6 30%,#E9C3C6 70%,#D9AFC0 100%)}
+.sl-deep-ph .glow{display:none}
+.sl-deep-ph img{-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent);filter:drop-shadow(0 14px 22px rgba(90,30,70,.28))}
+.sl-deep-in{align-items:end}
+.sl-deep-tx{align-self:center}
+.sl-deep{padding-bottom:0}
+@media (max-width:860px){.sl-deep{padding-bottom:40px;background:
+  radial-gradient(ellipse 70% 30% at 50% 22%,rgba(255,226,190,.9) 0%,rgba(246,200,180,0) 75%),
+  linear-gradient(180deg,#FAF3F0 0%,#F4DDD6 30%,#E9C3C6 75%,#D9AFC0 100%)}}
+.sl-deep-ph img{filter:none}
