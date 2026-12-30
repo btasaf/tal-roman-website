@@ -9,3 +9,12 @@
 @keyframes slRose{0%,100%{opacity:.25}50%{opacity:.6}}
 .slt-mw .op3::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 60% at 28% 45%,rgba(232,170,150,.45),transparent 70%);mix-blend-mode:soft-light;animation:slRose 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.slt-mw .op3::after{animation:none}.slt-mw *{animation-timeline:auto}}
+
+/* מה גברים רוצים – rose-gold petals drift across the opening instead of fairy lights */
+.sl-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sl-petals svg{position:absolute;top:-40px;left:var(--x);width:var(--w);fill:#E8B4A0;opacity:0;filter:drop-shadow(0 0 6px rgba(240,180,160,.55));
+  animation:slPetal var(--d) linear var(--dl) infinite}
+.sl-petals svg:nth-child(3n){fill:#F3CDBE}.sl-petals svg:nth-child(3n+1){fill:#D99A86}
+@keyframes slPetal{0%{opacity:0;transform:translate(0,0) rotate(0deg)}10%{opacity:.85}50%{transform:translate(40px,48vh) rotate(160deg)}90%{opacity:.7}100%{opacity:0;transform:translate(-30px,100vh) rotate(320deg)}}
+@media (max-width:860px){.sl-petals svg:nth-child(n+11){display:none}}
+@media (prefers-reduced-motion:reduce){.sl-petals{display:none}}

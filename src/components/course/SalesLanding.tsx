@@ -45,10 +45,19 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={c.photo} alt="" fetchPriority="high" />
         </div>
-        <svg className="op3-lights" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-          <path d={WIRE} />
-          {BULBS.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="5" style={{ '--k': k } as React.CSSProperties} />)}
-        </svg>
+        {c.theme === 'mw' ? (
+          // Tal 30.12: instead of the fairy lights – rose-gold petals drifting slowly down
+          <div className="sl-petals" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, k) => (
+              <svg key={k} viewBox="0 0 20 26" style={{ '--x': `${(k * 37) % 100}%`, '--w': `${14 + ((k * 7) % 5) * 4}px`, '--d': `${13 + ((k * 5) % 7) * 1.6}s`, '--dl': `${-k * 1.7}s` } as React.CSSProperties}><path d="M10 1C3 7 1 14 4 20c2 4 10 6 12 1 3-6 1-14-6-20Z" /></svg>
+            ))}
+          </div>
+        ) : (
+          <svg className="op3-lights" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d={WIRE} />
+            {BULBS.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="5" style={{ '--k': k } as React.CSSProperties} />)}
+          </svg>
+        )}
         <div className="op3-copy">
           <p className="op-kick">{c.kick}</p>
           <h1 className="op-t"><span>{line(c.title[0])}</span><span>{line(c.title[1])}</span></h1>
