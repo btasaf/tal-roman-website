@@ -287,3 +287,22 @@
   .sl-eq-row li:nth-child(3)::before{left:calc(100% + var(--eqg) / 2);top:auto;bottom:calc(100% + 20px);translate:-50% 50%}
 }
 @media (max-width:860px){.sl-eq-row li:nth-child(3)::before{left:calc(var(--eqg) / -2)}}
+/* Tal 30.12: less space between the parts */
+.sl-eq{margin-top:clamp(0px,1vw,16px);margin-bottom:clamp(50px,5vw,80px)}
+.slt-mw .sl-intro{padding-bottom:clamp(40px,4vw,70px)}
+@media (max-width:860px){.sl-eq{margin-top:10px}}
+
+/* Tal 30.12 (her mock-up): two white cards + one wide plum card for the result */
+.sl-eq-row{grid-template-columns:1fr 1fr 1.8fr;max-width:1100px}
+.sl-eq-row li b span{display:block}
+.sl-eq-row .ic i{font-style:normal;font-size:34px;line-height:1}
+.sl-eq-row li.res b{font-size:clamp(19px,1.6vw,24px);line-height:1.45}
+.sl-eq-lead{font:700 clamp(21px,1.8vw,27px)/1.6 var(--display);color:#5A1A4C}
+@media (max-width:860px){
+  .sl-eq-row{grid-template-columns:1fr 1fr;max-width:420px}
+  .sl-eq-row li.res{grid-column:1 / -1}
+  .sl-eq-row li.res::before{left:50% !important;top:auto !important;bottom:calc(100% + 20px) !important;translate:-50% 50% !important}
+}
+.sl-intro .sl-xp{padding-bottom:20px !important}
+.sl-eq{margin-bottom:clamp(90px,8vw,130px)}
+@media (max-width:860px){.sl-eq{margin-bottom:130px}}
