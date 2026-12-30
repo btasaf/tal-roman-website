@@ -272,8 +272,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <div className="q13-card">
             <h2 id="sl-price-h">אז כמה זה עולה?</h2>
             <p className="q13-price">
-              {c.price.was && <span className="lead">עכשיו במחיר מיוחד של רק</span>}
-              <span className="now">{c.price.now}</span>
+                            <span className="now">{c.price.now}{c.price.was && <small className="only"> בלבד</small>}</span>
               {c.price.was && <span className="was">במקום <span className="old">{c.price.was}<i aria-hidden="true" /></span></span>}
             </p>
             <WwOrderForm who={c.who} />

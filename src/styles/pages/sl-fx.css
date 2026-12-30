@@ -236,3 +236,4 @@
 
 /* Tal 30.12: the five stars sit under the testimonials heading */
 .sl-rev-stars{display:flex;justify-content:center;gap:6px;margin:10px 0 26px}
+.q13-price .now .only{font-size:.32em;font-weight:700;margin-inline-start:.25em;vertical-align:middle;-webkit-text-fill-color:currentColor;color:#F2D2C4}
