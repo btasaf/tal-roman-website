@@ -507,3 +507,4 @@
 .sl-part:nth-child(2) .sl-laptop img{object-position:100% 0%}
 .sl-part:nth-child(1) .sl-laptop video{object-position:50% 15%}
 .sl-learn .q6-when{font-size:clamp(28px,2.4vw,36px)}
+.sl-part:nth-child(2) .sl-laptop img{object-position:50% 50%}

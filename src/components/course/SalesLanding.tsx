@@ -208,7 +208,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {k === 0
                         ? <video src={c.moments.video} poster={c.moments.poster} autoPlay muted loop playsInline preload="none" />
-                        : <img src={c.moments.img1} alt="" loading="lazy" />}
+                        : <img src={c.moments.laptop2 ?? c.moments.img1} alt="" loading="lazy" />}
                     </div>
                     <div className="base" />
                   </div>

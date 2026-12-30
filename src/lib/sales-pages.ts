@@ -9,7 +9,7 @@ export type SalesPage = {
   theme: 'mw' | 'talk' | 'tantra' | 'private'
   photo: string
   // three real moments from the course (photo, short silent clip, photo) shown beside the 'is it for you' list
-  moments?: { img1: string; video: string; poster: string; img2: string }
+  moments?: { img1: string; video: string; poster: string; img2: string; laptop2?: string }
   kick: string
   title: [string, string] // two lines; the word in *stars* shimmers
   lead: string
@@ -50,7 +50,7 @@ export const SALES_PAGES: SalesPage[] = [
     slug: 'what-man-wants',
     who: 'f',
     theme: 'mw',
-    moments: { img1: '/assets/img/mw-m1.webp', video: '/assets/video/mw-m2.mp4', poster: '/assets/img/mw-m2-poster.webp', img2: '/assets/img/mw-m3.webp' },
+    moments: { img1: '/assets/img/mw-m1.webp', video: '/assets/video/mw-m2.mp4', poster: '/assets/img/mw-m2-poster.webp', img2: '/assets/img/mw-m3.webp', laptop2: '/assets/img/mw-demo4.webp' },
     photo: '/assets/img/course-mw-banner.webp',
     kick: 'קורס דיגיטלי לנשים',
     title: ['מה גברים *באמת*', 'רוצים במיטה'],
