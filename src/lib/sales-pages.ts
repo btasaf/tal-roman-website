@@ -50,7 +50,7 @@ export const SALES_PAGES: SalesPage[] = [
     moments: { img1: '/assets/img/mw-m1.webp', video: '/assets/video/mw-m2.mp4', poster: '/assets/img/mw-m2-poster.webp', img2: '/assets/img/mw-m3.webp' },
     photo: '/assets/img/course-mw-banner.webp',
     kick: 'קורס דיגיטלי לנשים',
-    title: ['מה *גברים* באמת', 'רוצים במיטה'],
+    title: ['מה גברים *באמת*', 'רוצים במיטה'],
     lead: 'איך לסחוף את הפרטנר שלך כך שיהיה המאהב המושלם עבורך, כולל הדרכה מעשית על דוגמן (ללא עירום) והסברים פשוטים ויעילים לאינטימיות שמענגת את שניכם.',
     feats: [
       { t: 'את שומעת, רואה ומבינה', d: 'הסברים והדגמות שעוזרים לך להכיר את הגוף שלו ואת הדרך לעורר אותו' },
