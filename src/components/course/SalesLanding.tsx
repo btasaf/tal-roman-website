@@ -171,22 +171,14 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </header>
             )}
             <div className="q5-gain">
-              {c.dreamVideo && (
+              {c.partsVideo && (
                 <div className="sl-dream" aria-hidden="true">
-                  <video src={c.dreamVideo.src} poster={c.dreamVideo.poster} autoPlay muted loop playsInline preload="metadata" />
+                  <video src={c.partsVideo.src} poster={c.partsVideo.poster} autoPlay muted loop playsInline preload="metadata" />
                 </div>
               )}
               <h3>{c.fitH}</h3>
               <ul className="sl-fit">{c.fit.map((g) => <li key={g}>{g}</li>)}</ul>
-              {c.moments && (
-                <div className="q5-moments" aria-hidden="true">
-                  {/* eslint-disable @next/next/no-img-element */}
-                  <figure className="m1"><img src={c.moments.img1} alt="" loading="lazy" /></figure>
-                  <figure className="m2"><video src={c.moments.video} poster={c.moments.poster} autoPlay muted loop playsInline preload="none" /></figure>
-                  <figure className="m3"><img src={c.moments.img2} alt="" loading="lazy" /></figure>
-                  {/* eslint-enable @next/next/no-img-element */}
-                </div>
-              )}
+
               <div className="q5-buy">{buy(c.ctaFit ?? c.cta)}</div>
             </div>
           </div>
@@ -194,12 +186,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
       </section>
 
       {/* ── the chapters along the gold thread ── */}
-      <section className={c.partsVideo ? 'q6 sl-learn has-vid' : 'q6 sl-learn'} aria-labelledby="sl-learn-h">
-        {c.partsVideo && (
-          <div className="sl-learn-vid" aria-hidden="true">
-            <video src={c.partsVideo.src} poster={c.partsVideo.poster} autoPlay muted loop playsInline preload="metadata" />
-          </div>
-        )}
+      <section className="q6 sl-learn" aria-labelledby="sl-learn-h">
         <header className="q6-head">
           <h2 id="sl-learn-h">{c.learnH}</h2>
         </header>
@@ -207,6 +194,17 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <div className="sl-parts">
             {c.parts.map((pt, k) => (
               <article key={pt.t} className="sl-part" style={{ '--k': k } as React.CSSProperties}>
+                {c.moments && (
+                  <div className="sl-laptop" aria-hidden="true">
+                    <div className="scr">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {k === 0
+                        ? <video src={c.moments.video} poster={c.moments.poster} autoPlay muted loop playsInline preload="none" />
+                        : <img src={c.moments.img1} alt="" loading="lazy" />}
+                    </div>
+                    <div className="base" />
+                  </div>
+                )}
                 <header>
                   <span className="sl-part-n">פרק {k + 1}</span>
                   <span className="sl-part-len">⏱ {pt.len}</span>

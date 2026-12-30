@@ -470,3 +470,17 @@
 .sl-learn-vid::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,#FAF3F0 0%,rgba(250,243,240,.55) 22%,rgba(244,221,214,.45) 60%,rgba(250,243,240,.85) 92%,#FAF3F0 100%)}
 .sl-learn.has-vid .sl-part{background:rgba(255,255,255,.9);backdrop-filter:blur(6px)}
+/* Tal 30.12: the real course moments now sit in the chapters (light section) */
+.sl-learn .q5-moments{margin-top:clamp(40px,4vw,60px);margin-bottom:10px}
+.sl-learn .q5-moments figure{box-shadow:0 0 0 6px rgba(205,181,126,.15),0 30px 50px -24px rgba(74,22,64,.45)}
+.sl-dream{height:720px}
+
+/* Tal 30.12: two parts = two matching laptop screens showing real course footage, the explanation under each */
+.sl-laptop{margin:-8px auto 26px;width:100%;max-width:440px}
+.sl-laptop .scr{position:relative;aspect-ratio:16/10;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;background:linear-gradient(160deg,#2A1325,#140910);box-shadow:0 0 0 1.5px #C99A8C inset,0 26px 40px -20px rgba(74,22,64,.55)}
+.sl-laptop .scr::before{content:"";position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#4A2C40}
+.sl-laptop img,.sl-laptop video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:6px}
+.sl-laptop .base{position:relative;height:14px;margin:0 -7%;border-radius:2px 2px 14px 14px;background:linear-gradient(180deg,#E9D2CA,#B98E80 70%,#8E6658);box-shadow:0 14px 22px -12px rgba(74,22,64,.45)}
+.sl-laptop .base::before{content:"";position:absolute;top:0;left:50%;width:22%;height:5px;translate:-50% 0;border-radius:0 0 8px 8px;background:rgba(90,50,60,.35)}
+.sl-dream{inset:-110px -50vw 0;height:auto}
+.sl-part:nth-child(2) .sl-laptop img{object-position:80% 35%}
