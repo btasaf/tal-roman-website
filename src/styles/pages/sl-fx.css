@@ -791,3 +791,10 @@
 @supports (animation-timeline:view()){.tk-verbs li,.tk-verbs::after{animation-timeline:auto}}
 @media (max-width:860px){.tk-verbs li{max-width:94%;font-size:16px;padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){.tk-verbs li,.tk-verbs::after{animation:none}}
+
+/* Tal 30.12: not a chat (confusing) – one neat column, all lines the same, in the pinks she liked */
+.tk-verbs li,.tk-verbs li:nth-child(even){width:auto;max-width:none;margin-inline-start:0;border-radius:18px;transform-origin:50% 50%;
+  background:linear-gradient(135deg,#B3122F,#E0466A);color:#fff;box-shadow:0 14px 30px -16px rgba(179,18,47,.65)}
+.tk-verbs li .em,.tk-verbs li:nth-child(even) .em{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.tk-verbs::after{content:none}
+.tk-verbs li{animation-name:tkPop}
