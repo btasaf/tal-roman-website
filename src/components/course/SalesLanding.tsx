@@ -180,6 +180,23 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
               <span className="bang" aria-hidden="true">!</span>
               {[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className="ray" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
             </p>
+            {c.games && (
+              <div className="tk-games">
+                <div className="tk-g-txt">
+                  <span className="tk-g-tag">{c.games.tag}</span>
+                  <h3>{c.games.h}</h3>
+                  <p>{marks(c.games.p)}</p>
+                  <ul>{c.games.chips.map((g) => <li key={g}>{g}</li>)}</ul>
+                </div>
+                <div className="tk-g-dev" aria-hidden="true">
+                  <div className="tk-g-lap">
+                    <div className="scr"><video src={c.games.video} poster={c.games.poster} autoPlay muted loop playsInline preload="metadata" /></div>
+                    <span className="base" />
+                  </div>
+                  <div className="tk-g-ph"><div className="scr"><video src={c.games.videoM} poster={c.games.posterM} autoPlay muted loop playsInline preload="metadata" /></div></div>
+                </div>
+              </div>
+            )}
             <div className="tk-panel">
               <h3>{c.talkIntro.h2}</h3>
               <div className="tk-types">

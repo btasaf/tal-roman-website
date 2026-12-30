@@ -34,6 +34,8 @@ export type SalesPage = {
   tasteVideo?: { src: string; poster: string }
   learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string; img?: string }[]
+  // Tal 30.12: the interactive games bonus (laptop + phone playing a short clip from the games site)
+  games?: { tag: string; h: string; p: string; chips: string[]; video: string; videoM: string; poster: string; posterM: string }
   // Tal 30.12: when a course is two long parts – which topics live in each part
   parts?: { t: string; len: string; note?: string; topics: number[] }[]
   tasteH: string
@@ -244,6 +246,17 @@ export const SALES_PAGES: SalesPage[] = [
         'צופן השיח האינטימי מתאים גם לשקטים ומופנמים וגם לכריזמטיים ופטפטנים ללא הבדל. הוא עוזר לשני הסוגים לתקשר רצונות ותשוקות בלי להישמע כמו במשחק תפקידים מאולץ, בדרך שתגרום לכם לאהוב וליהנות מדיבור קצת יותר מלוכלך, בסגנון ובמינון שמתאימים לכם.',
         'אנחנו עומדים ללמוד איך להשתמש במילים כחלק מהחיזור, מהמגע וההנאה המשותפת – בזוגיות חדשה וגם ותיקה.',
       ],
+    },
+    // DRAFT copy for Tal to approve (30.12) – game names are the real ones from the games site
+    games: {
+      tag: 'בונוס בלעדי לקורס',
+      h: 'משחקים אינטראקטיביים לזוגות',
+      p: 'לכל פרק מחכים לכם *תרגולים ומשחקים אינטראקטיביים* באתר מיוחד – נכנסים, משחקים ביחד ומתרגלים את מה שלמדתם, *בצורה כיפית, קלילה ומשוחררת*.',
+      chips: ['שאלון הכוונה לזוגות', 'משחק הובלה', 'סיפור אינטימי', 'משחק הטונים', 'קצב ודינמיקה', 'אתגר שלוש המחמאות'],
+      video: '/assets/video/talk-games.mp4',
+      videoM: '/assets/video/talk-games-m.mp4?v=2',
+      poster: '/assets/img/talk-games.webp',
+      posterM: '/assets/img/talk-games-m.webp?v=2',
     },
     talkIntro: {
       h: 'למילים יש כוח עצום!',
