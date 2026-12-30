@@ -798,3 +798,6 @@
 .tk-verbs li .em,.tk-verbs li:nth-child(even) .em{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .tk-verbs::after{content:none}
 .tk-verbs li{animation-name:tkPop}
+/* Tal 30.12: each pink line only as wide as its words */
+.tk-verbs{justify-items:start}
+.tk-verbs li,.tk-verbs li:nth-child(even){width:fit-content;max-width:100%}
