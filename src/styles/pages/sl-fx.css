@@ -228,3 +228,8 @@
 
 /* Tal 30.12: her cut-out photo sits straight on the circle – no square behind her */
 .sl .q12-main.q12-cut{background:none !important;box-shadow:none !important}
+
+/* Tal 30.12: the slowly turning light rays behind the price, as on the women's-course page, in rose-gold */
+.slt-mw .q1513::before{background:repeating-conic-gradient(from 0deg,rgba(236,180,165,.12) 0deg 1deg,transparent 1deg 9deg) !important}
+.slt-mw .q1513{background:radial-gradient(ellipse 70% 55% at 50% 50%,#7A2E63,#3E1433 60%,#1C0816) !important}
+.sl .q1513 .q13{background:none !important}
