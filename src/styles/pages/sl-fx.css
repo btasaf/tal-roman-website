@@ -891,3 +891,40 @@
   60%{filter:drop-shadow(0 0 18px rgba(255,90,120,.65)) drop-shadow(0 0 2px rgba(255,193,203,.6))}}
 @media (max-width:860px){.sl .tk-deepv h2{font-size:40px !important}}
 @media (prefers-reduced-motion:reduce){.sl .tk-deepv h2 mark{animation:none;filter:drop-shadow(0 0 16px rgba(255,61,99,.6))}}
+
+/* Tal 30.12: "שמדליקה" ignites – a spark runs across the word, it bursts into pink light, then keeps breathing with embers rising */
+.sl .tk-deepv h2 mark.tk-fire{animation:tkIgnite 1.6s .4s cubic-bezier(.3,.7,.2,1) both,tkTitleShine 6s 2s ease-in-out infinite,tkFlame 3.2s 2s ease-in-out infinite}
+@keyframes tkIgnite{0%{background-position:100% 0;filter:brightness(.35) saturate(0) drop-shadow(0 0 0 transparent)}
+  55%{filter:brightness(1.8) saturate(1.4) drop-shadow(0 0 40px rgba(255,61,99,1))}
+  100%{background-position:0 0;filter:drop-shadow(0 0 14px rgba(255,61,99,.55))}}
+.tk-fire::before{content:"";position:absolute;top:50%;right:-4%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#FFF3E0;
+  box-shadow:0 0 14px 6px #FF8DA0,0 0 34px 14px rgba(255,61,99,.7);opacity:0;animation:tkMatch 1.1s .3s ease-in both}
+@keyframes tkMatch{0%{opacity:0;right:-4%}15%{opacity:1}85%{opacity:1}100%{opacity:0;right:100%}}
+.tk-fire i{position:absolute;bottom:20%;left:calc(6% + var(--k) * 9.5%);width:5px;height:5px;border-radius:50%;background:#FFC1CB;
+  box-shadow:0 0 8px 2px rgba(255,61,99,.85);opacity:0;animation:tkEmber calc(2.4s + var(--k) * .23s) calc(1.6s + var(--k) * .37s) ease-out infinite}
+.tk-fire i:nth-child(3n){background:#FFE3B5;box-shadow:0 0 8px 2px rgba(255,170,90,.8)}
+@keyframes tkEmber{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--k) - 4.5) * 4px),-90px) scale(.2)}}
+@media (prefers-reduced-motion:reduce){.tk-fire::before,.tk-fire i{display:none}.sl .tk-deepv h2 mark.tk-fire{animation:none}}
+
+/* fire: spark and embers outside the clipped word */
+.tk-fire-w{position:relative;display:inline-block}
+.tk-fire::before{content:none}
+.tk-spark{position:absolute;top:50%;right:-4%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#FFF3E0;box-shadow:0 0 14px 6px #FF8DA0,0 0 34px 14px rgba(255,61,99,.7);opacity:0;animation:tkMatch 1.1s .3s ease-in both;pointer-events:none}
+.tk-fire-w i{position:absolute;bottom:20%;left:calc(6% + var(--k) * 9.5%);width:5px;height:5px;border-radius:50%;background:#FFC1CB;box-shadow:0 0 8px 2px rgba(255,61,99,.85);opacity:0;pointer-events:none;
+  animation:tkEmber calc(2.4s + var(--k) * .23s) calc(1.6s + var(--k) * .37s) ease-out infinite}
+.tk-fire-w i:nth-of-type(3n){background:#FFE3B5;box-shadow:0 0 8px 2px rgba(255,170,90,.8)}
+@media (prefers-reduced-motion:reduce){.tk-spark,.tk-fire-w i{display:none}}
+
+/* Tal 30.12: the glowing wave becomes a frame around the last sentences */
+.tk-dp-frame{position:relative;margin:40px auto 0;padding:clamp(30px,3vw,44px) clamp(34px,4vw,60px)}
+.tk-dp-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tk-dp-frame path{fill:rgba(40,6,14,.25);stroke:#FF8DA0;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  filter:drop-shadow(0 0 6px rgba(255,120,150,.8));animation:tkFrameDraw 2.6s 1s ease-out forwards,tkWaveB 4s 3.6s ease-in-out infinite}
+@keyframes tkFrameDraw{to{stroke-dashoffset:0}}
+@media (max-width:860px){.tk-dp-frame{margin-top:28px;padding:26px 22px}}
+@media (prefers-reduced-motion:reduce){.tk-dp-frame path{animation:none;stroke-dashoffset:0}}
+
+/* fix: header children can't be positioned here – frame drawn as a background, no spark bar */
+.tk-dp-frame{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 620 180' preserveAspectRatio='none'><defs><filter id='g' x='-10%' y='-30%' width='120%' height='160%'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><path d='M40 14 C90 2 140 26 190 14 S290 2 340 14 S440 26 490 14 S560 4 572 18 Q590 40 586 80 Q590 120 572 142 C560 156 530 146 490 146 S390 158 340 146 S240 134 190 146 S90 158 40 146 C20 142 12 126 14 80 C12 34 20 18 40 14 Z' fill='rgba(40,6,14,.28)' stroke='%23FF8DA0' stroke-width='2' vector-effect='non-scaling-stroke' filter='url(%23g)'/></svg>") center/100% 100% no-repeat;animation:tkWaveB 4s 2s ease-in-out infinite}
+.tk-dp-frame svg{display:none}
+.tk-dp-frame{animation:none}

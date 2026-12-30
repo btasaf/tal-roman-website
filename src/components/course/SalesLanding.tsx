@@ -241,15 +241,21 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 </div>
               )}
             <header className="q-head q5-band-head">
-              <h2>{c.deepVideo ? marks(c.deep.h) : c.deep.h.replace(/\*/g, '')}</h2>
+              <h2>{c.deepVideo ? c.deep.h.split(/(\*[^*]+\*)/).map((x, j) => x.startsWith('*') ? (
+                <span key={j} className="tk-fire-w"><mark className="tk-fire">{x.slice(1, -1)}</mark></span>
+              ) : <Fragment key={j}>{x}</Fragment>) : c.deep.h.replace(/\*/g, '')}</h2>
               {c.deepVideo ? (
                 <div className="tk-dp">
                   {c.deep.p.map((p, i) => (
                     <Fragment key={p}>
-                      {i > 0 && (
-                        <svg className="tk-dp-wave" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12 C20 2 40 22 60 12 S100 2 120 12 S160 22 180 12 S220 2 240 12" /></svg>
-                      )}
-                      <p>{p.split(/(?<=\.)\s+|\s+-\s+/).map((s, k) => <span key={k} className="tk-dl" style={{ '--k': k + i * 3 } as React.CSSProperties}>{marks(s)} </span>)}</p>
+                      {(() => {
+                        const para = <p>{p.split(/(?<=\.)\s+|\s+-\s+/).map((s, k) => <span key={k} className="tk-dl" style={{ '--k': k + i * 3 } as React.CSSProperties}>{marks(s)} </span>)}</p>
+                        return i === c.deep.p.length - 1 && i > 0 ? (
+                          <div className="tk-dp-frame">
+                            {para}
+                          </div>
+                        ) : para
+                      })()}
                     </Fragment>
                   ))}
                 </div>
