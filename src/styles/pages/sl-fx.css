@@ -225,3 +225,6 @@
 .sl-part li::before{color:#D08A8F}
 .sl-part li b{color:#5E1E4A}
 .sl-part li span{color:#4A3A44}
+
+/* Tal 30.12: her cut-out photo sits straight on the circle – no square behind her */
+.sl .q12-main.q12-cut{background:none !important;box-shadow:none !important}
