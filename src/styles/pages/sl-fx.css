@@ -233,3 +233,6 @@
 .slt-mw .q1513::before{background:repeating-conic-gradient(from 0deg,rgba(236,180,165,.12) 0deg 1deg,transparent 1deg 9deg) !important}
 .slt-mw .q1513{background:radial-gradient(ellipse 70% 55% at 50% 50%,#7A2E63,#3E1433 60%,#1C0816) !important}
 .sl .q1513 .q13{background:none !important}
+
+/* Tal 30.12: the five stars sit under the testimonials heading */
+.sl-rev-stars{display:flex;justify-content:center;gap:6px;margin:10px 0 26px}
