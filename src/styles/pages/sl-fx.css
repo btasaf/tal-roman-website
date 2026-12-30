@@ -587,3 +587,7 @@
 @keyframes slWhisper{0%,100%{transform:none}12%{transform:translateY(3px) scaleY(1.03)}22%{transform:translateY(1px) scaleY(1.01)}34%{transform:translateY(4px) scaleY(1.04)}46%{transform:none}62%{transform:translateY(2.5px) scaleY(1.025)}74%{transform:translateY(.5px)}}
 @media (max-width:900px){.slt-talk .op3-c .op3-frame img{object-position:50% 50%}}
 @media (prefers-reduced-motion:reduce){.sl-voice2 .lip{animation:none}}
+/* both lips move – the lower one parts down, the upper one lifts a little, a breath apart */
+@keyframes slWhisper{0%,100%{transform:none}12%{transform:translateY(5px) scaleY(1.045)}22%{transform:translateY(1.5px) scaleY(1.012)}34%{transform:translateY(6px) scaleY(1.055)}46%{transform:none}62%{transform:translateY(4px) scaleY(1.035)}74%{transform:translateY(1px)}}
+.sl-voice2 .lip-u{animation-name:slWhisperU;animation-delay:.08s}
+@keyframes slWhisperU{0%,100%{transform:none}12%{transform:translateY(-2.5px) scaleY(1.025)}22%{transform:translateY(-.8px)}34%{transform:translateY(-3px) scaleY(1.03)}46%{transform:none}62%{transform:translateY(-2px) scaleY(1.02)}74%{transform:translateY(-.4px)}}

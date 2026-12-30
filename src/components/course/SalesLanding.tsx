@@ -106,10 +106,13 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 <linearGradient id="slVg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD3C2" /><stop offset=".5" stopColor="#FF7A8E" /><stop offset="1" stopColor="#C2183C" /></linearGradient>
                 <radialGradient id="slLipG" cx="720" cy="762" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 762) scale(240 95) translate(-720 -762)"><stop offset=".55" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
                 <mask id="slLipM" maskUnits="userSpaceOnUse" x="0" y="0" width="1236" height="1420"><rect width="1236" height="1420" fill="url(#slLipG)" /></mask>
+                <radialGradient id="slLipU" cx="700" cy="640" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 640) scale(230 62) translate(-700 -640)"><stop offset=".5" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+                <mask id="slLipUM" maskUnits="userSpaceOnUse" x="0" y="0" width="1236" height="1420"><rect width="1236" height="1420" fill="url(#slLipU)" /></mask>
                 <radialGradient id="slVh"><stop offset="0" stopColor="#FF8DA0" stopOpacity=".75" /><stop offset="1" stopColor="#FF8DA0" stopOpacity="0" /></radialGradient>
               </defs>
               {/* the lower lip moves softly, as if whispering */}
               <g mask="url(#slLipM)"><image className="lip" href={c.photo} width="1236" height="1420" /></g>
+              <g mask="url(#slLipUM)"><image className="lip lip-u" href={c.photo} width="1236" height="1420" /></g>
               <circle className="haze" cx="572" cy="700" r="90" fill="url(#slVh)" />
               {[0, 1, 2, 3, 4, 5].map((k) => <path key={k} d={SILK(k)} stroke="url(#slVg)" style={{ '--k': k } as React.CSSProperties} />)}
               {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <circle key={'s' + k} className="sp" cx="572" cy="700" r={3 + (k % 3)} style={{ '--k': k, '--dx': `${-90 - ((k * 37) % 110)}px`, '--dy': `${170 + ((k * 53) % 160)}px` } as React.CSSProperties} />)}
