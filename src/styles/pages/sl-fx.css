@@ -880,3 +880,14 @@
 .slt-talk .op-t > span{background:linear-gradient(100deg,#B3122F 0%,#FF3D63 30%,#FFC1CB 50%,#FF3D63 70%,#B3122F 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 18px rgba(255,61,99,.45));animation:tkTitleShine 7s ease-in-out infinite}
 .slt-talk .op-t > span .op3-real{filter:none;animation:none;background:none !important;-webkit-text-fill-color:inherit}
+
+/* Tal 30.12: bigger heading; "שמדליקה" lights up like a flame – orgasm pink with a living glow (no underline) */
+.sl .tk-deepv h2{font-size:clamp(44px,5vw,76px) !important;line-height:1.1;letter-spacing:-.01em}
+.sl .tk-deepv h2 mark{position:relative;display:inline-block;background:linear-gradient(100deg,#B3122F 0%,#FF3D63 30%,#FFC1CB 50%,#FF3D63 70%,#B3122F 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding:0 .06em;
+  animation:tkTitleShine 6s ease-in-out infinite,tkFlame 3.2s ease-in-out infinite}
+@keyframes tkFlame{0%,100%{filter:drop-shadow(0 0 14px rgba(255,61,99,.55)) drop-shadow(0 0 2px rgba(255,193,203,.6))}
+  45%{filter:drop-shadow(0 0 28px rgba(255,61,99,.85)) drop-shadow(0 0 4px rgba(255,220,225,.9))}
+  60%{filter:drop-shadow(0 0 18px rgba(255,90,120,.65)) drop-shadow(0 0 2px rgba(255,193,203,.6))}}
+@media (max-width:860px){.sl .tk-deepv h2{font-size:40px !important}}
+@media (prefers-reduced-motion:reduce){.sl .tk-deepv h2 mark{animation:none;filter:drop-shadow(0 0 16px rgba(255,61,99,.6))}}

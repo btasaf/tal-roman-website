@@ -221,7 +221,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 <img src={c.deepPhoto} alt="טל רומן ובן זוגה" loading="lazy" />
               </figure>
               <div className="sl-deep-tx">
-                <h2>{c.deep.h}</h2>
+                <h2>{c.deep.h.replace(/\*/g, '')}</h2>
                 {c.deep.p.map((p) => <p key={p}>{marks(p)}</p>)}
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 </div>
               )}
             <header className="q-head q5-band-head">
-              <h2>{c.deep.h}</h2>
+              <h2>{c.deepVideo ? marks(c.deep.h) : c.deep.h.replace(/\*/g, '')}</h2>
               {c.deepVideo ? (
                 <div className="tk-dp">
                   {c.deep.p.map((p, i) => (
