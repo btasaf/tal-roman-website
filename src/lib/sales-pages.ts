@@ -113,7 +113,7 @@ export const SALES_PAGES: SalesPage[] = [
     deepPhoto: '/assets/img/mw-tal-asaf-cut.webp', // Tal & Asaf (hero-couple), background removed
 
     fitH: 'המטרה של הקורס היא להכניס לקשר שלכם:',
-    partsVideo: { src: '/assets/video/mw-parts.mp4?v=4', poster: '/assets/img/mw-parts-poster.webp?v=4' }, // Pexels 4473066 (free, slowed ×2) – soft behind the purple goal list
+    partsVideo: { src: '/assets/video/mw-parts.mp4?v=6', poster: '/assets/img/mw-parts-poster.webp?v=6' }, // Pexels 8907200 (free) – soft behind the purple goal list; 9374869 was option 1
     fit: [
       'יותר הבנה ממנו, בלי שתצטרכי לכוון אותו כל הזמן',
       'תחושה שאת רצויה, מובנת וחופשיה לבקש ממנו דברים',

@@ -484,3 +484,6 @@
 .sl-laptop .base::before{content:"";position:absolute;top:0;left:50%;width:22%;height:5px;translate:-50% 0;border-radius:0 0 8px 8px;background:rgba(90,50,60,.35)}
 .sl-dream{inset:-110px -50vw 0;height:auto}
 .sl-part:nth-child(2) .sl-laptop img{object-position:80% 35%}
+/* purple part ends with a soft curve straight into the chapters (no pale strip) */
+.slt-mw .sl-intro{padding-bottom:0}
+.slt-mw .q5-band{border-radius:0 0 50% 50% / 0 0 70px 70px}
