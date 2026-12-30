@@ -151,7 +151,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             <div className="tk-top">
               <div className="tk-say">
                 <h2 className="tk-h">{c.talkIntro.h}</h2>
-                <p className="tk-lead">{marks(c.talkIntro.lead)}</p>
+                <p className="tk-lead">{c.talkIntro.lead.split('\n').map((l, i) => <span key={i}>{marks(l)}</span>)}</p>
                 <p className="tk-pre">{c.talkIntro.pre}</p>
                 <ul className="tk-verbs">
                   {c.talkIntro.verbs.map(([ic, t], k) => (
