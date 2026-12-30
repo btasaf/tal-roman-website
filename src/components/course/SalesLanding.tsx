@@ -161,8 +161,12 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 <p className="tk-punch">{c.talkIntro.punch}</p>
               </div>
               <figure className="tk-ph">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/img/talk-intro-whisper.webp" alt="" loading="lazy" />
+                <span className="tk-ph-ring" aria-hidden="true" />
+                <span className="tk-ph-clip">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/img/talk-intro-whisper.webp" alt="" loading="lazy" />
+                </span>
+                {[0, 1, 2, 3, 4, 5, 6].map((k) => <i key={k} className="tk-ph-sp" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
               </figure>
             </div>
             <div className="tk-panel">

@@ -682,3 +682,24 @@
 @keyframes tkPh{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1%,-1%)}}
 @media (max-width:860px){.tk-ph{max-width:320px;margin:0 auto;order:-1}}
 @media (prefers-reduced-motion:reduce){.tk-ph img{animation:none}}
+
+/* Tal 30.12: a livelier frame – a soft living shape, a slowly turning red-gold glow ring, sparks drifting up */
+.tk-ph{overflow:visible;border-radius:0;box-shadow:none;isolation:isolate}
+.tk-ph::after{display:none}
+.tk-ph-clip,.tk-ph-ring{position:absolute;inset:0;border-radius:58% 42% 52% 48% / 46% 44% 56% 54%;animation:tkBlob 12s ease-in-out infinite}
+.tk-ph-clip{overflow:hidden;z-index:1;box-shadow:0 40px 80px -30px rgba(90,10,25,.6)}
+.tk-ph-clip img{width:100%;height:100%;object-fit:cover;object-position:45% 28%;animation:tkPh 18s ease-in-out infinite alternate}
+.tk-ph-clip::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(110,12,30,.35),transparent 45%),radial-gradient(60% 50% at 30% 20%,rgba(255,120,140,.18),transparent 70%);mix-blend-mode:soft-light}
+.tk-ph-ring{inset:-12px;z-index:0;background:conic-gradient(from var(--a,0deg),#C2304A,#F3B7A2,#7A1428,#FF8DA0,#C2304A);filter:blur(1px);
+  -webkit-mask:radial-gradient(closest-side,transparent 96%,#000 97%);opacity:.95;animation:tkBlob 12s ease-in-out infinite,tkSpin 10s linear infinite;box-shadow:0 0 40px rgba(226,80,105,.45)}
+.tk-ph-ring{-webkit-mask:none;mask:none;padding:3px;background-clip:border-box}
+.tk-ph-ring::after{content:"";position:absolute;inset:3px;border-radius:inherit;background:#F6EEEF}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes tkSpin{to{--a:360deg}}
+@keyframes tkBlob{0%,100%{border-radius:58% 42% 52% 48% / 46% 44% 56% 54%}33%{border-radius:46% 54% 44% 56% / 54% 48% 52% 46%}66%{border-radius:52% 48% 58% 42% / 44% 56% 46% 54%}}
+.tk-ph-sp{position:absolute;z-index:2;left:calc(12% + var(--k) * 12%);bottom:8%;width:6px;height:6px;border-radius:50%;background:#FFD9DE;box-shadow:0 0 12px 3px rgba(255,120,140,.8);opacity:0;
+  animation:tkSp 6s ease-in infinite;animation-delay:calc(var(--k) * -.9s)}
+@keyframes tkSp{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.9}100%{transform:translateY(-320px) translateX(calc((var(--k) - 3) * 14px)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tk-ph-clip,.tk-ph-ring,.tk-ph-sp,.tk-ph-clip img{animation:none}}
+.tk-ph-ring{inset:-16px}.tk-ph-ring::after{inset:6px}
+.tk-ph{margin:30px 20px 0}
