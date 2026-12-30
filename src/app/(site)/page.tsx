@@ -337,7 +337,7 @@ export default function HomePage() {
                 </span>
               </Link>
               <Link className="tab" href="/courses/what-man-wants" role="tab">
-                <h3>מה גברים רוצים במיטה?</h3>
+                <h3>מה גברים באמת רוצים במיטה?</h3>
                 <p>לנשים שרוצות לסחוף אותו, להעצים את התשוקה ביחד ולגרום לו להיפתח אליהן יותר</p>
                 <span className="go">
                   {"לעמוד הקורס "}
@@ -385,7 +385,7 @@ export default function HomePage() {
                     <div className="slide">
                       <img data-fx="0.5" data-fy="0.4" src="/assets/img/course-mw-banner.webp" alt="" loading="lazy" />
                       <div className="cap">
-                        <h4>מה גברים רוצים במיטה?</h4>
+                        <h4>מה גברים באמת רוצים במיטה?</h4>
                         <span className="pl">
                           <svg viewBox="0 0 24 24" fill="#FAF5EF">
                             <path d="M6 4l14 8-14 8z" />

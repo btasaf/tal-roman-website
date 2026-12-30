@@ -138,7 +138,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
                   </span>
                   <h3>
                     <span>לקורס:</span>
-                    {" מה גברים רוצים במיטה"}
+                    {" מה גברים באמת רוצים במיטה"}
                   </h3>
                 </div>
                 <ul className="ty-list">
