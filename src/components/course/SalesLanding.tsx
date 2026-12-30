@@ -26,6 +26,12 @@ const WIRE = 'M' + Array.from({ length: 121 }, (_, i) => {
   return `${(-20 + t * 1480).toFixed(1)} ${(wireY(t) + Math.sin(seg * Math.PI) * 10 - 2).toFixed(1)}`
 }).join(' L')
 
+// a soft, silky ripple: an arc from her lips towards his ear, gently undulating
+const SILK = (k: number) => 'M' + Array.from({ length: 41 }, (_, i) => {
+  const a = ((68 + i * 2.3) * Math.PI) / 180, r = 60 + Math.sin(i * 0.16 + k * 1.1) * 1.3
+  return `${(572 + Math.cos(a) * r).toFixed(1)} ${(700 + Math.sin(a) * r).toFixed(1)}`
+}).join(' L')
+
 const T = {
   f: { about: 'מי אני ולמה שתקשיבי לי?', review: 'ההמלצות של המשתתפות בקורס', start: 'בואי נתחיל', guard: '100% אחריות ל-14 ימים' },
   pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
@@ -96,8 +102,13 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           {c.theme === 'talk' && (
             // Tal 30.12: her voice – soft glowing ripples leaving the lips and flowing into his ear (drawn on the photo itself)
             <svg className="sl-voice2" viewBox="0 0 1236 1420" preserveAspectRatio="xMidYMid slice">
-              <circle className="dot" cx="572" cy="700" r="16" />
-              {[0, 1, 2, 3, 4].map((k) => <path key={k} d="M595.5 756.4A60 60 0 0 1 518.6 720.5" style={{ '--k': k } as React.CSSProperties} />)}
+              <defs>
+                <linearGradient id="slVg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD3C2" /><stop offset=".5" stopColor="#FF7A8E" /><stop offset="1" stopColor="#C2183C" /></linearGradient>
+                <radialGradient id="slVh"><stop offset="0" stopColor="#FF8DA0" stopOpacity=".75" /><stop offset="1" stopColor="#FF8DA0" stopOpacity="0" /></radialGradient>
+              </defs>
+              <circle className="haze" cx="572" cy="700" r="90" fill="url(#slVh)" />
+              {[0, 1, 2, 3, 4, 5].map((k) => <path key={k} d={SILK(k)} stroke="url(#slVg)" style={{ '--k': k } as React.CSSProperties} />)}
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <circle key={'s' + k} className="sp" cx="572" cy="700" r={3 + (k % 3)} style={{ '--k': k, '--dx': `${-90 - ((k * 37) % 110)}px`, '--dy': `${170 + ((k * 53) % 160)}px` } as React.CSSProperties} />)}
             </svg>
           )}
         </div>

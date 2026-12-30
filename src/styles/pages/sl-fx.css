@@ -569,3 +569,15 @@
 @keyframes slDot{from{opacity:.35;transform:scale(.8)}to{opacity:.9;transform:scale(1.4)}}
 @media (prefers-reduced-motion:reduce){.sl-voice2,.sl-voice2 path,.sl-voice2 .dot{animation:none}.sl-voice2 path{opacity:.5}}
 .sl-voice2 path{stroke-width:3.5px;animation-duration:3.6s;animation-delay:calc(var(--k) * .72s)}
+
+/* TALK ME INTO IT round 3: more sensual – silky undulating ripples, warm rose-to-red glow, slow breathing, sparks drifting into his ear */
+.sl-voice2 path{stroke-width:calc(4px - var(--k) * .4px);stroke-linecap:round;
+  filter:drop-shadow(0 0 5px rgba(255,120,140,.85)) drop-shadow(0 0 18px rgba(200,20,60,.55)) blur(.3px);
+  animation:slSilk 6.6s cubic-bezier(.25,.5,.25,1) infinite;animation-delay:calc(var(--k) * 1.1s)}
+@keyframes slSilk{0%{transform:scale(.7) rotate(-4deg);opacity:0}18%{opacity:.85}55%{opacity:.5}100%{transform:scale(5.2) rotate(5deg);opacity:0}}
+.sl-voice2 .haze{transform-box:view-box;transform-origin:572px 700px;mix-blend-mode:screen;animation:slHaze 3.3s ease-in-out infinite alternate}
+@keyframes slHaze{from{opacity:.25;transform:scale(.75)}to{opacity:.7;transform:scale(1.25)}}
+.sl-voice2 .sp{fill:#FFE1D6;filter:drop-shadow(0 0 6px #FF7F95);transform-box:view-box;transform-origin:572px 700px;opacity:0;
+  animation:slSpark 5.2s ease-in-out infinite;animation-delay:calc(var(--k) * .65s)}
+@keyframes slSpark{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.95}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sl-voice2 .haze,.sl-voice2 .sp{animation:none}}
