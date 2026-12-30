@@ -171,6 +171,11 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </header>
             )}
             <div className="q5-gain">
+              {c.dreamVideo && (
+                <div className="sl-dream" aria-hidden="true">
+                  <video src={c.dreamVideo.src} poster={c.dreamVideo.poster} autoPlay muted loop playsInline preload="metadata" />
+                </div>
+              )}
               <h3>{c.fitH}</h3>
               <ul className="sl-fit">{c.fit.map((g) => <li key={g}>{g}</li>)}</ul>
               {c.moments && (
