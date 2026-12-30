@@ -277,12 +277,18 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         </svg>
         <div className="q9-in">
           <h2 id="sl-taste-h">{c.tasteH}</h2>
+          {c.tasteVideo ? (
+            <div className="q9-frame sl-taste-v">
+              <video src={c.tasteVideo.src} poster={c.tasteVideo.poster} controls playsInline preload="none" />
+            </div>
+          ) : (
           <div className="q9-frame sl-wait-v">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={c.photo} alt="" loading="lazy" />
             <span className="sl-play" aria-hidden="true" />
             <p>כאן ייכנס סרטון טעימה מתוך הקורס</p>
           </div>
+          )}
           <div className="q9-cta">{buy(c.tasteCta)}</div>
         </div>
       </section>

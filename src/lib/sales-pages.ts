@@ -27,6 +27,7 @@ export type SalesPage = {
   // Tal 30.12: the richer chapters opening from the men's page (heading, stars, lead, chips, handwritten line)
   // Tal 30.12: designed chapter covers on the laptop screens (sharp photos instead of low-quality course clips)
   partCovers?: string[]
+  tasteVideo?: { src: string; poster: string }
   learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string }[]
   // Tal 30.12: when a course is two long parts – which topics live in each part
@@ -113,6 +114,8 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'העולם הפיזי', len: 'כשעה וחצי', topics: [3, 4, 5] },
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
+    // Tal 30.12: 2 minutes from the practical demo (part 2, from 29:00), cleaned up and sharpened from the 360p original
+    tasteVideo: { src: '/assets/video/mw-taste.mp4', poster: '/assets/img/mw-taste-poster.webp' },
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
     deep: {
       h: 'להכיר אותו הרבה מעבר למיניות',

@@ -532,3 +532,5 @@
 .sl-cover .t{font:800 clamp(26px,2.6vw,40px)/1.05 var(--font-display,inherit);color:#FFE6BD;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 30px rgba(230,140,180,.35)}
 @media (max-width:860px){.sl-cover{gap:7px}.sl-cover .play{width:46px}.sl-cover .play::after{border-width:9px 0 9px 15px}.sl-cover .len{display:none}}
 .slt-mw .sl-learn .sl-part > h3{color:#FFE3B5;font-size:clamp(28px,2.4vw,36px);text-shadow:0 0 22px rgba(230,140,180,.35);margin:6px 0 4px}
+.sl-taste-v{aspect-ratio:16/9;overflow:hidden;background:#1d0719}
+.sl-taste-v video{width:100%;height:100%;object-fit:cover;display:block}
