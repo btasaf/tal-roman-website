@@ -3,6 +3,8 @@ import WwOrderForm from '@/components/course/WwOrderForm'
 import type { SalesPage } from '@/lib/sales-pages'
 import '@/styles/pages/ww-hero.css'
 import '@/styles/pages/ww-q-preview.css'
+import '@/styles/pages/sl-themes.css'
+import '@/styles/pages/sl-fx.css'
 
 // Tal 27.12: one sales page for each of the other courses, built from the "מה נשים באמת רוצות במיטה" page
 // (same sections and look), with each course's own copy, photo, price and grammar (her / both of you).
@@ -33,7 +35,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
   const t = T[c.who]
   const buy = (label: string) => <Btn href="#" variant="copper" arrow={false}>{label}</Btn>
   return (
-    <div className={`sl sl-${c.slug}`}>
+    <div className={`sl sl-${c.slug} slt-${c.theme}`}>
       {/* ── opening ── */}
       <section className="op op3 op3-c">
         <div className="op3-embers" aria-hidden="true">
@@ -92,6 +94,15 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             <div className="q5-gain">
               <h3>{c.fitH}</h3>
               <ul className="sl-fit">{c.fit.map((g) => <li key={g}>{g}</li>)}</ul>
+              {c.moments && (
+                <div className="q5-moments" aria-hidden="true">
+                  {/* eslint-disable @next/next/no-img-element */}
+                  <figure className="m1"><img src={c.moments.img1} alt="" loading="lazy" /></figure>
+                  <figure className="m2"><video src={c.moments.video} poster={c.moments.poster} autoPlay muted loop playsInline preload="none" /></figure>
+                  <figure className="m3"><img src={c.moments.img2} alt="" loading="lazy" /></figure>
+                  {/* eslint-enable @next/next/no-img-element */}
+                </div>
+              )}
               <div className="q5-buy">{buy(c.cta)}</div>
             </div>
           </div>

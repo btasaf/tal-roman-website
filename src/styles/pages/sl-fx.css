@@ -1,0 +1,11 @@
+/* Tal 30.12: each course page moves a little differently from "מה נשים באמת רוצות". */
+
+/* מה גברים רוצים – everything arrives in a soft, slow fade (a veil lifting) instead of sliding in */
+@keyframes slVeil{from{opacity:0;filter:blur(10px);scale:.97}to{opacity:1;filter:none;scale:1}}
+@supports (animation-timeline:view()){
+  .slt-mw .q6-ch .q6-txt,.slt-mw .sl-fit li,.slt-mw .q12-shots figure,.slt-mw .q5-moments figure{animation:slVeil linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+/* the opening photo breathes in rose-gold light */
+@keyframes slRose{0%,100%{opacity:.25}50%{opacity:.6}}
+.slt-mw .op3::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 60% at 28% 45%,rgba(232,170,150,.45),transparent 70%);mix-blend-mode:soft-light;animation:slRose 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.slt-mw .op3::after{animation:none}.slt-mw *{animation-timeline:auto}}
