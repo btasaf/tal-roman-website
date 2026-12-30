@@ -581,3 +581,9 @@
   animation:slSpark 5.2s ease-in-out infinite;animation-delay:calc(var(--k) * .65s)}
 @keyframes slSpark{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.95}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sl-voice2 .haze,.sl-voice2 .sp{animation:none}}
+
+/* TALK ME INTO IT: the lips whisper – the lower lip parts softly in a slow, uneven rhythm */
+.sl-voice2 .lip{transform-box:view-box;transform-origin:720px 692px;animation:slWhisper 4.8s ease-in-out infinite}
+@keyframes slWhisper{0%,100%{transform:none}12%{transform:translateY(3px) scaleY(1.03)}22%{transform:translateY(1px) scaleY(1.01)}34%{transform:translateY(4px) scaleY(1.04)}46%{transform:none}62%{transform:translateY(2.5px) scaleY(1.025)}74%{transform:translateY(.5px)}}
+@media (max-width:900px){.slt-talk .op3-c .op3-frame img{object-position:50% 50%}}
+@media (prefers-reduced-motion:reduce){.sl-voice2 .lip{animation:none}}
