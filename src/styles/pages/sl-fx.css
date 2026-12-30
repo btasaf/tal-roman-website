@@ -539,3 +539,5 @@
 .sl-part header .sl-part-len{margin-inline-start:auto}
 .slt-mw .sl-learn .sl-part header .sl-part-t{margin:0;color:#FFE3B5;font-size:clamp(26px,2.2vw,34px);line-height:1.1;text-shadow:0 0 22px rgba(230,140,180,.35)}
 .sl-learn .sl-part > header{margin-bottom:34px}
+/* Tal 30.12: the chapters button as wide as the others */
+.sl .q6-cta a,.sl .q6-cta button{min-width:min(320px,86vw);justify-content:center}
