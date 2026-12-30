@@ -201,7 +201,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         {c.parts ? (
           <div className="sl-parts">
             {c.parts.map((pt, k) => (
-              <article key={pt.t} className="sl-part" style={{ '--k': k } as React.CSSProperties}>
+              <article key={k} className="sl-part" style={{ '--k': k } as React.CSSProperties}>
                 {c.moments && (
                   <div className="sl-laptop" aria-hidden="true">
                     <div className="scr">
@@ -217,7 +217,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                   <span className="sl-part-n">פרק {k + 1}</span>
                   <span className="sl-part-len">⏱ {pt.len}</span>
                 </header>
-                <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>
+                {pt.t && <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>}
                 <ul>
                   {pt.topics.map((i) => (
                     <li key={i}>
