@@ -41,18 +41,17 @@ function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: st
         {photo && <img src={photo} alt="" loading="lazy" />}
         <ul className="sl-xp-bub">{f.bubbles.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
       </figure>
-      <div className="sl-xp-txt">
+      {/* Tal 30.12: this is a story – it unfolds line by line, no boxes */}
+      <div className="sl-xp-txt sl-story">
         <h2 className="sl-intro-h">{f.h}</h2>
-        <ul className="sl-xp-list">{f.bubbles.map((x) => <li key={x}>{x}</li>)}</ul>
-        <p className="sl-flow-card">{f.card.map((l, i) => <span key={i}>{l}</span>)}</p>
-        <p className="sl-flow-big">{f.big.map((l, i) => <span key={i}>{l}</span>)}</p>
-        <div className="sl-flow-c">
-          <h3>{f.h2}</h3>
-          <p>{f.lead.map((l, i) => <span key={i}>{l}</span>)}</p>
-          <p className="two-lead">{f.two.lead}</p>
-          <ul className="two">{f.two.items.map((x) => <li key={x}>{x}</li>)}</ul>
-          <p className="end">{f.end}</p>
-        </div>
+        {f.bubbles.map((x) => <p key={x} className="beat beat-voice">{x}</p>)}
+        <p className="beat">{f.card.join(' ')}</p>
+        <p className="beat beat-turn">{f.big.map((l, i) => <span key={i}>{l}</span>)}</p>
+        <h3 className="beat beat-title">{f.h2}</h3>
+        <p className="beat">{f.lead.join(' ')}</p>
+        <p className="beat">{f.two.lead}</p>
+        {f.two.items.map((x) => <p key={x} className="beat beat-gift">{x}</p>)}
+        <p className="beat beat-end">{f.end}</p>
       </div>
     </div>
   )

@@ -118,3 +118,31 @@
 .sl-xp .sl-flow-c .two li{padding:0 30px 0 0;border:none;background:none;position:relative;color:#5E1E4A;font-weight:700}
 .sl-xp .sl-flow-c .two li::before{content:"✦";position:absolute;right:0;top:0;color:#D9A08E}
 .sl-xp .sl-flow-c .end{margin-top:16px;padding-top:14px;border-top:1px solid rgba(200,140,160,.35);color:#6B1F57;font-weight:700}
+
+/* Tal 30.12 round 3: "זה סיפור, זה רגשי" – the words unfold like a story, one beat at a time */
+.sl-story{max-width:560px;padding-block:clamp(20px,6vh,80px) clamp(20px,10vh,120px)}
+.sl-story .sl-intro-h{margin-bottom:clamp(20px,2vw,30px)}
+.sl-story .beat{margin:0 0 clamp(18px,1.8vw,26px);font-size:clamp(18px,1.4vw,21px);line-height:1.85;color:#3A2A35}
+.sl-story .beat-voice{margin-bottom:10px;font:400 clamp(26px,2.3vw,34px)/1.35 var(--hand);color:#8A3A6E}
+.sl-story .beat-voice:last-of-type{margin-bottom:clamp(26px,2.6vw,38px)}
+.sl-story .beat-turn{margin-block:clamp(30px,3vw,46px);font:700 clamp(23px,2vw,30px)/1.45 var(--display);color:#6B1F57;text-shadow:0 0 30px rgba(240,170,170,.45)}
+.sl-story .beat-turn span{display:block}
+.sl-story .beat-title{margin:clamp(34px,3.4vw,54px) 0 14px;font:700 clamp(26px,2.4vw,36px)/1.25 var(--display);
+  background:linear-gradient(100deg,#6B1F57 0%,#B05A86 45%,#6B1F57 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slTitleShine 7s ease-in-out infinite}
+@keyframes slTitleShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sl-story .beat-gift{margin-bottom:8px;font-weight:700;color:#5E1E4A;font-size:clamp(19px,1.5vw,23px)}
+.sl-story .beat-gift::before{content:"✦ ";color:#D9A08E}
+.sl-story .beat-end{margin-top:clamp(22px,2.2vw,32px);font:700 clamp(21px,1.8vw,27px)/1.5 var(--display);color:#6B1F57}
+@keyframes slBeat{from{opacity:0;translate:0 22px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:none}}
+@supports (animation-timeline:view()){.sl-story .beat{animation:slBeat linear both;animation-timeline:view();animation-range:entry 5% cover 28%}}
+/* on the computer the three voices live on the photo as bubbles, so the story begins with what comes after */
+@media (min-width:861px){.sl-xp{align-items:start}.sl-xp-ph{top:max(110px,calc(50vh - 300px))}}
+@media (max-width:860px){.sl-xp-bub{display:none}.sl-story{padding-block:0 20px}}
+@media (prefers-reduced-motion:reduce){.sl-story .beat,.sl-story .beat-title{animation:none}}
+
+/* Tal 30.12: her three opening lines are part of the story text on every screen – clear and readable */
+.sl-story .beat-voice{margin:0 0 12px;padding-right:18px;border-right:2px solid #E2B3B8;font:600 clamp(19px,1.55vw,23px)/1.55 var(--display);color:#8A3A6E}
+.sl-story .beat-voice:last-of-type{margin-bottom:clamp(26px,2.6vw,38px)}
+.sl-story .beat-title{font-size:clamp(24px,2.1vw,32px);text-wrap:balance}
+.sl-story .beat-turn,.sl-story .beat-end{text-wrap:balance}
+.sl-story .beat-voice+.beat:not(.beat-voice){margin-top:clamp(24px,2.4vw,34px)}
