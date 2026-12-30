@@ -703,3 +703,16 @@
 @media (prefers-reduced-motion:reduce){.tk-ph-clip,.tk-ph-ring,.tk-ph-sp,.tk-ph-clip img{animation:none}}
 .tk-ph-ring{inset:-16px}.tk-ph-ring::after{inset:6px}
 .tk-ph{margin:30px 20px 0}
+
+/* Tal 30.12 round 2: the photo as a speech bubble (fits a course about talking) – same red-gold turning glow */
+.tk-ph{aspect-ratio:4/4.6}
+.tk-ph-clip,.tk-ph-ring{animation:none;border-radius:44px 44px 6px 44px}
+.tk-ph-ring{inset:-14px;border-radius:56px 56px 12px 56px;animation:tkSpin 10s linear infinite}
+.tk-ph-ring::after{inset:6px;border-radius:50px 50px 8px 50px}
+.tk-ph::before{content:"";position:absolute;z-index:0;right:-14px;bottom:-46px;width:60px;height:46px;
+  background:conic-gradient(from 200deg,#C2304A,#F3B7A2,#FF8DA0);clip-path:polygon(0 0,100% 0,100% 100%);filter:drop-shadow(0 0 12px rgba(226,80,105,.5))}
+.tk-ph-clip{animation:tkFloat 6s ease-in-out infinite}
+.tk-ph-ring{animation:tkSpin 10s linear infinite,tkFloat 6s ease-in-out infinite}
+.tk-ph::before{animation:tkFloat 6s ease-in-out infinite}
+@keyframes tkFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){.tk-ph-clip,.tk-ph-ring,.tk-ph::before{animation:none}}
