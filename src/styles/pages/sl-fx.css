@@ -183,3 +183,12 @@
 @media (prefers-reduced-motion:reduce){.sl-story2>*{animation:none}}
 .sl-story2{margin-top:clamp(40px,4vw,70px);margin-bottom:clamp(90px,9vw,150px);padding-inline:20px}
 @media (max-width:860px){.sl-xp .sl-xp-ph{order:-1}.sl-story2{margin-top:40px;margin-bottom:110px}.sl-story2 ul{flex-direction:column;align-items:stretch}}
+
+/* Tal 30.12: the course part sits in the same column, beside the photo */
+.sl-story .sl-story2{margin:44px 0 0;padding:0;text-align:right;max-width:none}
+.sl-story .sl-story2 h3{font-size:clamp(24px,2vw,30px)}
+.sl-story .sl-story2 ul{justify-content:flex-start;flex-direction:column;align-items:flex-start;margin:6px 0 22px}
+.sl-story .sl-story2 .end{font-size:clamp(18px,1.4vw,21px)}
+.sl-intro .sl-xp{align-items:start !important}
+@media (min-width:861px){.sl-intro .sl-xp .sl-xp-ph{position:sticky;top:max(110px,calc(50vh - 300px))}}
+.sl-intro{padding-bottom:clamp(90px,9vw,150px)}

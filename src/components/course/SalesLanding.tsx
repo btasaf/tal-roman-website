@@ -47,18 +47,17 @@ function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: st
           <p className="beat">{f.bubbles.map((x, i) => <span key={x}>{i > 0 && <br />}{x}</span>)}</p>
           <p className="beat">{f.card[0]}<br />{f.card[1]}</p>
           <p className="beat beat-turn">{f.big[0]}<br />✨ {f.big[1]}</p>
+          <div className="sl-story2">
+            <h3>{f.h2}</h3>
+            <p>{f.lead[0]}<br />{f.lead[1]}</p>
+            <p>{f.two.lead}</p>
+            <ul>
+              <li><span aria-hidden="true">🔥</span>{f.two.items[0]}</li>
+              <li><span aria-hidden="true">💞</span>{f.two.items[1]}</li>
+            </ul>
+            <p className="end">{f.end}</p>
+          </div>
         </div>
-      </div>
-      {/* part 2 – what the course opens, centred under it */}
-      <div className="sl-story2">
-        <h3>{f.h2}</h3>
-        <p>{f.lead[0]}<br />{f.lead[1]}</p>
-        <p>{f.two.lead}</p>
-        <ul>
-          <li><span aria-hidden="true">🔥</span>{f.two.items[0]}</li>
-          <li><span aria-hidden="true">💞</span>{f.two.items[1]}</li>
-        </ul>
-        <p className="end">{f.end}</p>
       </div>
     </>
   )
