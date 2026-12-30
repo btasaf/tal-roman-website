@@ -65,7 +65,17 @@
   border:1px solid rgba(200,140,160,.35);border-right:4px solid #C98AA0;box-shadow:0 18px 40px -26px rgba(110,30,80,.45);font-size:clamp(16.5px,1.25vw,19px);line-height:1.75;color:#3A2A35}
 .sl-flow-big{margin:28px 0 10px;font:700 clamp(24px,2.3vw,34px)/1.3 var(--display);color:#6B1F57;text-wrap:balance}
 .sl-flow-big::before{content:"✦ ";color:#D9A08E}
-.sl-flow-c{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35;margin:0}
+.sl-xp .sl-intro-h span{display:block}
+.sl-xp .sl-intro-h span+span{font-size:.72em;margin-top:8px;color:#9A3F74}
+/* the closing words: a designed plum card with a rose-gold frame, the key promises glowing */
+.sl-flow-c{position:relative;margin-top:16px;padding:clamp(24px,2.4vw,34px) clamp(24px,2.6vw,38px);border-radius:28px;
+  background:radial-gradient(120% 140% at 100% 0,#7A2A63 0%,#4A1640 55%,#2E0C28 100%);color:#FBEFF3;
+  box-shadow:0 0 0 1px rgba(240,190,175,.55),0 0 0 8px rgba(240,190,175,.08),0 30px 60px -30px rgba(60,10,45,.8);overflow:hidden}
+.sl-flow-c::before{content:"";position:absolute;inset:-40% -20% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(245,180,165,.35),transparent);pointer-events:none}
+.sl-flow-c p{position:relative;margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.85}
+.sl-flow-c b{font-weight:700;color:#FFD9C9;background:linear-gradient(transparent 62%,rgba(232,150,140,.38) 62%);padding:0 2px}
+@keyframes slGlowIn{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){.sl-flow-c{animation:slGlowIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
 @media (max-width:860px){
   .sl-xp{grid-template-columns:1fr;padding:0 18px 140px;gap:22px}
   .sl-xp-ph{position:relative;top:auto;order:1;aspect-ratio:1/1.05;margin:0 -18px}

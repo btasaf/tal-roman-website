@@ -46,11 +46,15 @@ function IntroFlow({ h, p, photo }: { h: string; p: string[]; photo?: string }) 
         <ul className="sl-xp-bub">{chips.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
       </figure>
       <div className="sl-xp-txt">
-        <h2 className="sl-intro-h">{h}</h2>
+        <h2 className="sl-intro-h">{h.split('\n').map((l, i) => <span key={i}>{l}</span>)}</h2>
         <p className="sl-flow-a">{rest1}</p>
         {p[1] && <p className="sl-flow-card">{p[1]}</p>}
         {big && <p className="sl-flow-big">{big}</p>}
-        {rest3 && <p className="sl-flow-c">{rest3}</p>}
+        {rest3 && (
+          <div className="sl-flow-c">
+            <p>{rest3.split(/(\*[^*]+\*)/).map((s, i) => (s.startsWith('*') ? <b key={i}>{s.slice(1, -1)}</b> : s))}</p>
+          </div>
+        )}
       </div>
     </div>
   )
