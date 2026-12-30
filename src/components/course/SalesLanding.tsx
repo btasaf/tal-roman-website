@@ -44,6 +44,7 @@ const EQ_ICONS: Record<string, React.ReactNode> = {
   two: <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M3 20c0-3 2.2-5 5-5s5 2 5 5 M11 20c0-3 2.2-5 5-5s5 2 5 5" />,
   fire: <path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z" />,
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+  spark: <path d="M12 2c.7 5.3 3.3 8.3 10 10-6.7 1.7-9.3 4.7-10 10-.7-5.3-3.3-8.3-10-10 6.7-1.7 9.3-4.7 10-10Z" />,
 }
 const marks = (s: string) => s.split(/(\*[^*]+\*)/).map((x, i) => (x.startsWith('*') ? <mark key={i}>{x.slice(1, -1)}</mark> : x))
 
@@ -145,7 +146,44 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
 
       {/* ── the opening words, next to Tal ── */}
       <section className="q5 sl-intro">
-        {c.introStyle === 'flow' && c.flow ? (
+        {c.talkIntro ? (
+          <div className="tk-in">
+            <div className="tk-top">
+              <div className="tk-say">
+                <h2 className="tk-h">{c.talkIntro.h}</h2>
+                <p className="tk-lead">{marks(c.talkIntro.lead)}</p>
+                <p className="tk-pre">{c.talkIntro.pre}</p>
+                <ul className="tk-verbs">
+                  {c.talkIntro.verbs.map(([ic, t], k) => (
+                    <li key={t} style={{ '--k': k } as React.CSSProperties}><svg viewBox="0 0 24 24" aria-hidden="true">{EQ_ICONS[ic]}</svg>{t}</li>
+                  ))}
+                </ul>
+                <p className="tk-punch">{c.talkIntro.punch}</p>
+              </div>
+              <div className="q5-tal">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/img/tal-green-cut.webp" alt="טל רומן" loading="lazy" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="q5-tal-arm" src="/assets/img/tal-green-arm2.webp" alt="" aria-hidden="true" loading="lazy" />
+              </div>
+            </div>
+            <div className="tk-panel">
+              <h3>{c.talkIntro.h2}</h3>
+              <div className="tk-types">
+                <div className="tk-type"><i aria-hidden="true">{c.talkIntro.types[0][0]}</i><b>{c.talkIntro.types[0][1]}</b></div>
+                <span className="tk-same">{c.talkIntro.same}</span>
+                <div className="tk-type"><i aria-hidden="true">{c.talkIntro.types[1][0]}</i><b>{c.talkIntro.types[1][1]}</b></div>
+              </div>
+              <p className="tk-p">{marks(c.talkIntro.p)}</p>
+              <span className="tk-line" aria-hidden="true" />
+              <p className="tk-use">{c.talkIntro.useLead}</p>
+              <ul className="tk-uses">
+                {c.talkIntro.uses.map(([ic, t]) => <li key={t}><i aria-hidden="true">{ic}</i>{t}</li>)}
+              </ul>
+              <p className="tk-big">{c.talkIntro.big}</p>
+            </div>
+          </div>
+        ) : c.introStyle === 'flow' && c.flow ? (
           <IntroFlow f={c.flow!} photo={c.introPhoto} />
         ) : (
           <div className="q5-talk">

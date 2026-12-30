@@ -20,6 +20,8 @@ export type SalesPage = {
   // Tal 30.12: her own wording for the opening section, laid out as an experience
   flow?: { h: string[]; lines: string[]; card: string[]; tease: string; h2: string[]; sub: string[]; lead: string[]; eq: [string, string][]; outro: string; big: string }
   introPhoto?: string // photo for the 'flow' opening
+  // Tal 30.12: TALK ME INTO IT – her opening words split into clear, highlighted parts (wording unchanged)
+  talkIntro?: { h: string; lead: string; pre: string; verbs: [string, string][]; punch: string; h2: string; types: [string, string][]; same: string; p: string; useLead: string; uses: [string, string][]; big: string }
   introStyle?: 'flow' // the opening words broken into a lively flow instead of one block
   intro: { h: string; p: string[] }
   reviewsH: string
@@ -240,6 +242,20 @@ export const SALES_PAGES: SalesPage[] = [
         'צופן השיח האינטימי מתאים גם לשקטים ומופנמים וגם לכריזמטיים ופטפטנים ללא הבדל. הוא עוזר לשני הסוגים לתקשר רצונות ותשוקות בלי להישמע כמו במשחק תפקידים מאולץ, בדרך שתגרום לכם לאהוב וליהנות מדיבור קצת יותר מלוכלך, בסגנון ובמינון שמתאימים לכם.',
         'אנחנו עומדים ללמוד איך להשתמש במילים כחלק מהחיזור, מהמגע וההנאה המשותפת – בזוגיות חדשה וגם ותיקה.',
       ],
+    },
+    talkIntro: {
+      h: 'למילים יש כוח עצום!',
+      lead: 'הן משפיעות על *המוח, הגוף והלב*, וכשיודעים איך לעבוד איתן נכון – *כל העולם קטן עליכם*.',
+      pre: 'מילים שנאמרות בסיטואציה, בטון או בגישה מסוימת יכולות',
+      verbs: [['fire', 'להצית את החשק,'], ['two', 'לעורר קרבה,'], ['heart', 'לרגש'], ['spark', 'ולסחרר,']],
+      punch: 'וזה בדיוק מה שנלמד לעשות כאן.',
+      h2: 'צופן השיח האינטימי מתאים',
+      types: [['🤫', 'גם לשקטים ומופנמים'], ['💬', 'וגם לכריזמטיים ופטפטנים']],
+      same: 'ללא הבדל.',
+      p: 'הוא עוזר לשני הסוגים לתקשר רצונות ותשוקות בלי להישמע כמו במשחק תפקידים מאולץ, בדרך שתגרום לכם *לאהוב וליהנות מדיבור קצת יותר מלוכלך*, בסגנון ובמינון שמתאימים לכם.',
+      useLead: 'אנחנו עומדים ללמוד איך להשתמש במילים',
+      uses: [['🌹', 'כחלק מהחיזור,'], ['✋', 'מהמגע'], ['🔥', 'וההנאה המשותפת']],
+      big: '– בזוגיות חדשה וגם ותיקה.',
     },
     reviewsH: 'מה מספרים המשתתפים?',
     learnH: 'בקורס תלמדו:',
