@@ -31,30 +31,28 @@ const T = {
   pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
 }
 
-// Tal 30.12: the opening words as an experience – a big photo of a couple, her thoughts popping up over it
-// one by one, and the rest of her words beside it (her exact words, only laid out differently).
-function IntroFlow({ h, p, photo }: { h: string; p: string[]; photo?: string }) {
-  const cut = (s: string) => { const i = s.indexOf('. '); return i < 0 ? [s, ''] : [s.slice(0, i + 1), s.slice(i + 2)] }
-  const [first, rest1] = cut(p[0])
-  const chips = first.split(/,\s*/).map((x, i, a) => (i < a.length - 1 ? x + ',' : x))
-  const [big, rest3] = cut(p[2] ?? '')
+// Tal 30.12: the opening words as an experience – a big photo of a couple with her thoughts popping up over it
+// as bubbles, and her words beside it. All wording is Tal's (sent in chat 30.12).
+function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: string }) {
   return (
     <div className="sl-xp">
       <figure className="sl-xp-ph">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {photo && <img src={photo} alt="" loading="lazy" />}
-        <ul className="sl-xp-bub">{chips.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
+        <ul className="sl-xp-bub">{f.bubbles.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
       </figure>
       <div className="sl-xp-txt">
-        <h2 className="sl-intro-h">{h.split('\n').map((l, i) => <span key={i}>{l}</span>)}</h2>
-        <p className="sl-flow-a">{rest1}</p>
-        {p[1] && <p className="sl-flow-card">{p[1]}</p>}
-        {big && <p className="sl-flow-big">{big}</p>}
-        {rest3 && (
-          <div className="sl-flow-c">
-            <p>{rest3.split(/(\*[^*]+\*)/).map((s, i) => (s.startsWith('*') ? <b key={i}>{s.slice(1, -1)}</b> : s))}</p>
-          </div>
-        )}
+        <h2 className="sl-intro-h">{f.h}</h2>
+        <ul className="sl-xp-list">{f.bubbles.map((x) => <li key={x}>{x}</li>)}</ul>
+        <p className="sl-flow-card">{f.card.map((l, i) => <span key={i}>{l}</span>)}</p>
+        <p className="sl-flow-big">{f.big.map((l, i) => <span key={i}>{l}</span>)}</p>
+        <div className="sl-flow-c">
+          <h3>{f.h2}</h3>
+          <p>{f.lead.map((l, i) => <span key={i}>{l}</span>)}</p>
+          <p className="two-lead">{f.two.lead}</p>
+          <ul className="two">{f.two.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="end">{f.end}</p>
+        </div>
       </div>
     </div>
   )
@@ -107,8 +105,8 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
 
       {/* ── the opening words, next to Tal ── */}
       <section className="q5 sl-intro">
-        {c.introStyle === 'flow' ? (
-          <IntroFlow h={c.intro.h} p={c.intro.p} photo={c.introPhoto} />
+        {c.introStyle === 'flow' && c.flow ? (
+          <IntroFlow f={c.flow!} photo={c.introPhoto} />
         ) : (
           <div className="q5-talk">
             <div className="q5-say">

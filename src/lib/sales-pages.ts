@@ -17,6 +17,8 @@ export type SalesPage = {
   cta: string
   ctaFit?: string // button after 'is it for you' (defaults to cta)
   ctaLearn?: string // button after the chapters (defaults to cta)
+  // Tal 30.12: her own wording for the opening section, laid out as an experience
+  flow?: { h: string; bubbles: string[]; card: string[]; big: string[]; h2: string; lead: string[]; two: { lead: string; items: string[] }; end: string }
   introPhoto?: string // photo for the 'flow' opening
   introStyle?: 'flow' // the opening words broken into a lively flow instead of one block
   intro: { h: string; p: string[] }
@@ -55,6 +57,16 @@ export const SALES_PAGES: SalesPage[] = [
     ctaFit: 'אני רוצה להכיר לעומק את מיניות הגבר!',
     ctaLearn: 'טל, אני בפנים',
     introStyle: 'flow',
+    flow: {
+      h: 'אולי את מכירה את זה:',
+      bubbles: ['הוא נוגע מהר מדי, חזק מדי, לא בקצב שלך.', 'את מנסה להסביר, והוא לא לגמרי קולט.', 'ובסוף את מוותרת, כי לא בא לך להרוס את הרגע.'],
+      card: ['ואולי בכלל טוב לכם, ופשוט בא לך לגלות עוד:', 'עוד דרכים לגעת, עוד דרכים ליהנות, עוד דרכים להתקרב.'],
+      big: ['כך או כך, הוא רוצה לעשות לך טוב, וגם את רוצה.', 'ויש עוד עולם שלם שמחכה לכם.'],
+      h2: 'הדרך אלייך עוברת דווקא דרך העולם שלו',
+      lead: ['בקורס אני פותחת לך את העולם של המיניות הגברית:', 'איך הראש שלו עובד, מה מדליק אותו, ואילו נקודות עונג קיימות בגוף שלו.'],
+      two: { lead: 'וכשאת מכירה את העולם הזה, קורים שני דברים בבת אחת:', items: ['הוא חווה עונג שלא הכיר,', 'והוא נפתח אלייך רגשית: נוכח, קשוב ומחובר.'] },
+      end: 'ומשם הוא מבין אותך הרבה יותר טוב, והחיבור שלכם רק מעמיק.',
+    },
     introPhoto: '/assets/img/mw-intro-couple.webp', // free photo, Pexels 36697312
     intro: {
       h: 'את יודעת מה את רוצה. איך תגרמי לו להבין?',
