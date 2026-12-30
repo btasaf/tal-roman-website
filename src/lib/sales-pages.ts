@@ -118,8 +118,8 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'העולם הפיזי', len: 'כשעה וחצי', topics: [3, 4, 5] },
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
-    // Tal 30.12: 2 minutes from the practical demo (part 2, from 29:00), cleaned up and sharpened from the 360p original
-    tasteVideo: { src: '/assets/video/mw-taste.mp4', poster: '/assets/img/mw-taste-poster.webp?v=2' },
+    // Tal 30.12: 2 minutes from the practical demo (part 2, from 1:26:40), the area Tal picked; sharpened with the Mac's built-in super-resolution
+    tasteVideo: { src: '/assets/video/mw-taste.mp4?v=3', poster: '/assets/img/mw-taste-poster.webp?v=3' },
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
     deep: {
       h: 'להכיר אותו הרבה מעבר למיניות',
