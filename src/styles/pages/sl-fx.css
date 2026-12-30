@@ -39,18 +39,37 @@
 .slt-mw .op3-c .op3-frame img{transform-origin:42% 42%;animation:slCloseUp 9s cubic-bezier(.25,.6,.3,1) .3s both}
 @media (prefers-reduced-motion:reduce){.slt-mw .op3-c .op3-frame,.slt-mw .op3-c .op3-frame img{animation:none}}
 
-/* Tal 30.12: the opening words as a flow, not a block (מה גברים רוצים) */
-.sl-flow{border-right:none !important;padding-right:0 !important}
-.sl-chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
-.sl-chips li{padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#FFF6F2,#F6E1E6);border:1px solid rgba(190,120,140,.45);
-  color:#5E1E4A;font:700 clamp(17px,1.35vw,21px)/1.3 var(--display);box-shadow:0 10px 24px -14px rgba(110,30,80,.45)}
-.sl-chips li:nth-child(odd){rotate:-1.5deg}.sl-chips li:nth-child(even){rotate:1.2deg}
-@keyframes slChip{from{opacity:0;translate:0 14px;scale:.85}to{opacity:1;translate:0 0;scale:1}}
-@supports (animation-timeline:view()){.sl-chips li{animation:slChip linear both;animation-timeline:view();animation-range:entry calc(5% + var(--i) * 9%) cover calc(25% + var(--i) * 6%)}}
-.sl-flow-a{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35}
-.sl-flow-card{position:relative;margin:22px 0 !important;padding:20px 26px 20px 22px;border-radius:22px;background:rgba(255,255,255,.65);
+/* Tal 30.12: the opening words as an experience (מה גברים רוצים) */
+.sl-xp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:start;max-width:1280px;margin:0 auto;padding:clamp(10px,2vw,30px) 24px clamp(150px,12vw,200px)}
+.sl-xp-ph{position:sticky;top:110px;margin:0;aspect-ratio:4/4.3;border-radius:46% 54% 50% 50% / 40% 40% 60% 60%;overflow:visible;order:2}
+.sl-xp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 40%;border-radius:inherit;
+  -webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+@keyframes slXpZoom{from{scale:1.12}to{scale:1}}
+@supports (animation-timeline:view()){.sl-xp-ph img{animation:slXpZoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}}
+/* her thoughts pop up over the photo one after another, like little speech bubbles */
+.sl-xp-bub{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.sl-xp-bub li{position:absolute;padding:12px 22px;border-radius:26px 26px 26px 6px;background:rgba(255,248,245,.94);backdrop-filter:blur(6px);
+  color:#5E1E4A;font:700 clamp(16px,1.35vw,21px)/1.3 var(--display);box-shadow:0 14px 30px -14px rgba(60,10,40,.55);border:1px solid rgba(220,160,170,.55);white-space:nowrap}
+.sl-xp-bub li:nth-child(1){top:6%;right:4%}
+.sl-xp-bub li:nth-child(2){top:24%;left:2%;border-radius:26px 26px 6px 26px}
+.sl-xp-bub li:nth-child(3){bottom:26%;right:0}
+.sl-xp-bub li:nth-child(4){bottom:8%;left:8%;border-radius:26px 26px 6px 26px}
+@keyframes slBub{from{opacity:0;translate:0 18px;scale:.7}to{opacity:1;translate:0 0;scale:1}}
+@keyframes slBubFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sl-xp-bub li{animation:slBubFloat 5s ease-in-out infinite;animation-delay:calc(var(--i) * -1.2s)}
+@supports (animation-timeline:view()){.sl-xp-bub li{animation:slBub linear both,slBubFloat 5s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry calc(20% + var(--i) * 12%) cover calc(35% + var(--i) * 10%),normal}}
+.sl-xp-txt{order:1;padding-top:clamp(10px,3vw,60px)}
+.sl-xp-txt .sl-intro-h{margin-bottom:18px}
+.sl-flow-a{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35;margin:0}
+.sl-flow-card{position:relative;margin:24px 0;padding:20px 26px 20px 22px;border-radius:22px;background:rgba(255,255,255,.7);
   border:1px solid rgba(200,140,160,.35);border-right:4px solid #C98AA0;box-shadow:0 18px 40px -26px rgba(110,30,80,.45);font-size:clamp(16.5px,1.25vw,19px);line-height:1.75;color:#3A2A35}
-.sl-flow-big{margin:26px 0 10px !important;font:700 clamp(24px,2.3vw,34px)/1.3 var(--display);color:#6B1F57;text-wrap:balance}
+.sl-flow-big{margin:28px 0 10px;font:700 clamp(24px,2.3vw,34px)/1.3 var(--display);color:#6B1F57;text-wrap:balance}
 .sl-flow-big::before{content:"✦ ";color:#D9A08E}
-.sl-flow-c{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35}
-@media (prefers-reduced-motion:reduce){.sl-chips li{animation:none}}
+.sl-flow-c{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35;margin:0}
+@media (max-width:860px){
+  .sl-xp{grid-template-columns:1fr;padding:0 18px 140px;gap:22px}
+  .sl-xp-ph{position:relative;top:auto;order:1;aspect-ratio:1/1.05;margin:0 -18px}
+  .sl-xp-bub li{font-size:15px;padding:9px 15px}
+  .sl-xp-txt{order:2;padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){.sl-xp-ph img,.sl-xp-bub li{animation:none}}

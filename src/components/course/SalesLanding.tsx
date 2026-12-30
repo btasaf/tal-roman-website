@@ -31,20 +31,27 @@ const T = {
   pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
 }
 
-// Tal 30.12: the opening words as a lively flow – her exact words, only laid out differently:
-// the first sentence as little thoughts that pop up one by one, the middle in a soft card, the turn ("כך או כך") big.
-function IntroFlow({ p }: { p: string[] }) {
+// Tal 30.12: the opening words as an experience – a big photo of a couple, her thoughts popping up over it
+// one by one, and the rest of her words beside it (her exact words, only laid out differently).
+function IntroFlow({ h, p, photo }: { h: string; p: string[]; photo?: string }) {
   const cut = (s: string) => { const i = s.indexOf('. '); return i < 0 ? [s, ''] : [s.slice(0, i + 1), s.slice(i + 2)] }
   const [first, rest1] = cut(p[0])
   const chips = first.split(/,\s*/).map((x, i, a) => (i < a.length - 1 ? x + ',' : x))
   const [big, rest3] = cut(p[2] ?? '')
   return (
-    <div className="q5-after sl-flow">
-      <ul className="sl-chips">{chips.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
-      <p className="sl-flow-a">{rest1}</p>
-      {p[1] && <p className="sl-flow-card">{p[1]}</p>}
-      {big && <p className="sl-flow-big">{big}</p>}
-      {rest3 && <p className="sl-flow-c">{rest3}</p>}
+    <div className="sl-xp">
+      <figure className="sl-xp-ph">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photo && <img src={photo} alt="" loading="lazy" />}
+        <ul className="sl-xp-bub">{chips.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
+      </figure>
+      <div className="sl-xp-txt">
+        <h2 className="sl-intro-h">{h}</h2>
+        <p className="sl-flow-a">{rest1}</p>
+        {p[1] && <p className="sl-flow-card">{p[1]}</p>}
+        {big && <p className="sl-flow-big">{big}</p>}
+        {rest3 && <p className="sl-flow-c">{rest3}</p>}
+      </div>
     </div>
   )
 }
@@ -96,18 +103,22 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
 
       {/* ── the opening words, next to Tal ── */}
       <section className="q5 sl-intro">
-        <div className="q5-talk">
-          <div className="q5-say">
-            <h2 className="sl-intro-h">{c.intro.h}</h2>
-            {c.introStyle === 'flow' ? <IntroFlow p={c.intro.p} /> : <div className="q5-after">{c.intro.p.map((p) => <p key={p}>{p}</p>)}</div>}
+        {c.introStyle === 'flow' ? (
+          <IntroFlow h={c.intro.h} p={c.intro.p} photo={c.introPhoto} />
+        ) : (
+          <div className="q5-talk">
+            <div className="q5-say">
+              <h2 className="sl-intro-h">{c.intro.h}</h2>
+              <div className="q5-after">{c.intro.p.map((p) => <p key={p}>{p}</p>)}</div>
+            </div>
+            <div className="q5-tal">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/img/tal-green-cut.webp" alt="טל רומן" loading="lazy" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="q5-tal-arm" src="/assets/img/tal-green-arm2.webp" alt="" aria-hidden="true" loading="lazy" />
+            </div>
           </div>
-          <div className="q5-tal">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/img/tal-green-cut.webp" alt="טל רומן" loading="lazy" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="q5-tal-arm" src="/assets/img/tal-green-arm2.webp" alt="" aria-hidden="true" loading="lazy" />
-          </div>
-        </div>
+          )}
         <div className="q5-band">
           <svg className="q5-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
             <path className="fill" d="M0 70C360 10 1080 10 1440 70V120H0Z" />

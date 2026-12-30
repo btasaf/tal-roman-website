@@ -17,6 +17,7 @@ export type SalesPage = {
   cta: string
   ctaFit?: string // button after 'is it for you' (defaults to cta)
   ctaLearn?: string // button after the chapters (defaults to cta)
+  introPhoto?: string // photo for the 'flow' opening
   introStyle?: 'flow' // the opening words broken into a lively flow instead of one block
   intro: { h: string; p: string[] }
   reviewsH: string
@@ -54,6 +55,7 @@ export const SALES_PAGES: SalesPage[] = [
     ctaFit: 'אני רוצה להכיר לעומק את מיניות הגבר!',
     ctaLearn: 'טל, אני בפנים',
     introStyle: 'flow',
+    introPhoto: '/assets/img/mw-intro-couple.webp', // free photo, Pexels 36697312
     intro: {
       h: 'את יודעת מה את רוצה. איך תגרמי לו להבין?',
       p: [
