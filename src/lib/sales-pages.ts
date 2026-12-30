@@ -27,6 +27,8 @@ export type SalesPage = {
   // Tal 30.12: the richer chapters opening from the men's page (heading, stars, lead, chips, handwritten line)
   // Tal 30.12: designed chapter covers on the laptop screens (sharp photos instead of low-quality course clips)
   partCovers?: string[]
+  // Tal 30.12: testimonial screenshots [src, width, height], shown in two moving rows like the men's page
+  reviews?: [string, number, number][]
   tasteVideo?: { src: string; poster: string }
   learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string }[]
@@ -92,6 +94,8 @@ export const SALES_PAGES: SalesPage[] = [
       ],
     },
     reviewsH: 'תראי מה משתתפות כמוך מספרות על הקורס',
+    // from her testimonials in the content system (women, about this course) – Tal chose them 30.12
+    reviews: [['/assets/img/mw-rev1.webp', 700, 1003], ['/assets/img/mw-rev2.webp', 700, 525], ['/assets/img/mw-rev3.webp', 700, 770], ['/assets/img/mw-rev4.webp', 700, 659], ['/assets/img/mw-rev5.webp', 700, 320], ['/assets/img/mw-rev6.webp', 700, 978], ['/assets/img/mw-rev7.webp', 700, 850]],
     learnH: 'מגיעות לך תוצאות אמיתיות, שעושות הבדל אמיתי.',
     // Tal 30.12: covers tried (Pexels 3848329 / 4759626, files mw-cover1/2.webp) – she chose to keep the course clips until she makes a new version
     learnHead: {

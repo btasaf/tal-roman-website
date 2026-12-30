@@ -265,7 +265,22 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         <div className="q8-in">
           <h2 id="sl-rev-h">{c.reviewsH}</h2>
             <p className="q6-stars sl-rev-stars" role="img" aria-label="5 כוכבים">{[0, 1, 2, 3, 4].map((s) => <svg key={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>)}</p>
-          <div className="sl-wait"><p>כאן ייכנסו צילומי המסך של {t.review}</p></div>
+          {c.reviews ? (
+            <div className="q8-rows">
+              {[c.reviews.slice(0, Math.ceil(c.reviews.length / 2)), c.reviews.slice(Math.ceil(c.reviews.length / 2))].map((row, r) => (
+                <div key={r} className={`q8-row${r ? ' rev' : ''}`}>
+                  <div className="q8-track">
+                    {[...row, ...row].map(([src, w, h], k) => (
+                      <figure key={k} className="q8-card" style={h / w > 0.8 ? { width: Math.round(300 * w / h) } : undefined} aria-hidden={k >= row.length || undefined}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={src} width={w} height={h} alt={k < row.length ? 'צילום מסך של המלצה על הקורס' : ''} loading="lazy" />
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : <div className="sl-wait"><p>כאן ייכנסו צילומי המסך של {t.review}</p></div>}
         </div>
       </section>
 
