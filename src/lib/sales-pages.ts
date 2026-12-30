@@ -110,7 +110,7 @@ export const SALES_PAGES: SalesPage[] = [
     },
     deepPhoto: '/assets/img/mw-tal-asaf-cut.webp', // Tal & Asaf (hero-couple), background removed
 
-    fitH: 'זה בול בשבילך אם:',
+    fitH: 'המטרה של הקורס היא להכניס לקשר שלך:',
     fit: [
       'את כל הזמן מנסה לכוון אותו במיטה, אבל מרגישה שהוא לא לגמרי מבין',
       'היית רוצה להרגיש יותר רצויה, מובנת וחופשיה לבקש ממנו דברים',
