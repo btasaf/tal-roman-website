@@ -174,12 +174,12 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 </span>
                 {[0, 1, 2, 3, 4, 5, 6].map((k) => <i key={k} className="tk-ph-sp" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
               </figure>
+              <p className="tk-punch">
+                <span className="t">{c.talkIntro.punch.replace(/!$/, '')}</span>
+                <span className="bang" aria-hidden="true">!</span>
+                {[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className="ray" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
+              </p>
             </div>
-            <p className="tk-punch">
-              <span className="t">{c.talkIntro.punch.replace(/!$/, '')}</span>
-              <span className="bang" aria-hidden="true">!</span>
-              {[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className="ray" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
-            </p>
             <div className="tk-panel">
               <h3>{c.talkIntro.h2}</h3>
               <div className="tk-types">

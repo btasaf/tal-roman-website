@@ -815,3 +815,26 @@
 .tk-deepv p{color:#FFF1EE;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.7)}
 .sl .tk-deepv p{color:#FFF1EE !important}
 .tk-pre::before{content:none}
+/* Tal 30.12: symmetry – photo centred against the words, its tail inside the column */
+@media (min-width:861px){.tk-top{align-items:center}.tk-ph{margin-block:0}}
+
+/* Tal 30.12: full symmetry – photo and words the same height (frame top = heading top, tail tip = last card bottom), equal rhythm, cards fill the column with icons on one line */
+@media (min-width:861px){
+  .tk-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:stretch}
+  .tk-ph{aspect-ratio:auto;align-self:stretch;margin:14px 14px 46px;min-height:0}
+  .tk-say{display:flex;flex-direction:column}
+  .tk-h{margin:0 0 24px}
+  .tk-lead{margin:0 0 32px;max-width:none}
+  .tk-pre{margin:0 0 16px}
+  .tk-verbs{max-width:none;grid-auto-rows:1fr;gap:16px;margin:0}
+  .tk-verbs li,.tk-verbs li:nth-child(even){justify-content:flex-start;padding:22px 20px;min-height:0}
+  .tk-verbs li span{min-height:2.8em;display:flex;align-items:center;justify-content:center}
+}
+
+/* Tal 30.12: "וזה בדיוק מה שנלמד לעשות כאן!" sits under the photo, its bottom level with the last card */
+@media (min-width:861px){
+  .tk-top{grid-template-areas:"say ph" "say punch";grid-template-rows:1fr auto;row-gap:0}
+  .tk-say{grid-area:say}.tk-ph{grid-area:ph;margin:14px 14px 58px}
+  .tk-in .tk-punch{grid-area:punch;margin:0 auto;font-size:clamp(24px,2.1vw,32px);white-space:nowrap;align-self:end}
+}
+@media (max-width:860px){.tk-in .tk-punch{margin:36px auto 0}}
