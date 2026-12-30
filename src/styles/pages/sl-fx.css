@@ -538,3 +538,4 @@
 .sl-part header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .sl-part header .sl-part-len{margin-inline-start:auto}
 .slt-mw .sl-learn .sl-part header .sl-part-t{margin:0;color:#FFE3B5;font-size:clamp(26px,2.2vw,34px);line-height:1.1;text-shadow:0 0 22px rgba(230,140,180,.35)}
+.sl-part header{margin-bottom:22px}
