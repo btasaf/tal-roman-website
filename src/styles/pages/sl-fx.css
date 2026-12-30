@@ -541,3 +541,20 @@
 .sl-learn .sl-part > header{margin-bottom:34px}
 /* Tal 30.12: the chapters button as wide as the others */
 .sl .q6-cta a,.sl .q6-cta button{min-width:min(320px,86vw);justify-content:center}
+
+/* ── TALK ME INTO IT (Tal 30.12): deep red + black, voice waves ── */
+.sl-voice{position:absolute;left:0;right:0;top:20%;height:300px;overflow:hidden;pointer-events:none;z-index:1;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.sl-voice svg{width:200%;height:100%;display:block;animation:slVoice calc(16s + var(--s,0s)) linear infinite}
+.sl-voice path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke:rgba(255,92,112,calc(.85 - var(--k) * .17));stroke-width:calc(2.4px - var(--k) * .4px);
+  filter:drop-shadow(0 0 6px rgba(255,60,90,.75)) drop-shadow(0 0 18px rgba(200,20,50,.45));
+  animation:slVoiceBreath calc(3.2s + var(--k) * .7s) ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes slVoice{to{transform:translateX(-50%)}}
+@keyframes slVoiceBreath{from{transform:scaleY(.55)}to{transform:scaleY(1.08)}}
+@media (prefers-reduced-motion:reduce){.sl-voice svg,.sl-voice path{animation:none}}
+@media (max-width:860px){.sl-voice{top:8%;height:200px}}
+/* waves stay over the photo, fading out before the title */
+.sl-voice{top:22%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 8%,#000 40%,transparent 58%);mask:linear-gradient(90deg,transparent 0,#000 8%,#000 40%,transparent 58%)}
+@media (max-width:860px){.sl-voice{top:43%;height:130px;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}}
+@media (max-width:860px){.sl-voice{top:30%}}

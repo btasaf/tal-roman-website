@@ -26,6 +26,12 @@ const WIRE = 'M' + Array.from({ length: 121 }, (_, i) => {
   return `${(-20 + t * 1480).toFixed(1)} ${(wireY(t) + Math.sin(seg * Math.PI) * 10 - 2).toFixed(1)}`
 }).join(' L')
 
+// Tal 30.12: TALK ME INTO IT – soft voice waves flowing across the opening (instead of the fairy lights)
+const VOICE = (k: number) => 'M' + Array.from({ length: 289 }, (_, i) => {
+  const x = i * 10, n = [3, 4, 5, 7][k], e = 0.35 + 0.65 * Math.abs(Math.sin((x / 1440) * Math.PI * [2, 3, 2, 1][k] + k))
+  return `${x} ${(150 + Math.sin((x / 1440) * Math.PI * 2 * n + k * 1.3) * [70, 52, 38, 26][k] * e).toFixed(1)}`
+}).join(' L')
+
 const T = {
   f: { about: 'מי אני ולמה שתקשיבי לי?', review: 'ההמלצות של המשתתפות בקורס', start: 'בואי נתחיל', guard: '100% אחריות ל-14 ימים' },
   pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
@@ -100,6 +106,10 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             {Array.from({ length: 22 }, (_, k) => (
               <svg key={k} viewBox="0 0 24 24" style={{ '--x': `${(k * 37) % 100}%`, '--w': `${k % 3 === 0 ? 10 + ((k * 7) % 4) * 6 : 10 + ((k * 7) % 5) * 3}px`, '--d': `${13 + ((k * 5) % 7) * 1.6}s`, '--dl': `${-k * 1.7}s` } as React.CSSProperties}>{k % 3 === 0 ? <circle cx="12" cy="12" r="7" /> : <path d="M12 0c.9 6.8 4.2 10.6 12 12-7.8 1.4-11.1 5.2-12 12-.9-6.8-4.2-10.6-12-12 7.8-1.4 11.1-5.2 12-12Z" />}</svg>
             ))}
+          </div>
+        ) : c.theme === 'talk' ? (
+          <div className="sl-voice" aria-hidden="true">
+            <svg viewBox="0 0 2880 300" preserveAspectRatio="none">{[0, 1, 2, 3].map((k) => <path key={k} d={VOICE(k)} style={{ '--k': k } as React.CSSProperties} />)}</svg>
           </div>
         ) : (
           <svg className="op3-lights" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
