@@ -160,6 +160,27 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <h2 id="sl-learn-h">{c.learnH}</h2>
           <p className="q6-stars" role="img" aria-label="5 כוכבים">{[0, 1, 2, 3, 4].map((s) => <svg key={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>)}</p>
         </header>
+        {c.parts ? (
+          <div className="sl-parts">
+            {c.parts.map((pt, k) => (
+              <article key={pt.t} className="sl-part" style={{ '--k': k } as React.CSSProperties}>
+                <header>
+                  <span className="sl-part-n">פרק {k + 1}</span>
+                  <span className="sl-part-len">⏱ {pt.len}</span>
+                </header>
+                <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>
+                <ul>
+                  {pt.topics.map((i) => (
+                    <li key={i}>
+                      <b>{c.chapters[i].t}</b>
+                      {c.chapters[i].p && <span>{c.chapters[i].p}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : (
         <ol className="q6-path">
           {c.chapters.map((m, i) => (
             <li key={m.t} className="q6-ch">
@@ -172,6 +193,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </li>
           ))}
         </ol>
+        )}
         <div className="q6-cta">{buy(c.ctaLearn ?? c.cta)}</div>
       </section>
 

@@ -25,6 +25,8 @@ export type SalesPage = {
   reviewsH: string
   learnH: string
   chapters: { t: string; p?: string }[]
+  // Tal 30.12: when a course is two long parts – which topics live in each part
+  parts?: { t: string; len: string; note?: string; topics: number[] }[]
   tasteH: string
   tasteCta: string
   deep: { h: string; p: string[] }
@@ -86,6 +88,10 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'נקודות העונג הסודיות בגוף שלו', p: 'איפה הן נמצאות, איך לגעת בהן ואיך לגרום לו לעונג עמוק ומטריף שפותח אותו אליך מבחינה רגשית ופיזית.' },
       { t: 'אינטימיות שמותאמת אליך', p: 'תלמדי איך לענג אותו בצורה שמתאימה גם לקצב, לצרכים ולגוף שלך – דרך תרגילים פשוטים אך עוצמתיים ואפקטיביים במיוחד.' },
       { t: 'איך להסיר את ה"שיריון" הרגשי שלו', p: 'כלים שיעזרו לגבר שלך להוריד הגנות ולהיות פתוח, חשוף ומחובר אלייך.' },
+    ],
+    parts: [
+      { t: 'להבין את העולם שלו', len: 'כשעה וחצי', topics: [0, 1, 2, 6] },
+      { t: 'הדגמה מעשית על דוגמן', len: 'כשעה וחצי', note: 'ללא עירום', topics: [3, 4, 5] },
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
