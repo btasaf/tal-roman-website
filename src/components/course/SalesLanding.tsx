@@ -221,10 +221,17 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           </svg>
           <div className="q5-band-in">
             {!c.deepPhoto && (
+            <div className={c.deepVideo ? 'tk-deepv' : undefined}>
+              {c.deepVideo && (
+                <div className="tk-deepv-bg" aria-hidden="true">
+                  <video src={c.deepVideo.src} poster={c.deepVideo.poster} autoPlay muted loop playsInline preload="metadata" />
+                </div>
+              )}
             <header className="q-head q5-band-head">
               <h2>{c.deep.h}</h2>
               {c.deep.p.map((p) => <p key={p}>{p.replace(/\*/g, '')}</p>)}
             </header>
+            </div>
             )}
             <div className="q5-gain">
               {c.partsVideo && (

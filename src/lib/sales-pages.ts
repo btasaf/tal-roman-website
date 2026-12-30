@@ -44,6 +44,8 @@ export type SalesPage = {
   fitH: string
   // a soft background video behind the purple goal list
   partsVideo?: { src: string; poster: string }
+  // Tal 30.12: a soft video behind the "deep" words (TALK ME INTO IT)
+  deepVideo?: { src: string; poster: string }
   fit: string[]
   faqs: { q: string; a: string }[]
   closeH: string
@@ -277,6 +279,7 @@ export const SALES_PAGES: SalesPage[] = [
         'וככל שהשפה האינטימית הולכת ומשתדרגת, כך מתרחבות הדרכים לחזר, להגיב וליהנות, והכל בעוצמה שאפילו לא ידעתם שאפשרית.',
       ],
     },
+    deepVideo: { src: '/assets/video/talk-deep.mp4?v=2', poster: '/assets/img/talk-deep-poster.webp?v=2' }, // Pexels 9756185 (free, she whispers to him) – her pick 30.12; 9498055 was the other try
     fitH: 'זה בול בשבילכם אם:',
     fit: [
       'תמיד רציתם להיות יותר וורבליים במיטה, ולא ידעתם איך',
