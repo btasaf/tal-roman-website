@@ -192,3 +192,7 @@
 .sl-intro .sl-xp{align-items:start !important}
 @media (min-width:861px){.sl-intro .sl-xp .sl-xp-ph{position:sticky;top:max(110px,calc(50vh - 300px))}}
 .sl-intro{padding-bottom:clamp(90px,9vw,150px)}
+
+/* Tal 30.12: a shorter, soft melt from the dark opening into the light section below */
+.slt-mw .op3.op3-c{padding-bottom:110px;background:linear-gradient(180deg,transparent calc(100% - 100px),rgba(90,40,72,.6) calc(100% - 66px),#D9BFCB calc(100% - 28px),#FAF3F0 100%),linear-gradient(rgba(0,0,0,0) 60%,rgb(25,11,21) 85%),radial-gradient(70% 90% at 25% 55%,rgb(70,27,57) 0%,rgb(25,11,21) 75%)}
+.slt-mw .sl-intro{padding-top:40px}
