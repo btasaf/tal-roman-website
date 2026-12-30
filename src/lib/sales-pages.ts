@@ -24,6 +24,8 @@ export type SalesPage = {
   intro: { h: string; p: string[] }
   reviewsH: string
   learnH: string
+  // Tal 30.12: the richer chapters opening from the men's page (heading, stars, lead, chips, handwritten line)
+  learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string }[]
   // Tal 30.12: when a course is two long parts – which topics live in each part
   parts?: { t: string; len: string; note?: string; topics: number[] }[]
@@ -87,7 +89,12 @@ export const SALES_PAGES: SalesPage[] = [
       ],
     },
     reviewsH: 'תראי מה משתתפות כמוך מספרות על הקורס',
-    learnH: 'בקורס תלמדי:',
+    learnH: 'מגיעות לך תוצאות אמיתיות, שעושות הבדל.',
+    learnHead: {
+      lead: 'אז בניתי את הקורס ככה, כדי שתוכלי לתרגל את הטכניקות כבר בערב הקרוב שלכם:',
+      chips: ['2 פרקים', 'כשעה וחצי לפרק', 'תרגולים פרקטיים', 'הדגמות מעשיות על דוגמן 🎥'],
+      when: 'זה מה שתקבלי בכל פרק:',
+    },
     chapters: [
       { t: 'למה הוא לא מבין אותי?', p: 'הסיבות שהוא לא קורא אותך נכון ומה צריך לקרות מכאן, כדי שהוא יבין בדיוק מה את רוצה, מה לא עובד לך כרגע ומה כן עושה לך טוב.' },
       { t: 'מה באמת משפיע על המיניות שלו איתך', p: 'איך הראש של הגבר עובד: מה מדליק אותו, מה מכבה אותו, מה מקרב אותו רגשית ומה מרחיק, ואיך לעזור לו להיפתח אלייך גם במיטה וגם ביום יום.' },

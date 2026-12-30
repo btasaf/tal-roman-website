@@ -189,6 +189,14 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
       <section className="q6 sl-learn" aria-labelledby="sl-learn-h">
         <header className="q6-head">
           <h2 id="sl-learn-h">{c.learnH}</h2>
+          {c.learnHead && (
+            <>
+              <p className="q6-stars" role="img" aria-label="5 כוכבים">{[0, 1, 2, 3, 4].map((s) => <svg key={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>)}</p>
+              <p className="q6-lead">{c.learnHead.lead}</p>
+              <ul className="q6-chips">{c.learnHead.chips.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="q6-when">{c.learnHead.when}</p>
+            </>
+          )}
         </header>
         {c.parts ? (
           <div className="sl-parts">
