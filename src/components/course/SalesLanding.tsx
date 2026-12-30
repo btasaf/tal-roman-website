@@ -41,7 +41,6 @@ function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: st
         <figure className="sl-xp-ph">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {photo && <img src={photo} alt="" loading="lazy" />}
-          <ul className="sl-xp-bub">{f.bubbles.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
         </figure>
         <div className="sl-story">
           <h2 className="sl-intro-h">{f.h}</h2>
