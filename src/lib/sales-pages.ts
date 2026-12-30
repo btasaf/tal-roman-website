@@ -115,7 +115,7 @@ export const SALES_PAGES: SalesPage[] = [
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
     // Tal 30.12: 2 minutes from the practical demo (part 2, from 29:00), cleaned up and sharpened from the 360p original
-    tasteVideo: { src: '/assets/video/mw-taste.mp4', poster: '/assets/img/mw-taste-poster.webp' },
+    tasteVideo: { src: '/assets/video/mw-taste.mp4', poster: '/assets/img/mw-taste-poster.webp?v=2' },
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
     deep: {
       h: 'להכיר אותו הרבה מעבר למיניות',
