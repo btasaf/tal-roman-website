@@ -194,7 +194,12 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
       </section>
 
       {/* ── the chapters along the gold thread ── */}
-      <section className="q6 sl-learn" aria-labelledby="sl-learn-h">
+      <section className={c.partsVideo ? 'q6 sl-learn has-vid' : 'q6 sl-learn'} aria-labelledby="sl-learn-h">
+        {c.partsVideo && (
+          <div className="sl-learn-vid" aria-hidden="true">
+            <video src={c.partsVideo.src} poster={c.partsVideo.poster} autoPlay muted loop playsInline preload="metadata" />
+          </div>
+        )}
         <header className="q6-head">
           <h2 id="sl-learn-h">{c.learnH}</h2>
         </header>
