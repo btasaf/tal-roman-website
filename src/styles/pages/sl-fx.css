@@ -875,3 +875,8 @@
   .tk-verbs{gap:12px}.tk-verbs li,.tk-verbs li:nth-child(even){padding:16px 18px}
   .sl-intro:has(.tk-in){padding-top:clamp(40px,4vw,70px)}
 }
+/* Tal 30.12: no underline – all four words in the orgasm pink */
+.slt-talk .op3-real svg{display:none}
+.slt-talk .op-t > span{background:linear-gradient(100deg,#B3122F 0%,#FF3D63 30%,#FFC1CB 50%,#FF3D63 70%,#B3122F 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,61,99,.45));animation:tkTitleShine 7s ease-in-out infinite}
+.slt-talk .op-t > span .op3-real{filter:none;animation:none;background:none !important;-webkit-text-fill-color:inherit}
