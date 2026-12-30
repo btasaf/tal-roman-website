@@ -33,31 +33,45 @@ const T = {
 
 // Tal 30.12: the opening words as an experience – a big photo of a couple with her thoughts popping up over it
 // as bubbles, and her words beside it. All wording is Tal's (sent in chat 30.12).
+const EQ_ICONS: Record<string, React.ReactNode> = {
+  eye: <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />,
+  two: <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M3 20c0-3 2.2-5 5-5s5 2 5 5 M11 20c0-3 2.2-5 5-5s5 2 5 5" />,
+  fire: <path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z" />,
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
+}
+const marks = (s: string) => s.split(/(\*[^*]+\*)/).map((x, i) => (x.startsWith('*') ? <mark key={i}>{x.slice(1, -1)}</mark> : x))
+
+// Tal 30.12: the part after the opening, as she laid it out in her screen recording –
+// her story beside the couple photo, then "the secret" centred, with the little equation of cards.
 function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: string }) {
   return (
     <>
-      {/* part 1 – the story, beside the photo (like the opening of the page: photo on one side, words on the other) */}
       <div className="sl-xp">
         <figure className="sl-xp-ph">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {photo && <img src={photo} alt="" loading="lazy" />}
         </figure>
         <div className="sl-story">
-          <h2 className="sl-intro-h">{f.h}</h2>
-          <p className="beat">{f.bubbles.map((x, i) => <span key={x}>{i > 0 && <br />}{x}</span>)}</p>
-          <p className="beat">{f.card[0]}<br />{f.card[1]}</p>
-          <p className="beat beat-turn">{f.big[0]}<br />✨ {f.big[1]}</p>
-          <div className="sl-story2">
-            <h3>{f.h2}</h3>
-            <p>{f.lead[0]}<br />{f.lead[1]}</p>
-            <p>{f.two.lead}</p>
-            <ul>
-              <li><span aria-hidden="true">🔥</span>{f.two.items[0]}</li>
-              <li><span aria-hidden="true">💞</span>{f.two.items[1]}</li>
-            </ul>
-            <p className="end">{f.end}</p>
-          </div>
+          <h2 className="sl-intro-h">{f.h.map((l, i) => <span key={i}>{l}</span>)}</h2>
+          <p className="beat">{f.lines.map((l, i) => <span key={i}>{l}</span>)}</p>
+          <p className="beat beat-card">{f.card.map((l, i) => <span key={i}>{l}</span>)}</p>
+          <p className="beat beat-tease">{f.tease}</p>
         </div>
+      </div>
+      <div className="sl-eq">
+        <h3>{f.h2.map((l, i) => <span key={i}>{marks(l)}</span>)}</h3>
+        <p className="sl-eq-sub">{f.sub[0]} <span>{f.sub[1]}</span> {f.sub[2]}</p>
+        <p className="sl-eq-lead">{f.lead.map((l, i) => <span key={i}>{l}</span>)}</p>
+        <ol className="sl-eq-row">
+          {f.eq.map(([ic, t], i) => (
+            <li key={t} className={i > 1 ? 'res' : ''} data-op={i === 0 ? '' : i === 2 ? '=' : '+'}>
+              <span className="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{EQ_ICONS[ic]}</svg></span>
+              <b>{t}</b>
+            </li>
+          ))}
+        </ol>
+        <p className="sl-eq-outro">{f.outro}</p>
+        <p className="sl-eq-big">{f.big}</p>
       </div>
     </>
   )

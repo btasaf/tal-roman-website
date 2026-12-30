@@ -18,7 +18,7 @@ export type SalesPage = {
   ctaFit?: string // button after 'is it for you' (defaults to cta)
   ctaLearn?: string // button after the chapters (defaults to cta)
   // Tal 30.12: her own wording for the opening section, laid out as an experience
-  flow?: { h: string; bubbles: string[]; card: string[]; big: string[]; h2: string; lead: string[]; two: { lead: string; items: string[] }; end: string }
+  flow?: { h: string[]; lines: string[]; card: string[]; tease: string; h2: string[]; sub: string[]; lead: string[]; eq: [string, string][]; outro: string; big: string }
   introPhoto?: string // photo for the 'flow' opening
   introStyle?: 'flow' // the opening words broken into a lively flow instead of one block
   intro: { h: string; p: string[] }
@@ -59,16 +59,20 @@ export const SALES_PAGES: SalesPage[] = [
     ctaFit: 'אני רוצה להכיר לעומק את מיניות הגבר!',
     ctaLearn: 'טל, אני בפנים',
     introStyle: 'flow',
+    // Tal 30.12: her new wording and layout for the part after the opening (from her screen recording)
     flow: {
-      h: 'אולי את מכירה את זה:',
-      bubbles: ['הוא נוגע מהר מדי, חזק מדי, לא בקצב שלך.', 'את מנסה להסביר, והוא לא לגמרי קולט.', 'ובסוף את מוותרת, כי לא בא לך להרוס את הרגע.'],
-      card: ['ואולי בכלל טוב לכם, ופשוט בא לך לגלות עוד:', 'עוד דרכים לגעת, עוד דרכים ליהנות, עוד דרכים להתקרב.'],
-      big: ['כך או כך, הוא רוצה לעשות לך טוב, וגם את רוצה.', 'ויש עוד עולם שלם שמחכה לכם.'],
-      h2: 'הדרך אלייך עוברת דווקא דרך העולם שלו',
-      lead: ['בקורס אני פותחת לך את העולם של המיניות הגברית:', 'איך הראש שלו עובד, מה מדליק אותו, ואילו נקודות עונג קיימות בגוף שלו.'],
-      two: { lead: 'וכשאת מכירה את העולם הזה, קורים שני דברים בבת אחת:', items: ['הוא חווה עונג שלא הכיר,', 'והוא נפתח אלייך רגשית: נוכח, קשוב ומחובר.'] },
-      end: 'ומשם הוא מבין אותך הרבה יותר טוב, והחיבור שלכם רק מעמיק.',
+      h: ['את מכירה את זה שאת רוצה', 'להתקרב אליו, להיסחף', 'איתו, ליהנות מהמגע שלו,'],
+      lines: ['אבל לפעמים הוא נוגע מהר מדי, חזק מדי, או פשוט לא בקצב שלך.', 'את מנסה לכוון אותו, אבל משהו שם לא לגמרי עובד.', 'ואתם נכנסים לכדור שלג של תסכול, לחץ וריצוי שקשה לצאת ממנו?'],
+      card: ['ואולי דווקא טוב לכם, ופשוט בא לך לגלות עוד.', 'עוד דרכים לגעת, עוד דרכים להתענג, עוד דרכים להתקרב.'],
+      tease: 'כך או כך, בא לי לגלות לך סוד שלצערי לא מספיק אנשים יודעים...',
+      h2: ['מיניות הגבר היא עולם הרבה', 'יותר *מעניין, רחב ועמוק*'],
+      sub: ['ממה שרוב הנשים', '(ואפילו רוב הגברים)', 'מכירות.'],
+      lead: ['ודווקא דרכו, את יכולה בדרך כיפית, פשוטה ואינטימית', 'להעצים משמעותית את מה שקורה ביניכם:'],
+      eq: [['eye', 'היכרות עם המיניות שלו'], ['two', 'התאמה אישית לבן הזוג שלך'], ['fire', 'יותר עונג'], ['heart', 'יותר אינטימיות רגשית שלו איתך']],
+      outro: 'ובמילים אחרות, הוא יהיה עבורך',
+      big: 'המאהב שמגיע לך ✨',
     },
+
     introPhoto: '/assets/img/mw-intro-couple.webp', // free photo, Pexels 36697312
     intro: {
       h: 'את יודעת מה את רוצה. איך תגרמי לו להבין?',
