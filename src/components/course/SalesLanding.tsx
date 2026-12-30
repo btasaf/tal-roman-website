@@ -162,7 +162,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 <p className="tk-pre">{c.talkIntro.pre}</p>
                 <ul className="tk-verbs">
                   {c.talkIntro.verbs.map(([ic, t], k) => (
-                    <li key={t} style={{ '--k': k } as React.CSSProperties}><svg viewBox="0 0 24 24" aria-hidden="true">{EQ_ICONS[ic]}</svg>{t}</li>
+                    <li key={t} style={{ '--k': k } as React.CSSProperties}>{EQ_ICONS[ic] ? <svg viewBox="0 0 24 24" aria-hidden="true">{EQ_ICONS[ic]}</svg> : <i className="em" aria-hidden="true">{ic}</i>}<span>{t}</span></li>
                   ))}
                 </ul>
               </div>

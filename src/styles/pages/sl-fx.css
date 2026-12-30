@@ -764,3 +764,30 @@
 @supports (animation-timeline:view()){.tk-punch .t{animation-timeline:view();animation-range:entry 20% cover 40%;animation-delay:0s;animation-fill-mode:both}}
 @media (prefers-reduced-motion:reduce){.tk-punch .t{animation:none;background-size:100% 4px}.tk-punch .bang,.tk-punch .ray{animation:none}}
 @media (max-width:860px){.tk-in .tk-punch{font-size:23px;white-space:nowrap}}
+
+/* Tal 30.12: her four lines (with emojis) as one calm column of soft pill rows */
+.tk-verbs{grid-template-columns:1fr;max-width:600px;gap:10px}
+.tk-verbs li{white-space:normal;border-radius:18px;padding:13px 20px;gap:14px;font:600 clamp(17px,1.3vw,20px)/1.45 var(--body,inherit);color:#4A1420;align-items:center}
+.tk-verbs li .em{font-style:normal;font-size:22px;line-height:1;flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#FBEAEC;box-shadow:inset 0 0 0 1px rgba(194,48,74,.18)}
+@media (max-width:860px){.tk-verbs li{white-space:normal;font-size:16px;padding:11px 14px;gap:10px}.tk-verbs li .em{width:32px;height:32px;font-size:18px}}
+
+/* Tal 30.12 – the four lines as a sensual chat: messages that pop in one after another, his and hers, then "typing..." */
+.tk-pre{font-weight:700;color:#7A1428;display:flex;align-items:center;gap:12px}
+.tk-pre::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,#C2304A,#E9909C);flex:none}
+.tk-verbs{max-width:560px;gap:12px;padding-inline-start:0}
+.tk-verbs li{width:fit-content;max-width:92%;border:none;border-radius:24px 24px 6px 24px;padding:14px 20px 14px 22px;
+  background:linear-gradient(135deg,#FFFFFF,#FCEDEF);box-shadow:0 14px 30px -16px rgba(120,20,40,.45),inset 0 0 0 1px rgba(194,48,74,.14);
+  font:600 clamp(17px,1.3vw,20px)/1.45 inherit;color:#4A1420;
+  animation:tkMsg .7s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.2s + var(--k) * .45s);transform-origin:100% 100%}
+.tk-verbs li:nth-child(even){margin-inline-start:auto;border-radius:24px 24px 24px 6px;transform-origin:0 100%;
+  background:linear-gradient(135deg,#B3122F,#E0466A);color:#fff;box-shadow:0 16px 34px -16px rgba(179,18,47,.7)}
+.tk-verbs li:nth-child(even) .em{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@keyframes tkMsg{0%{opacity:0;transform:translateY(14px) scale(.6)}100%{opacity:1;transform:none}}
+.tk-verbs::after{content:"";display:block;width:64px;height:34px;border-radius:18px 18px 6px 18px;background:#fff;box-shadow:0 10px 24px -14px rgba(120,20,40,.4),inset 0 0 0 1px rgba(194,48,74,.14);
+  background-image:radial-gradient(circle,#C2304A 3.5px,transparent 4px),radial-gradient(circle,#C2304A 3.5px,transparent 4px),radial-gradient(circle,#C2304A 3.5px,transparent 4px);
+  background-size:12px 12px;background-repeat:no-repeat;background-position:14px 50%,26px 50%,38px 50%;
+  animation:tkMsg .6s cubic-bezier(.2,.9,.3,1.25) 2.2s both,tkTyping 1.2s 2.8s ease-in-out infinite}
+@keyframes tkTyping{0%,100%{background-position:14px 50%,26px 50%,38px 50%}25%{background-position:14px 35%,26px 50%,38px 50%}50%{background-position:14px 50%,26px 35%,38px 50%}75%{background-position:14px 50%,26px 50%,38px 35%}}
+@supports (animation-timeline:view()){.tk-verbs li,.tk-verbs::after{animation-timeline:auto}}
+@media (max-width:860px){.tk-verbs li{max-width:94%;font-size:16px;padding:12px 14px}}
+@media (prefers-reduced-motion:reduce){.tk-verbs li,.tk-verbs::after{animation:none}}
