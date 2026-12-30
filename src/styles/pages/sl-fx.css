@@ -38,3 +38,19 @@
 .slt-mw .op3-c .op3-frame{animation:slArchIn 1.4s cubic-bezier(.2,.7,.2,1) both}
 .slt-mw .op3-c .op3-frame img{transform-origin:42% 42%;animation:slCloseUp 9s cubic-bezier(.25,.6,.3,1) .3s both}
 @media (prefers-reduced-motion:reduce){.slt-mw .op3-c .op3-frame,.slt-mw .op3-c .op3-frame img{animation:none}}
+
+/* Tal 30.12: the opening words as a flow, not a block (מה גברים רוצים) */
+.sl-flow{border-right:none !important;padding-right:0 !important}
+.sl-chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.sl-chips li{padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#FFF6F2,#F6E1E6);border:1px solid rgba(190,120,140,.45);
+  color:#5E1E4A;font:700 clamp(17px,1.35vw,21px)/1.3 var(--display);box-shadow:0 10px 24px -14px rgba(110,30,80,.45)}
+.sl-chips li:nth-child(odd){rotate:-1.5deg}.sl-chips li:nth-child(even){rotate:1.2deg}
+@keyframes slChip{from{opacity:0;translate:0 14px;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+@supports (animation-timeline:view()){.sl-chips li{animation:slChip linear both;animation-timeline:view();animation-range:entry calc(5% + var(--i) * 9%) cover calc(25% + var(--i) * 6%)}}
+.sl-flow-a{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35}
+.sl-flow-card{position:relative;margin:22px 0 !important;padding:20px 26px 20px 22px;border-radius:22px;background:rgba(255,255,255,.65);
+  border:1px solid rgba(200,140,160,.35);border-right:4px solid #C98AA0;box-shadow:0 18px 40px -26px rgba(110,30,80,.45);font-size:clamp(16.5px,1.25vw,19px);line-height:1.75;color:#3A2A35}
+.sl-flow-big{margin:26px 0 10px !important;font:700 clamp(24px,2.3vw,34px)/1.3 var(--display);color:#6B1F57;text-wrap:balance}
+.sl-flow-big::before{content:"✦ ";color:#D9A08E}
+.sl-flow-c{font-size:clamp(17px,1.3vw,20px);line-height:1.75;color:#3A2A35}
+@media (prefers-reduced-motion:reduce){.sl-chips li{animation:none}}

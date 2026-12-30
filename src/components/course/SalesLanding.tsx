@@ -31,6 +31,24 @@ const T = {
   pl: { about: 'מי אני ולמה שתקשיבו לי?', review: 'ההמלצות של המשתתפים בקורס', start: 'בואו נתחיל', guard: '100% אחריות ל-14 ימים' },
 }
 
+// Tal 30.12: the opening words as a lively flow – her exact words, only laid out differently:
+// the first sentence as little thoughts that pop up one by one, the middle in a soft card, the turn ("כך או כך") big.
+function IntroFlow({ p }: { p: string[] }) {
+  const cut = (s: string) => { const i = s.indexOf('. '); return i < 0 ? [s, ''] : [s.slice(0, i + 1), s.slice(i + 2)] }
+  const [first, rest1] = cut(p[0])
+  const chips = first.split(/,\s*/).map((x, i, a) => (i < a.length - 1 ? x + ',' : x))
+  const [big, rest3] = cut(p[2] ?? '')
+  return (
+    <div className="q5-after sl-flow">
+      <ul className="sl-chips">{chips.map((x, i) => <li key={x} style={{ '--i': i } as React.CSSProperties}>{x}</li>)}</ul>
+      <p className="sl-flow-a">{rest1}</p>
+      {p[1] && <p className="sl-flow-card">{p[1]}</p>}
+      {big && <p className="sl-flow-big">{big}</p>}
+      {rest3 && <p className="sl-flow-c">{rest3}</p>}
+    </div>
+  )
+}
+
 export default function SalesLanding({ c }: { c: SalesPage }) {
   const t = T[c.who]
   const buy = (label: string) => <Btn href="#" variant="copper" arrow={false}>{label}</Btn>
@@ -81,7 +99,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         <div className="q5-talk">
           <div className="q5-say">
             <h2 className="sl-intro-h">{c.intro.h}</h2>
-            <div className="q5-after">{c.intro.p.map((p) => <p key={p}>{p}</p>)}</div>
+            {c.introStyle === 'flow' ? <IntroFlow p={c.intro.p} /> : <div className="q5-after">{c.intro.p.map((p) => <p key={p}>{p}</p>)}</div>}
           </div>
           <div className="q5-tal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,7 +130,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                   {/* eslint-enable @next/next/no-img-element */}
                 </div>
               )}
-              <div className="q5-buy">{buy(c.cta)}</div>
+              <div className="q5-buy">{buy(c.ctaFit ?? c.cta)}</div>
             </div>
           </div>
         </div>
@@ -136,7 +154,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </li>
           ))}
         </ol>
-        <div className="q6-cta">{buy(c.cta)}</div>
+        <div className="q6-cta">{buy(c.ctaLearn ?? c.cta)}</div>
       </section>
 
       {/* ── what participants say: waiting for this course's own screenshots ── */}

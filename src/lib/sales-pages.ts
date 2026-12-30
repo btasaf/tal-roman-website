@@ -15,6 +15,9 @@ export type SalesPage = {
   lead: string
   feats: { t: string; d: string }[]
   cta: string
+  ctaFit?: string // button after 'is it for you' (defaults to cta)
+  ctaLearn?: string // button after the chapters (defaults to cta)
+  introStyle?: 'flow' // the opening words broken into a lively flow instead of one block
   intro: { h: string; p: string[] }
   reviewsH: string
   learnH: string
@@ -48,6 +51,9 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'יותר חתירה למגע', d: 'תכירי את מה שמקרב אותו רגשית ומעודד אותו לפתוח איתך רצונות ותשוקות' },
     ],
     cta: 'זה בול מה שאני צריכה!',
+    ctaFit: 'אני רוצה להכיר לעומק את מיניות הגבר!',
+    ctaLearn: 'טל, אני בפנים',
+    introStyle: 'flow',
     intro: {
       h: 'את יודעת מה את רוצה. איך תגרמי לו להבין?',
       p: [
