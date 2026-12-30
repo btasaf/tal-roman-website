@@ -118,8 +118,8 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'העולם הפיזי', len: 'כשעה וחצי', topics: [3, 4, 5] },
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
-    // Tal 30.12: her pick, option ב – 2 minutes of body touch with explanations (part 2, from 32:44); cleaned, sharpened (Mac super-resolution), warm grade, cleaner sound
-    tasteVideo: { src: '/assets/video/mw-taste.mp4?v=5', poster: '/assets/img/mw-taste-poster.webp?v=5' },
+    // Tal 30.12: her pick, option ב, starting where she says "מעבר לזה יש לי את אזור הפרינאום" (part 2, 33:08); cleaned, sharpened (Mac super-resolution), warm grade, clearer voice
+    tasteVideo: { src: '/assets/video/mw-taste.mp4?v=6', poster: '/assets/img/mw-taste-poster.webp?v=6' },
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
     deep: {
       h: 'להכיר אותו הרבה מעבר למיניות',
