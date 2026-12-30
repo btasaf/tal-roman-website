@@ -345,3 +345,8 @@
 @keyframes slPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(240,190,110,.35)) drop-shadow(0 0 22px rgba(150,40,110,.2))}50%{filter:drop-shadow(0 0 20px rgba(250,200,120,.7)) drop-shadow(0 0 40px rgba(170,50,130,.35))}}
 /* Tal 30.12: "ואולי דווקא טוב לכם..." flows as plain text, no box */
 .sl-story .beat-card{padding:0;border-radius:0;background:none;box-shadow:none}
+/* Tal 30.12: the tease line a bit bigger, the story paragraph tighter */
+.sl-story .beat-tease{font-size:clamp(21px,1.75vw,26px);margin-top:18px}
+.sl-story .beat{margin-bottom:14px;line-height:1.7}
+.sl-story .sl-intro-h{margin-bottom:18px}
+.sl-story .beat-tease{line-height:1.4}
