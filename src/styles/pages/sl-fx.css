@@ -952,3 +952,10 @@
 }
 .slt-talk .q6-band{background:linear-gradient(90deg,#B3122F,#FF3D63);color:#fff}
 @media (max-width:860px){.sl-learn .q6-ch:has(.q6-pic) .q6-pic{grid-column:1;width:100%}}
+
+/* Tal 30.12: a gentle separation before "זה בול בשבילכם אם" – a soft arch with a glowing pink line, and its own deep-wine background */
+.slt-talk .q5-band .q5-gain{margin-top:0;padding-top:clamp(120px,10vw,160px)}
+.slt-talk .q5-band .q5-gain::before{inset:110px -50vw -200px;background:radial-gradient(50% 40% at 50% 20%,rgba(194,48,74,.22),transparent 70%),#1C070C}
+.slt-talk .q5-band .q5-gain::after{top:-8px;height:120px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><defs><filter id='g' x='-5%' y='-50%' width='110%' height='200%'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter><linearGradient id='l' x1='0' x2='1'><stop offset='0' stop-color='%23FF8DA0' stop-opacity='0'/><stop offset='.5' stop-color='%23FF8DA0'/><stop offset='1' stop-color='%23FF8DA0' stop-opacity='0'/></linearGradient></defs><path d='M0 70 Q720 0 1440 70 V120 H0Z' fill='%231C070C'/><path d='M0 70 Q720 0 1440 70' fill='none' stroke='url(%23l)' stroke-width='2' vector-effect='non-scaling-stroke' filter='url(%23g)'/></svg>") center/100% 100% no-repeat;opacity:1;-webkit-mask:none;mask:none}
+.slt-talk .q5-band .q5-gain::before{background:radial-gradient(45% 28% at 50% 40%,rgba(194,48,74,.2),transparent 100%),#1C070C}
+.slt-talk .q6-pic .q6-scr img{aspect-ratio:16/9;object-position:50% 50%}
