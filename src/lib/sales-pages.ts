@@ -112,7 +112,6 @@ export const SALES_PAGES: SalesPage[] = [
     deepPhoto: '/assets/img/mw-tal-asaf-cut.webp', // Tal & Asaf (hero-couple), background removed
 
     fitH: 'המטרה של הקורס היא להכניס לקשר שלכם:',
-    dreamVideo: { src: '/assets/video/mw-dream.mp4', poster: '/assets/img/mw-dream-poster.webp' }, // Pexels 4873435 (free), soft behind the goal list
     fit: [
       'יותר הבנה ממנו, בלי שתצטרכי לכוון אותו כל הזמן',
       'תחושה שאת רצויה, מובנת וחופשיה לבקש ממנו דברים',
