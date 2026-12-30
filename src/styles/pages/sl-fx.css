@@ -401,3 +401,12 @@
 .sl-eq{margin-bottom:clamp(20px,2.5vw,40px)}
 .sl-deep{padding-top:clamp(10px,1.5vw,24px)}
 @media (max-width:860px){.sl-eq{margin-bottom:30px}}
+/* Tal 30.12: no hard line while scrolling – the sunset glow fades in from the top, and the big line grows in without a blur box */
+.sl-deep{background:
+  radial-gradient(ellipse 38% 50% at 28% 55%,rgba(255,226,190,.9) 0%,rgba(246,200,180,.55) 40%,rgba(246,200,180,0) 75%),
+  linear-gradient(180deg,#FAF3F0 0%,#FAF3F0 8%,#F4DDD6 34%,#E9C3C6 70%,#D9AFC0 100%)}
+@media (max-width:860px){.sl-deep{background:
+  radial-gradient(ellipse 70% 26% at 50% 28%,rgba(255,226,190,.9) 0%,rgba(246,200,180,0) 75%),
+  linear-gradient(180deg,#FAF3F0 0%,#FAF3F0 6%,#F4DDD6 30%,#E9C3C6 75%,#D9AFC0 100%)}}
+@keyframes slBigIn{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
+@keyframes slPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(240,190,110,.35))}50%{filter:drop-shadow(0 0 16px rgba(250,200,120,.6))}}
