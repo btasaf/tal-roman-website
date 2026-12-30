@@ -101,7 +101,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <img src={c.photo} alt="" fetchPriority="high" />
           {c.theme === 'talk' && (
             // Tal 30.12: her voice – soft glowing ripples leaving the lips and flowing into his ear (drawn on the photo itself)
-            <svg className="sl-voice2" viewBox="0 0 1236 1420" preserveAspectRatio="xMidYMid slice">
+            <svg className="sl-voice2" viewBox="0 0 1236 1420" preserveAspectRatio="xMidYMax slice">
               <defs>
                 <linearGradient id="slVg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFD3C2" /><stop offset=".5" stopColor="#FF7A8E" /><stop offset="1" stopColor="#C2183C" /></linearGradient>
                 <radialGradient id="slVh"><stop offset="0" stopColor="#FF8DA0" stopOpacity=".75" /><stop offset="1" stopColor="#FF8DA0" stopOpacity="0" /></radialGradient>

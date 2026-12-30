@@ -596,3 +596,14 @@
 @keyframes slTalkDrift{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.09) translate(-1.2%,-.8%)}100%{transform:scale(1.05) translate(.8%,-1.6%)}}
 .slt-talk .op3-c .op3-frame img,.slt-talk .op3-c .op3-frame .sl-voice2{animation:slTalkDrift 16s ease-in-out infinite alternate;transform-origin:45% 50%}
 @media (prefers-reduced-motion:reduce){.slt-talk .op3-c .op3-frame img,.slt-talk .op3-c .op3-frame .sl-voice2{animation:none}}
+/* Tal 30.12: a little less close – more of the face and ear in frame, gentler zoom */
+@media (min-width:901px){.slt-talk .op3-c .op3-frame{width:min(52vw,860px);aspect-ratio:1/1}}
+@keyframes slTalkDrift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.045) translate(-.8%,-.5%)}100%{transform:scale(1.025) translate(.6%,-1%)}}
+/* Tal 30.12: show more of the ear – photo anchored to its bottom, frame lifted a little */
+.slt-talk .op3-c .op3-frame img{object-position:50% 100%}
+@media (min-width:901px){.slt-talk .op3-c .op3-frame{translate:0 -53%}}
+@media (max-width:900px){.slt-talk .op3-c .op3-frame{aspect-ratio:4/5;-webkit-mask:linear-gradient(to top,transparent,#000 16%);mask:linear-gradient(to top,transparent,#000 16%)}.slt-talk .op3-c .op3-frame img{object-position:50% 100%}}
+@media (max-width:900px){.slt-talk .op3-c .op3-frame{margin-top:-70px;-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent)}}
+/* Tal 30.12: movement she can actually see – a slow sway, not more zoom */
+@keyframes slTalkDrift{0%{transform:scale(1.04) translate(1.6%,.6%) rotate(-.6deg)}50%{transform:scale(1.07) translate(-1.4%,-1%) rotate(.5deg)}100%{transform:scale(1.05) translate(.8%,-1.8%) rotate(-.2deg)}}
+.slt-talk .op3-c .op3-frame img,.slt-talk .op3-c .op3-frame .sl-voice2{animation-duration:9s}
