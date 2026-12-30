@@ -205,19 +205,29 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 {c.moments && (
                   <div className="sl-laptop" aria-hidden="true">
                     <div className="scr">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {k === 0
+                      {c.partCovers ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={c.partCovers[k]} alt="" loading="lazy" />
+                          <div className="sl-cover">
+                            <span className="n">חלק {k + 1}</span>
+                            {pt.t && <strong className="t">{pt.t}</strong>}
+                            <span className="play" />
+                            <span className="len">{pt.len}</span>
+                          </div>
+                        </>
+                      ) : k === 0
                         ? <video src={c.moments.video} poster={c.moments.poster} autoPlay muted loop playsInline preload="none" />
-                        : c.moments.video2 ? <video src={c.moments.video2} poster={c.moments.laptop2} autoPlay muted loop playsInline preload="none" /> : <img src={c.moments.laptop2 ?? c.moments.img1} alt="" loading="lazy" />}
+                        : c.moments.video2 ? <video src={c.moments.video2} poster={c.moments.laptop2} autoPlay muted loop playsInline preload="none" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={c.moments.laptop2 ?? c.moments.img1} alt="" loading="lazy" />}
                     </div>
                     <div className="base" />
                   </div>
                 )}
                 <header>
-                  <span className="sl-part-n">פרק {k + 1}</span>
+                  <span className="sl-part-n">חלק {k + 1}</span>
                   <span className="sl-part-len">⏱ {pt.len}</span>
                 </header>
-                {pt.t && <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>}
+                {pt.t && !c.partCovers && <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>}
                 <ul>
                   {pt.topics.map((i) => (
                     <li key={i}>

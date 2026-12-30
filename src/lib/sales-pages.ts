@@ -25,6 +25,8 @@ export type SalesPage = {
   reviewsH: string
   learnH: string
   // Tal 30.12: the richer chapters opening from the men's page (heading, stars, lead, chips, handwritten line)
+  // Tal 30.12: designed chapter covers on the laptop screens (sharp photos instead of low-quality course clips)
+  partCovers?: string[]
   learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string }[]
   // Tal 30.12: when a course is two long parts – which topics live in each part
@@ -90,10 +92,11 @@ export const SALES_PAGES: SalesPage[] = [
     },
     reviewsH: 'תראי מה משתתפות כמוך מספרות על הקורס',
     learnH: 'מגיעות לך תוצאות אמיתיות, שעושות הבדל אמיתי.',
+    // Tal 30.12: covers tried (Pexels 3848329 / 4759626, files mw-cover1/2.webp) – she chose to keep the course clips until she makes a new version
     learnHead: {
       lead: 'אז בניתי את הקורס ככה, כדי שתוכלי לתרגל את הטכניקות כבר בערב הקרוב שלכם:',
       chips: ['צפייה בכל זמן ובפרטיות מלאה', 'תרגולים פרקטיים ופשוטים', 'הדגמות מעשיות על דוגמן', 'התאמה אישית לגבר שלך'],
-      when: 'זה מה שתקבלי בכל פרק:',
+      when: 'זה מה שתקבלי בכל חלק:',
     },
     chapters: [
       { t: 'למה הוא לא מבין אותי?', p: 'הסיבות שהוא לא קורא אותך נכון ומה צריך לקרות מכאן, כדי שהוא יבין בדיוק מה את רוצה, מה לא עובד לך כרגע *ומה כן עושה לך טוב*.' },
@@ -104,10 +107,10 @@ export const SALES_PAGES: SalesPage[] = [
       { t: 'אינטימיות שמותאמת אליך', p: 'תלמדי איך לענג אותו בצורה *שמתאימה גם לקצב, לצרכים ולגוף שלך* – דרך תרגילים פשוטים אך עוצמתיים ואפקטיביים במיוחד.' },
       { t: 'איך להסיר את ה"שיריון" הרגשי שלו', p: 'כלים שיעזרו לגבר שלך להוריד הגנות ולהיות *פתוח, חשוף ומחובר אלייך*.' },
     ],
-    // Tal 30.12: the live site gives no names for the two parts – no invented titles until she gives the real ones
+    // Tal 30.12: her names for the two parts
     parts: [
-      { t: '', len: 'כשעה וחצי', topics: [0, 1, 2, 6] },
-      { t: '', len: 'כשעה וחצי', topics: [3, 4, 5] },
+      { t: 'העולם הרגשי', len: 'כשעה וחצי', topics: [0, 1, 2, 6] },
+      { t: 'העולם הפיזי', len: 'כשעה וחצי', topics: [3, 4, 5] },
     ],
     tasteH: 'הצצה קטנה למה שמחכה לך בפנים:',
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
