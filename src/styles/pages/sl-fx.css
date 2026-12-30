@@ -20,18 +20,18 @@
 @media (max-width:860px){.sl-petals svg:nth-child(n+13){display:none}}
 @media (prefers-reduced-motion:reduce){.sl-petals{display:none}}
 
-/* מה גברים רוצים – the opening photo sits in a soft rounded arch with a fine rose-gold outline */
+/* מה גברים רוצים – opening photo in a soft ellipse that flows into the plum background (Tal 30.12, round 3) */
 @media (min-width:901px){
-  .slt-mw .op3-c .op3-frame{-webkit-mask:none;mask:none;left:6vw;top:calc(50% - 30px);translate:0 -50%;height:calc(100% - 330px);width:auto;aspect-ratio:4/5;
-    border-radius:999px 999px 36px 36px;overflow:hidden;outline:1px solid rgba(240,190,170,.5);outline-offset:14px;
-    box-shadow:0 0 0 1px rgba(240,190,170,.7),0 0 90px 10px rgba(200,110,140,.35),0 40px 90px -30px rgba(0,0,0,.8)}
-  .slt-mw .op3-c .op3-frame::after{background:linear-gradient(to top,rgba(40,10,30,.35),transparent 40%)}
-  .slt-mw .op3-c .op3-frame img{object-position:34% 40%}
+  .slt-mw .op3-c .op3-frame{left:0;top:calc(50% - 10px);translate:0 -50%;width:min(60vw,980px);height:auto;aspect-ratio:4/3;border-radius:0;box-shadow:none;outline:none;
+    -webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,rgba(0,0,0,.6) 66%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,rgba(0,0,0,.6) 66%,transparent 100%)}
+  .slt-mw .op3-c .op3-frame img{object-position:40% 40%}
 }
+/* the white sheets at the edges take on the plum, so the photo melts into the room */
+.slt-mw .op3-c .op3-frame::after{background:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 45%,rgba(60,15,45,.55) 80%,rgba(40,10,30,.85) 100%)}
 @media (max-width:900px){
-  .slt-mw .op3-c .op3-frame{width:auto;margin:0 18px -60px;border-radius:999px 999px 0 0;-webkit-mask:linear-gradient(to top,transparent,#000 28%);mask:linear-gradient(to top,transparent,#000 28%)}
+  .slt-mw .op3-c .op3-frame{width:auto;margin:0 0 -70px;border-radius:0;
+    -webkit-mask:radial-gradient(ellipse 52% 50% at 50% 48%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 52% 50% at 50% 48%,#000 50%,transparent 100%)}
 }
-
 /* the photo: a slow close-up toward the couple's faces when the page opens */
 @keyframes slCloseUp{from{transform:scale(1.02)}to{transform:scale(1.2)}}
 @keyframes slArchIn{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
