@@ -351,3 +351,19 @@
 .sl-story .sl-intro-h{margin-bottom:18px}
 .sl-story .beat-tease{line-height:1.4}
 .sl-eq-lead mark{background:linear-gradient(transparent 55%,rgba(232,196,130,.6) 55%);color:inherit;padding:0 4px}
+
+/* Tal 30.12: "להכיר אותו הרבה מעבר למיניות" – its own section, beside the cut-out photo of Tal & Asaf */
+.sl-deep{position:relative;padding:clamp(20px,3vw,40px) 20px clamp(10px,2vw,30px)}
+.sl-deep-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(24px,4vw,70px)}
+.sl-deep-ph{position:relative;margin:0;display:grid;place-items:end center;min-height:clamp(340px,34vw,500px)}
+.sl-deep-ph .glow{position:absolute;inset:auto 6% 0 6%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F3D3C8 0%,#D392C0 40%,#86326D 78%,#572348 100%);box-shadow:0 40px 80px -30px rgba(87,35,72,.55),0 0 90px -10px rgba(211,146,192,.45)}
+.sl-deep-ph .glow::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1.5px solid rgba(196,157,143,.8)}
+.sl-deep-ph img{position:relative;width:min(100%,520px);height:auto;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent);filter:drop-shadow(0 18px 26px rgba(54,18,43,.35))}
+.sl-deep-tx h2{margin:0 0 18px;font:700 clamp(30px,3vw,46px)/1.2 var(--display);color:#4A1640}
+.sl-deep-tx p{margin:0 0 16px;font-size:clamp(18px,1.4vw,21px);line-height:1.8;color:#3A2A35}
+.sl-deep-tx p:last-child{font-weight:700;color:#5A1A4C}
+@keyframes slDeepIn{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){.sl-deep-ph,.sl-deep-tx>*{animation:slDeepIn linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+@media (max-width:860px){.sl-deep-in{grid-template-columns:1fr}.sl-deep-ph{min-height:300px}.sl-deep-tx{text-align:center}}
+@media (max-width:860px){.sl-deep{padding-bottom:60px}}

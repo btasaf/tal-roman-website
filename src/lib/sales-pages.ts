@@ -30,6 +30,8 @@ export type SalesPage = {
   tasteH: string
   tasteCta: string
   deep: { h: string; p: string[] }
+  // Tal 30.12: show the "deep" words as their own section, beside a cut-out photo
+  deepPhoto?: string
   fitH: string
   fit: string[]
   faqs: { q: string; a: string }[]
@@ -101,8 +103,13 @@ export const SALES_PAGES: SalesPage[] = [
     tasteCta: 'אני רוצה להכניס יותר עונג למיטה',
     deep: {
       h: 'להכיר אותו הרבה מעבר למיניות',
-      p: ['היכרות דרך מיניות תעזור לך להבין טוב יותר את התגובות ואת צורות התקשורת של הגבר שלך, ולמצוא דרכים יעילות יותר לקרבה ולשיתוף ביניכם.'],
+      p: [
+        'אחד הדברים המרתקים שגיליתי בעשור של עבודה עם אלפי נשים, גברים וזוגות: העוררות המינית יכולה להיות אחת הדרכים הטבעיות והמהנות לעורר בגבר גם רגישות, נוכחות ופתיחות רגשית.',
+        'וכשאת מכירה את המיניות שלו לעומק, את יודעת גם לענג אותו, גם לסחוף אותו, וגם להוביל אותו לשם.',
+      ],
     },
+    deepPhoto: '/assets/img/mw-tal-asaf-cut.webp', // Tal & Asaf (hero-couple), background removed
+
     fitH: 'זה בול בשבילך אם:',
     fit: [
       'את כל הזמן מנסה לכוון אותו במיטה, אבל מרגישה שהוא לא לגמרי מבין',

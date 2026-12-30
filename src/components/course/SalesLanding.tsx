@@ -143,16 +143,33 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </div>
           </div>
           )}
+        {c.deepPhoto && (
+          <div className="sl-deep">
+            <div className="sl-deep-in">
+              <figure className="sl-deep-ph">
+                <span className="glow" aria-hidden="true" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.deepPhoto} alt="טל רומן ובן זוגה" loading="lazy" />
+              </figure>
+              <div className="sl-deep-tx">
+                <h2>{c.deep.h}</h2>
+                {c.deep.p.map((p) => <p key={p}>{p}</p>)}
+              </div>
+            </div>
+          </div>
+        )}
         <div className="q5-band">
           <svg className="q5-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
             <path className="fill" d="M0 70C360 10 1080 10 1440 70V120H0Z" />
             <path className="line" d="M-10 72C360 12 1080 12 1450 72" />
           </svg>
           <div className="q5-band-in">
+            {!c.deepPhoto && (
             <header className="q-head q5-band-head">
               <h2>{c.deep.h}</h2>
               {c.deep.p.map((p) => <p key={p}>{p}</p>)}
             </header>
+            )}
             <div className="q5-gain">
               <h3>{c.fitH}</h3>
               <ul className="sl-fit">{c.fit.map((g) => <li key={g}>{g}</li>)}</ul>
