@@ -338,3 +338,8 @@
 @media (prefers-reduced-motion:reduce){.sl-eq-big .txt,.sl-eq-big .txt::after,.sl-eq-big .spk{animation:none}.sl-eq-big .spk{opacity:.8}}
 .sl-eq-big .txt{background-image:linear-gradient(100deg,#6E2F0C 0%,#A8641F 15%,#D9A04A 28%,#FFE9B8 34%,#C88A35 42%,#7E3F12 55%,#B8762C 68%,#F2CC80 76%,#A0601E 88%,#6E2F0C 100%)}
 @media (max-width:860px){.sl-eq-big{padding:8px 14px}.sl-eq-big .txt{font-size:34px;white-space:nowrap}}
+/* Tal 30.12 (her recording): plum letters with a molten-gold wave travelling through them */
+.sl-eq-big .txt{background-image:linear-gradient(100deg,#5A1A4C 0%,#6E2360 30%,#B07A2E 40%,#F2CF83 46%,#FFF1CF 50%,#E2AE55 54%,#9A5F2A 60%,#6E2360 70%,#5A1A4C 100%);background-size:220% 100%;
+  animation:slGoldWave 3.8s ease-in-out infinite alternate, slPulse 2.6s ease-in-out infinite}
+@keyframes slGoldWave{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes slPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(240,190,110,.35)) drop-shadow(0 0 22px rgba(150,40,110,.2))}50%{filter:drop-shadow(0 0 20px rgba(250,200,120,.7)) drop-shadow(0 0 40px rgba(170,50,130,.35))}}
