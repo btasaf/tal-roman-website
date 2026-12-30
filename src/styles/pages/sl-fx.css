@@ -660,3 +660,13 @@
 .tk-deepv h2,.tk-deepv p{position:relative;text-shadow:0 2px 18px rgba(0,0,0,.75)}
 @media (max-width:860px){.sl .tk-deepv .tk-deepv-bg video{width:auto;min-width:100%}}
 .sl .tk-deepv .tk-deepv-bg video{opacity:.6;object-position:50% 35%}
+
+/* Tal 30.12: TALK ME INTO IT – "זה בול בשבילכם אם" starts its own section: deep black-red night with a soft red glow, separated by a glowing curve */
+.slt-talk .q5-band .q5-gain{position:relative;isolation:isolate;padding:clamp(90px,8vw,130px) 0 clamp(40px,4vw,70px);margin-top:clamp(20px,3vw,50px)}
+.slt-talk .q5-band .q5-gain::before{content:"";position:absolute;z-index:-1;inset:0 -50vw -200px;
+  background:radial-gradient(50% 45% at 50% 30%,rgba(194,48,74,.28),transparent 70%),radial-gradient(40% 40% at 15% 85%,rgba(150,20,45,.2),transparent 70%),#120508;
+  clip-path:ellipse(120% 100% at 50% 100%);}
+.slt-talk .q5-band .q5-gain::after{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:0;height:120px;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(255,110,130,.0) 69.6%,rgba(255,120,140,.75) 70%,rgba(255,110,130,0) 70.6%);opacity:.0}
+.slt-talk .q5-band .q5-gain h3{color:#FFE3E6;text-shadow:0 0 28px rgba(255,90,115,.45)}
+.slt-talk .q5-band .q5-gain .sl-fit li{background:rgba(255,255,255,.04);border-color:rgba(233,144,156,.4);box-shadow:0 0 0 1px rgba(255,255,255,.02),0 20px 40px -24px rgba(0,0,0,.9)}
