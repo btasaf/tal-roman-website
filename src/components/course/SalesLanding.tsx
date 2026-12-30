@@ -270,7 +270,8 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
               {[c.reviews.slice(0, Math.ceil(c.reviews.length / 2)), c.reviews.slice(Math.ceil(c.reviews.length / 2))].map((row, r) => (
                 <div key={r} className={`q8-row${r ? ' rev' : ''}`}>
                   <div className="q8-track">
-                    {[...row, ...row].map(([src, w, h], k) => (
+                    {/* Tal 30.12: four copies so a short row never leaves a gap */}
+                    {[...row, ...row, ...row, ...row].map(([src, w, h], k) => (
                       <figure key={k} className="q8-card" style={h / w > 0.8 ? { width: Math.round(300 * w / h) } : undefined} aria-hidden={k >= row.length || undefined}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={src} width={w} height={h} alt={k < row.length ? 'צילום מסך של המלצה על הקורס' : ''} loading="lazy" />
