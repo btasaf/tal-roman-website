@@ -725,3 +725,4 @@
 .tk-verbs li{justify-content:flex-start}
 @media (max-width:860px){.tk-in .tk-lead mark{white-space:normal}.tk-verbs{gap:10px}.tk-verbs li{padding:11px 14px;font-size:16px}}
 @media (max-width:860px){.tk-in .tk-lead mark{white-space:nowrap}.tk-verbs li{font-size:15px;white-space:nowrap;padding:11px 12px;gap:7px}.tk-verbs svg{width:17px;height:17px}}
+@media (max-width:860px){.tk-in .tk-lead mark{white-space:normal}}
