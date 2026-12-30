@@ -160,12 +160,10 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 </ul>
                 <p className="tk-punch">{c.talkIntro.punch}</p>
               </div>
-              <div className="q5-tal">
+              <figure className="tk-ph">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/img/tal-green-cut.webp" alt="טל רומן" loading="lazy" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="q5-tal-arm" src="/assets/img/tal-green-arm2.webp" alt="" aria-hidden="true" loading="lazy" />
-              </div>
+                <img src="/assets/img/talk-intro-whisper.webp" alt="" loading="lazy" />
+              </figure>
             </div>
             <div className="tk-panel">
               <h3>{c.talkIntro.h2}</h3>
