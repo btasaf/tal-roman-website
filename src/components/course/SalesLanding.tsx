@@ -174,12 +174,12 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 </span>
                 {[0, 1, 2, 3, 4, 5, 6].map((k) => <i key={k} className="tk-ph-sp" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
               </figure>
-              <p className="tk-punch">
-                <span className="t">{c.talkIntro.punch.replace(/!$/, '')}</span>
-                <span className="bang" aria-hidden="true">!</span>
-                {[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className="ray" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
-              </p>
             </div>
+            <p className="tk-punch">
+              <span className="t">{c.talkIntro.punch.replace(/!$/, '')}</span>
+              <span className="bang" aria-hidden="true">!</span>
+              {[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className="ray" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
+            </p>
             <div className="tk-panel">
               <h3>{c.talkIntro.h2}</h3>
               <div className="tk-types">
@@ -242,7 +242,18 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
               )}
             <header className="q-head q5-band-head">
               <h2>{c.deep.h}</h2>
-              {c.deep.p.map((p) => <p key={p}>{p.replace(/\*/g, '')}</p>)}
+              {c.deepVideo ? (
+                <div className="tk-dp">
+                  {c.deep.p.map((p, i) => (
+                    <Fragment key={p}>
+                      {i > 0 && (
+                        <svg className="tk-dp-wave" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12 C20 2 40 22 60 12 S100 2 120 12 S160 22 180 12 S220 2 240 12" /></svg>
+                      )}
+                      <p>{p.split(/(?<=\.)\s+|\s+-\s+/).map((s, k) => <span key={k} className="tk-dl" style={{ '--k': k + i * 3 } as React.CSSProperties}>{marks(s)} </span>)}</p>
+                    </Fragment>
+                  ))}
+                </div>
+              ) : c.deep.p.map((p) => <p key={p}>{p.replace(/\*/g, '')}</p>)}
             </header>
             </div>
             )}

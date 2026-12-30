@@ -838,3 +838,40 @@
   .tk-in .tk-punch{grid-area:punch;margin:0 auto;font-size:clamp(24px,2.1vw,32px);white-space:nowrap;align-self:end}
 }
 @media (max-width:860px){.tk-in .tk-punch{margin:36px auto 0}}
+
+/* Tal 30.12: the text over the video as a whispered story – each sentence on its own line, appearing from a blur, key words glowing */
+.tk-dp{max-width:760px;margin:26px auto 0}
+.sl .tk-deepv .tk-dp p{margin:0;font-size:clamp(19px,1.5vw,23px);line-height:1.75;font-weight:400;color:#F7E6E3 !important}
+.tk-dl{display:block;opacity:0;filter:blur(8px);transform:translateY(10px);animation:tkDl 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--k) * .35s)}
+.tk-dl + .tk-dl{margin-top:4px}
+@keyframes tkDl{to{opacity:1;filter:none;transform:none}}
+.sl .tk-deepv .tk-dp mark{background:none;color:transparent;font-weight:700;
+  background-image:linear-gradient(100deg,#FFD7C9,#FF8DA0 45%,#FFE3B5 70%,#FF8DA0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,120,150,.55));animation:tkGlowText 6s ease-in-out infinite}
+@keyframes tkGlowText{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.tk-dp-wave{display:block;width:180px;height:24px;margin:26px auto;overflow:visible}
+.tk-dp-wave path{fill:none;stroke:#FF8DA0;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;filter:drop-shadow(0 0 6px rgba(255,120,150,.8));animation:tkWave 2.2s 1.2s ease-out forwards,tkWaveB 4s 3.4s ease-in-out infinite}
+@keyframes tkWave{to{stroke-dashoffset:0}}
+@keyframes tkWaveB{0%,100%{opacity:1}50%{opacity:.45}}
+@supports (animation-timeline:view()){.tk-dl{animation-timeline:view();animation-range:entry 10% cover 35%;animation-delay:0s}}
+@media (max-width:860px){.sl .tk-deepv .tk-dp p{font-size:18px;line-height:1.7}.tk-dl{display:inline}.tk-dp-wave{margin:18px auto}}
+@media (prefers-reduced-motion:reduce){.tk-dl{animation:none;opacity:1;filter:none;transform:none}.tk-dp mark,.tk-dp-wave path{animation:none;stroke-dashoffset:0}}
+
+/* Tal 30.12: the "לאורגזמה!" pink also on the TALK ME title and the hero icons */
+.slt-talk .op3-real{background:linear-gradient(100deg,#B3122F 0%,#FF3D63 30%,#FFC1CB 50%,#FF3D63 70%,#B3122F 100%) 0 0/250% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
+  filter:drop-shadow(0 0 18px rgba(255,61,99,.45));animation:tkTitleShine 7s ease-in-out infinite}
+@keyframes tkTitleShine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.slt-talk .op3-real svg path{stroke:#FF3D63}
+.slt-talk i.ic{background:radial-gradient(circle at 35% 30%,#FF7A93,#C2183C 70%,#8E0F28) !important;box-shadow:0 0 0 1px rgba(255,193,203,.35),0 8px 22px -6px rgba(255,61,99,.6)}
+.slt-talk i.ic svg{color:#fff;stroke:#fff}
+@media (prefers-reduced-motion:reduce){.slt-talk .op3-real{animation:none}}
+
+/* Tal 30.12: the sentence back below, centred – the whole intro tighter so it all fits on one screen */
+@media (min-width:861px){
+  .tk-top{grid-template-areas:"say ph";grid-template-rows:auto}
+  .tk-in .tk-punch{grid-area:auto;margin:34px auto 0;font-size:clamp(28px,2.6vw,40px);align-self:auto}
+  .tk-ph{margin:14px 14px 46px}
+  .tk-h{margin-bottom:18px}.tk-lead{margin-bottom:22px}.tk-pre{margin-bottom:12px}
+  .tk-verbs{gap:12px}.tk-verbs li,.tk-verbs li:nth-child(even){padding:16px 18px}
+  .sl-intro:has(.tk-in){padding-top:clamp(40px,4vw,70px)}
+}
