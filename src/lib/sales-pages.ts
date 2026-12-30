@@ -33,7 +33,7 @@ export type SalesPage = {
   reviews?: [string, number, number][]
   tasteVideo?: { src: string; poster: string }
   learnHead?: { lead: string; chips: string[]; when: string }
-  chapters: { t: string; p?: string }[]
+  chapters: { t: string; p?: string; img?: string }[]
   // Tal 30.12: when a course is two long parts – which topics live in each part
   parts?: { t: string; len: string; note?: string; topics: number[] }[]
   tasteH: string
@@ -262,13 +262,13 @@ export const SALES_PAGES: SalesPage[] = [
     reviewsH: 'מה מספרים המשתתפים?',
     learnH: 'בקורס תלמדו:',
     chapters: [
-      { t: 'להשתמש בטון, מילים וקול כדי ליצור גירוי ולהגביר תשוקה' },
-      { t: 'אילו מחמאות שמייצרות חיבור אמיתי (במקום מחמאות שטחיות כמו: "את יפה(' },
-      { t: 'איך לתקשר במילים מגרות במהלך האקט כדי להעצים את ההנאה' },
-      { t: 'איך להכניס למיטה משחקי שליטה מילוליים – גם למי שחדש בזה' },
-      { t: '"דיבור מלוכלך" בצורה מחוברת, בטוחה ואותנטית' },
-      { t: 'איך להיות קשובים, מגיבים ומפרגנים, ולבנות דינמיקה אינטימית מרגשת' },
-      { t: 'ובסוף - איך לשלב את כל זה בחיי היומיום ובזוגיות שלכם, בקלות ובכיף' },
+      { t: 'להשתמש בטון, מילים וקול כדי ליצור גירוי ולהגביר תשוקה', img: '/assets/img/talk-ch1.webp' },
+      { t: 'אילו מחמאות שמייצרות חיבור אמיתי (במקום מחמאות שטחיות כמו: "את יפה(', img: '/assets/img/talk-ch2.webp' },
+      { t: 'איך לתקשר במילים מגרות במהלך האקט כדי להעצים את ההנאה', img: '/assets/img/talk-ch3.webp' },
+      { t: 'איך להכניס למיטה משחקי שליטה מילוליים – גם למי שחדש בזה', img: '/assets/img/talk-ch4.webp' },
+      { t: '"דיבור מלוכלך" בצורה מחוברת, בטוחה ואותנטית', img: '/assets/img/talk-ch5.webp' },
+      { t: 'איך להיות קשובים, מגיבים ומפרגנים, ולבנות דינמיקה אינטימית מרגשת', img: '/assets/img/talk-ch6.webp' },
+      { t: 'ובסוף - איך לשלב את כל זה בחיי היומיום ובזוגיות שלכם, בקלות ובכיף', img: '/assets/img/talk-ch7.webp' },
     ],
     tasteH: 'נשמע מסקרן? חכו שתשמעו את זה:',
     tasteCta: 'אני רוצה לדעת לעשות את כל זה!',

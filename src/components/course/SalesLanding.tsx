@@ -336,6 +336,16 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         <ol className="q6-path">
           {c.chapters.map((m, i) => (
             <li key={m.t} className="q6-ch">
+              {m.img && (
+                <div className="q6-pic">
+                  <div className="q6-scr">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.img} alt={`מתוך פרק ${i + 1} בקורס`} loading="lazy" />
+                    <span className="q6-band">פרק #{i + 1}</span>
+                  </div>
+                  <span className="q6-base" aria-hidden="true" />
+                </div>
+              )}
               <span className="q6-dot" aria-hidden="true">{i + 1}</span>
               <div className="q6-txt">
                 <span className="q6-n">פרק {i + 1}</span>

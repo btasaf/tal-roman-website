@@ -943,3 +943,12 @@
   50%{box-shadow:0 0 0 7px rgba(255,141,160,.12),0 0 36px rgba(255,61,99,.55),inset 0 0 30px rgba(255,61,99,.2)}}
 @media (max-width:860px){.tk-dp-frame{padding:24px 18px;margin-top:30px;border-radius:24px}}
 @media (prefers-reduced-motion:reduce){.tk-dp-frame{animation:none}}
+
+/* Tal 30.12: TALK chapters – laptop with a slide beside each chapter card, alternating sides like the women's page */
+@media (min-width:861px){
+  .sl-learn .q6-ch:has(.q6-pic) .q6-txt{grid-row:1}
+  .sl-learn .q6-ch:has(.q6-pic) .q6-pic{grid-row:1;grid-column:2;justify-self:center;width:min(440px,100%)}
+  .sl-learn .q6-ch:nth-child(even):has(.q6-pic) .q6-pic{grid-column:1;order:0}
+}
+.slt-talk .q6-band{background:linear-gradient(90deg,#B3122F,#FF3D63);color:#fff}
+@media (max-width:860px){.sl-learn .q6-ch:has(.q6-pic) .q6-pic{grid-column:1;width:100%}}
