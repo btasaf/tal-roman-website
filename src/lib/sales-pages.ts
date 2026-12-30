@@ -339,6 +339,8 @@ export const SALES_PAGES: SalesPage[] = [
       ],
     },
     reviewsH: 'תראו מה זוגות מספרים על הסדנה',
+    // Tal 30.12: real screenshots from couples after the private workshop (from her content system)
+    reviews: [['/assets/img/pt-rev1.webp', 720, 565], ['/assets/img/pt-rev2.webp', 720, 718], ['/assets/img/pt-rev3.webp', 720, 482], ['/assets/img/pt-rev4.webp', 720, 513], ['/assets/img/pt-rev5.webp', 720, 726], ['/assets/img/pt-rev6.webp', 720, 1199], ['/assets/img/pt-rev7.webp', 720, 870], ['/assets/img/pt-rev8.webp', 720, 1407], ['/assets/img/pt-rev9.webp', 720, 636], ['/assets/img/pt-rev10.webp', 720, 1287], ['/assets/img/pt-rev11.webp', 720, 1369], ['/assets/img/pt-rev12.webp', 720, 1233], ['/assets/img/pt-rev13.webp', 720, 1558], ['/assets/img/pt-rev14.webp', 717, 1018], ['/assets/img/pt-rev15.webp', 720, 667]],
     learnH: 'בסדנה תקבלו:',
     chapters: [
       { t: 'חוויה זוגית בלתי נשכחת', p: 'תקבלו חוויה בלתי נשכחת, מחברת, מעצימה ומרגשת שתכניס הרבה עונג ותשוקה לחייכם עם הערכה ואהבה מחודשת.' },
