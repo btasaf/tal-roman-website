@@ -34,6 +34,21 @@ export type SalesPage = {
   tasteVideo?: { src: string; poster: string }
   learnHead?: { lead: string; chips: string[]; when: string }
   chapters: { t: string; p?: string; img?: string }[]
+  // Tal 30.12: the private couples tantra WORKSHOP – its own sections (no chapters, no course order form)
+  pv?: {
+    story: { a: string; b: string; turn: string; flow: string[]; end: string }
+    deep: { video: string; poster: string }
+    eveH: string
+    parts: { k: string; h: string; p: string; img: string }[]
+    guide: { h: string; q: string; choices: string[]; note: string }
+    tools: { h: string; chips: string[]; hand: string }
+    plan: { tag: string; h: string; p: string }
+    place: { sign: string; p: string }
+    priceH: string
+    prices: { t: string; v: string; s: string }[]
+    calm: string
+    cancel: string
+  }
   // Tal 30.12: the interactive games bonus (laptop + phone playing a short clip from the games site)
   games?: { tag: string; h: string; p: string; chips: string[]; video: string; videoM: string; poster: string; posterM: string }
   // Tal 30.12: when a course is two long parts – which topics live in each part
@@ -317,6 +332,47 @@ export const SALES_PAGES: SalesPage[] = [
   {
     // Tal 30.12: private couples tantra workshop – her own copy from the content system (headings marked DRAFT are mine)
     slug: 'private-tantra',
+    // Tal 30.12: workshop sections – her words; headings marked (draft) are mine
+    pv: {
+      story: {
+        a: 'בין אם כבר ניסיתם טיפול זוגי וכל שיחה ביניכם על הנושא נגמרת בבכי..',
+        b: 'ובין אם הכל נהדר ופשוט בא לכם לגוון ולחדש את המיניות ולהעצים את התשוקה –',
+        turn: 'הסדנאות הזוגיות הפרטיות שלי *יכולות להתאים לכם.*',
+        flow: ['הן דרך מצוינת להביא *שינוי עמוק לאינטימיות,*', 'לשפר ולחזק את הזוגיות,', 'ולהעצים את *החיבור הרגשי* ואת התקשורת.', 'הכלים שנלמד יכניסו *בטחון ורוגע* ליחסים ביניכם,', 'יצמצו את הפער המיני ביניכם'],
+        end: 'ויובילו אתכם *לדרך חדשה ומרגשת!*',
+      },
+      deep: { video: '/assets/video/pv-deep.mp4', poster: '/assets/img/pv-deep.webp' },
+      eveH: 'ערב אחד, שני חלקים', // (draft)
+      parts: [
+        { k: 'החלק הראשון', h: 'שחרור ואינטימיות', p: 'שחרור של הגוף, יצירת אינטימיות והיכרות עם עולם הטנטרה.', img: '/assets/img/pv-part1.webp?v=2' },
+        { k: 'החלק השני', h: 'מגע ועומק', p: 'מגע, למידת טכניקות ולהכיר לעומק אחד את השניה ברובדים חדשים.', img: '/assets/img/pv-part2.webp' },
+      ],
+      guide: {
+        h: 'אתם בוחרים – אני מכווינה', // (draft)
+        q: 'אני כמנחה לא נוגעת בכם אך מכווינה אתכם בזמן שאתם מתרגלים יחד. את תרגול המגע ניתן לעשות (לבחירתכם) בלבוש מלא, חלקי, או כל דרך שתרגיש לכם נוח בכל רגע נתון.',
+        choices: ['לבוש מלא', 'לבוש חלקי', 'כל דרך שנוח לכם'],
+        note: 'גם את החלק של איברי המין ניתן ללמוד בצורה תיאורטית ו/או מעל הבגד, מסביב או כל דרך שתרגיש לכם נכונה ומתאימה (אין דרך אחת עדיפה).',
+      },
+      tools: {
+        h: 'מה תיקחו איתכם הביתה', // (draft)
+        chips: ['תקשורת מינית', 'ביטחון', 'הגברת תחושת עונג', 'מולטי-אורגזמה', 'אזורי עונג בגוף הגבר והאישה', 'טכניקות מגע מהעיסוי הטנטרי', 'ידע וכלים על איברי המין', 'כלים לפי הצרכים האישיים שלכם'],
+        hand: 'חוויה בלתי נשכחת, מחברת, מעצימה ומרגשת',
+      },
+      plan: {
+        tag: 'מחכה לכם בסוף הסדנה', // (draft)
+        h: 'תוכנית אישית רק לשניכם', // (draft)
+        p: 'אני בונה לכם בסוף הסדנה תוכנית אישית שכוללת *תרגולים פרקטים פשוטים וקצרים* (של כמה שניות בכל פעם) שכשמכניסים אותם בקלות לשגרה *זה עובד כמו קסם.*',
+      },
+      place: { sign: 'פרטי · נא לא להפריע', p: 'המפגשים יתקיימו בסטודיו הקסום והאינטימי שלי בתל אביב או במיקום לבחירתכם שמוסכם מראש בינינו (בעלות נוספת) :)' },
+      priceH: 'כמה זה עולה?',
+      prices: [
+        { t: 'אמצע שבוע', v: '1,450 ש"ח', s: '3 שעות · כולל מע"מ' },
+        { t: 'סוף שבוע', v: '1,700 ש"ח', s: '3 שעות · כולל מע"מ' },
+      ],
+      calm: 'במידה והתחלתם ולא התחברתם, אתם יכולים לצאת באמצע מבלי לשלם על שארית הזמן שנותר',
+      cancel: 'במידה של ביטול/דחייה, המקדמה (בסך מחצית מהסכום) נשארת אצלי, אך ניתן להשתמש בה לסדנה בכל זמן אחר',
+    },
+
     who: 'pl',
     theme: 'private',
     photo: '/assets/img/private-tantra.webp',
@@ -357,7 +413,8 @@ export const SALES_PAGES: SalesPage[] = [
       h: 'מפגש חווייתי, פרטי *ורומנטי*',
       p: [
         'סדנת טנטרה זוגית ייחודית שמיועדת לזוגות שרוצים להעמיק את האינטימיות, האהבה והמיניות.',
-        'במפגש חווייתי ופרטי תלמדו תרגולים וטכניקות מגע מעולם הטנטרה והעיסוי הטנטרי, שיעזרו לכם להגביר חיבור ועונג הדדי.',
+        'במפגש חווייתי ופרטי תלמדו תרגולים וטכניקות מגע מעולם הטנטרה והעיסוי הטנטרי, שיעזרו לכם להגביר *חיבור ועונג הדדי.*',
+        'הסדנה מתקיימת באווירה רומנטית ויכולה להתבצע *עם או בלי עירום* ומגע אינטימי (רק בין בני הזוג). מתאימה לכל סוגי הזוגות ואינה דורשת ניסיון קודם.',
       ],
     },
     fitH: 'הסדנה בול בשבילכם אם:',

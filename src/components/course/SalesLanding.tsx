@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { PvMiddle, PvPrice } from './PrivateFlow'
 import Btn from '@/components/site/Btn'
 import WwOrderForm from '@/components/course/WwOrderForm'
 import type { SalesPage } from '@/lib/sales-pages'
@@ -114,7 +115,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </svg>
           )}
         </div>
-        {c.theme === 'mw' ? (
+        {c.theme === 'mw' || c.pv ? (
           // Tal 30.12: instead of the fairy lights – rose-gold sparkles rising slowly and twinkling
           <div className="sl-petals" aria-hidden="true">
             {Array.from({ length: 22 }, (_, k) => (
@@ -145,6 +146,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         </div>
       </section>
 
+      {c.pv ? <PvMiddle c={c} buy={buy} /> : (<>
       {/* ── the opening words, next to Tal ── */}
       <section className="q5 sl-intro">
         {c.talkIntro ? (
@@ -376,6 +378,8 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         <div className="q6-cta">{buy(c.ctaLearn ?? c.cta)}</div>
       </section>
 
+      </>)}
+
       {/* ── what participants say: waiting for this course's own screenshots ── */}
       <section className="q8" aria-labelledby="sl-rev-h">
         <svg className="q8-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -405,6 +409,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
         </div>
       </section>
 
+      {!c.pv && (<>
       {/* ── a taste: a short clip from one of the chapters ── */}
       <section className="q9" aria-labelledby="sl-taste-h">
         <svg className="q9-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -428,6 +433,8 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <div className="q9-cta">{buy(c.tasteCta)}</div>
         </div>
       </section>
+
+      </>)}
 
       {/* ── who I am ── */}
       <section className="q12" aria-labelledby="sl-me-h">
@@ -466,6 +473,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
 
       {/* ── the offer: price, discreet order box, guarantee ── */}
       <div className="q1513">
+        {c.pv ? <PvPrice c={c} buy={buy} /> : (
         <section className="q13" aria-labelledby="sl-price-h">
           <svg className="q13-curve" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
             <path className="fill" d="M0 100V60C360 0 1080 0 1440 60V100Z" />
@@ -484,6 +492,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             </div>
           </div>
         </section>
+        )}
       </div>
 
       {/* ── questions and answers ── */}
@@ -510,7 +519,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
           <h2 id="sl-close-h">{c.closeH}</h2>
           <p className="q16-hand-w"><span className="q16-hand">{t.start} <span dir="ltr">:)</span></span></p>
           {buy(c.closeCta)}
-          <p className="q16-g"><span aria-hidden="true">✔</span> {t.guard}</p>
+          {!c.pv && <p className="q16-g"><span aria-hidden="true">✔</span> {t.guard}</p>}
         </div>
       </section>
     </div>

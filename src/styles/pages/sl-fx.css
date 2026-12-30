@@ -986,3 +986,111 @@
   .tk-g-dev{padding:0 0 30px 30px}.tk-g-lap{transform:none}.tk-g-ph{left:-6px;width:30%}}
 @media (prefers-reduced-motion:reduce){.tk-g-lap,.tk-g-ph{animation:none}}
 .tk-g-ph video{aspect-ratio:560/885}
+
+/* ════ Tal 30.12: private couples tantra WORKSHOP – its own sections ════ */
+.sl .pv-story,.sl .pv-eve,.sl .pv-guide,.sl .pv-tools,.sl .pv-fit,.sl .pv-letter,.sl .pv-price{position:relative;isolation:isolate;padding:clamp(80px,8vw,130px) 22px;overflow:hidden}
+.sl [class^="pv-"] h2{font:800 clamp(34px,3.6vw,56px)/1.15 var(--display);margin:0 0 18px;text-align:center}
+.sl [class^="pv-"] mark{background:none;color:inherit;font-weight:700;background-image:linear-gradient(100deg,#E9B65E,#FFE2A8 45%,#D99A3C);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 1 – two threads meet */
+.pv-story{background:radial-gradient(60% 50% at 70% 30%,rgba(179,18,47,.10),transparent 70%),#FBF4EC;color:#3A1018;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);align-items:center}
+.pv-story-in{grid-column:2;text-align:center}
+.pv-a,.pv-b{font-size:clamp(20px,1.7vw,26px);line-height:1.6;margin:0 auto;max-width:560px;opacity:0;transform:translateY(14px);animation:pvUp 1s ease both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.pv-a{color:#7D6A70;font-style:italic}
+.pv-b{color:#8E1630;font-weight:600}
+.pv-a i,.pv-b i{display:block;font-style:normal;font-size:30px;margin-bottom:6px}
+.pv-threads{display:block;width:min(560px,90%);height:150px;margin:8px auto;overflow:visible}
+.pv-threads path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:760;stroke-dashoffset:760;animation:pvDraw 2.4s ease forwards;animation-timeline:view();animation-range:entry 10% cover 45%}
+.pv-threads .t1{stroke:#B9A2A8}.pv-threads .t2{stroke:#D9234A}
+.pv-threads circle{fill:#E9B65E;filter:drop-shadow(0 0 10px #F3C26B)}
+.pv-turn{margin:40px 0 26px;font:800 clamp(30px,3vw,46px)/1.25 var(--display);color:#5B0F20}
+.pv-flow p{margin:0;font-size:clamp(19px,1.5vw,23px);line-height:1.8;color:#4A2229;opacity:0;filter:blur(6px);animation:pvIn .9s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.pv-end{margin:22px 0 0;font:800 clamp(28px,2.8vw,42px)/1.3 var(--display);color:#8E1630}
+.pv-tal{grid-column:3;justify-self:center;width:min(300px,100%);margin:0}
+.pv-tal img{width:100%;display:block;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+@keyframes pvUp{to{opacity:1;transform:none}} @keyframes pvIn{to{opacity:1;filter:none}} @keyframes pvDraw{to{stroke-dashoffset:0}}
+/* 2 – deep over video: keep the talk styling, change the hue to wine + gold */
+.sl .pv-deep{background:#14050A;color:#FFF3EC;padding:0 22px}
+.sl .pv-deep .tk-deepv{max-width:900px;margin:0 auto;text-align:center}
+.sl .pv-deep .tk-deepv h2{color:#FFF6EE}
+.sl .pv-deep .tk-deepv .tk-deepv-bg::after{background:radial-gradient(55% 60% at 50% 50%,rgba(20,5,10,.72),rgba(20,5,10,.5) 70%,rgba(20,5,10,.92))}
+.sl .pv-deep h2 mark.tk-fire{background:linear-gradient(100deg,#C98A2E,#FFE2A8 45%,#E9B65E 60%,#B9751F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sl .pv-deep .tk-dp-frame{border:1.5px solid rgba(233,182,94,.8);border-radius:30px;background:rgba(20,5,10,.45);box-shadow:0 0 34px rgba(233,182,94,.25)}
+/* 3 – one evening, two parts */
+.pv-eve{background:linear-gradient(180deg,#14050A 0%,#2A0710 50%,#0E0307 100%);color:#FBEFE6}
+.pv-eve h2{color:#F3D291}
+.pv-eve-row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);max-width:1100px;margin:40px auto 0}
+.pv-act{text-align:center}
+.pv-act figure{margin:0 0 22px;aspect-ratio:4/5;border-radius:220px 220px 26px 26px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(243,210,145,.35)}
+.pv-act2 figure{border-radius:26px 26px 220px 220px}
+.pv-act img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.pv-act:hover img{transform:scale(1.06)}
+.pv-act1{transform:translateY(-30px)}.pv-act2{transform:translateY(40px)}
+.pv-act-k{display:inline-block;font:700 14px var(--display);letter-spacing:.12em;color:#E9B65E;border-bottom:1px solid rgba(233,182,94,.6);padding-bottom:4px}
+.pv-act h3{margin:10px 0 8px;font:800 clamp(28px,2.6vw,40px)/1.2 var(--display);color:#FFF3EA}
+.pv-act p{margin:0 auto;max-width:380px;font-size:19px;line-height:1.7;color:#EBD6CF}
+.pv-inf{position:absolute;left:50%;top:38%;translate:-50% -50%;font-size:90px;line-height:1;color:#F3D291;text-shadow:0 0 30px rgba(243,194,107,.7);animation:pvBreath 4s ease-in-out infinite}
+@keyframes pvBreath{50%{opacity:.55;scale:1.08}}
+/* 4 – you choose: a light dimmer */
+.pv-guide{background:#FBF4EC;color:#3A1018}
+.pv-guide-in{max-width:820px;margin:0 auto;text-align:center}
+.pv-guide h2{color:#5B0F20}
+.pv-q{font-size:clamp(19px,1.5vw,23px);line-height:1.8;margin:0 0 40px}
+.pv-dim{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:44px}
+.pv-dim-rail{position:absolute;top:14px;left:8%;right:8%;height:6px;border-radius:9px;background:linear-gradient(90deg,#F3D291,#D9234A 50%,#5B0F20)}
+.pv-dim-rail b{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6DA,#E9B65E 60%,#A8701F);box-shadow:0 0 0 6px rgba(233,182,94,.2),0 0 24px rgba(255,190,90,.9);animation:pvKnob 7s ease-in-out infinite}
+@keyframes pvKnob{0%,12%{right:0}38%,62%{right:calc(50% - 15px)}88%,100%{right:calc(100% - 30px)}}
+.pv-dim-o{padding:14px 10px;border-radius:16px;background:#fff;border:1px solid rgba(91,15,32,.15);font:700 18px var(--display);color:#5B0F20;box-shadow:0 10px 24px -14px rgba(91,15,32,.4)}
+.pv-note{margin:30px auto 0;max-width:640px;font-size:16px;line-height:1.7;color:#7A5960}
+/* 5 – a constellation of what you take home */
+.pv-tools{background:radial-gradient(70% 60% at 50% 50%,#3A0A16,#12040A 80%);color:#FBEFE6;text-align:center}
+.pv-tools h2{color:#F3D291}
+.pv-sky{position:absolute;inset:22% 6% 14%;width:88%;height:64%;z-index:-1;opacity:.35}
+.pv-sky polyline{fill:none;stroke:#F3D291;stroke-width:1;stroke-dasharray:4 7}
+.pv-stars{list-style:none;margin:40px auto 0;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 30px}
+.pv-stars li{position:relative;padding:12px 22px 12px 22px;font:700 clamp(17px,1.4vw,21px) var(--display);color:#FFE9C9;animation:pvTw 3.6s calc(var(--k) * .45s) ease-in-out infinite}
+.pv-stars li::before{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 12px 3px rgba(255,210,130,.9)}
+.pv-stars li:nth-child(odd){translate:0 -14px}
+@keyframes pvTw{50%{text-shadow:0 0 18px rgba(255,200,120,.85)}}
+.pv-hand{margin:40px 0 0;font:400 clamp(28px,2.6vw,40px)/1.2 var(--hand,cursive);color:#FF9DB0}
+/* 6 – is it for you: candles */
+.pv-fit{background:#1C060C;color:#FBEFE6}
+.pv-fit h2{color:#F3D291}
+.pv-fit ul{list-style:none;margin:30px auto 0;padding:0;max-width:820px;display:grid;gap:16px}
+.pv-fit li{position:relative;padding:18px 64px 18px 22px;border-radius:18px;background:linear-gradient(90deg,rgba(243,210,145,.07),rgba(243,210,145,.02));border:1px solid rgba(243,210,145,.22);font-size:clamp(17px,1.35vw,20px);line-height:1.6}
+.pv-flame{position:absolute;right:24px;top:50%;width:14px;height:22px;margin-top:-13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF4C9,#FFB547 45%,#E2462F 80%);box-shadow:0 0 16px 4px rgba(255,160,60,.6);animation:pvFlick 1.6s calc(var(--k) * .2s) ease-in-out infinite alternate}
+@keyframes pvFlick{to{transform:scale(.9,1.08) rotate(3deg);box-shadow:0 0 24px 8px rgba(255,160,60,.75)}}
+.pv-buy{margin-top:40px;text-align:center}
+/* 7 – the love letter */
+.pv-letter{background:#FBF4EC}
+.pv-env{position:relative;max-width:720px;margin:0 auto;padding:46px clamp(26px,5vw,70px) 50px;border-radius:10px;background:linear-gradient(160deg,#FFF9F1,#F6E6D3);box-shadow:0 40px 70px -40px rgba(91,15,32,.55),inset 0 0 0 1px rgba(201,138,46,.35);text-align:center;color:#3A1018;rotate:-1.2deg}
+.pv-env::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.6%,rgba(201,138,46,.25) 50%,transparent 50.4%),linear-gradient(25deg,transparent 49.6%,rgba(201,138,46,.25) 50%,transparent 50.4%);background-size:100% 46%;background-repeat:no-repeat;pointer-events:none}
+.pv-seal{position:absolute;top:-34px;left:50%;translate:-50% 0;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:800 30px var(--display);color:#FFDCC2;background:radial-gradient(circle at 35% 30%,#D23A55,#8E1630 60%,#5B0F20);box-shadow:0 8px 18px rgba(91,15,32,.5),inset 0 0 0 5px rgba(255,255,255,.08);animation:pvSeal 1s ease both;animation-timeline:view();animation-range:entry 20% cover 45%}
+@keyframes pvSeal{from{scale:1.6;opacity:0}to{scale:1;opacity:1}}
+.pv-tag{display:inline-block;margin-top:20px;font:700 14px var(--display);letter-spacing:.1em;color:#A8701F}
+.pv-paper h2{color:#5B0F20;margin-top:8px}
+.pv-paper p{font-size:clamp(18px,1.45vw,22px);line-height:1.8;margin:0}
+.pv-paper mark{background-image:linear-gradient(100deg,#8E1630,#D9234A);-webkit-background-clip:text;background-clip:text}
+/* 8 – door sign + invitation tickets */
+.pv-price{background:radial-gradient(60% 50% at 50% 30%,#3A0A16,#12040A 80%);color:#FBEFE6;text-align:center}
+.pv-door{position:relative;width:min(320px,80%);margin:0 auto 70px;padding-top:30px}
+.pv-hook{position:absolute;top:0;left:50%;width:46px;height:46px;margin-left:-23px;border:4px solid #E9B65E;border-radius:50%;border-bottom-color:transparent}
+.pv-sign{padding:40px 24px 26px;border-radius:24px 24px 60px 60px;background:linear-gradient(170deg,#8E1630,#5B0F20);box-shadow:0 30px 50px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(243,210,145,.5);transform-origin:50% 0;animation:pvSwing 4s ease-in-out infinite}
+@keyframes pvSwing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.pv-sign b{display:block;font:800 26px var(--display);color:#F3D291;letter-spacing:.04em}
+.pv-sign p{margin:12px 0 0;font-size:15px;line-height:1.6;color:#F6DCD2}
+.pv-price h2{color:#F3D291}
+.pv-tix{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:30px 0 36px}
+.pv-tic{position:relative;width:250px;padding:28px 20px;border-radius:20px;background:linear-gradient(160deg,#FFF6EA,#F3DFC4);color:#5B0F20;box-shadow:0 30px 50px -24px rgba(0,0,0,.8);-webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.pv-tic-t{display:block;font:700 16px var(--display);letter-spacing:.08em;color:#A8701F}
+.pv-tic-v{display:block;margin:6px 0;font:800 44px var(--display)}
+.pv-tic-s{font-size:15px;color:#7A5960}
+.pv-calm{margin:30px auto 0;max-width:560px;font-size:17px;line-height:1.7;color:#F6DCD2}
+.pv-calm i{font-style:normal;margin-inline-end:8px}
+.pv-cancel{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.6;color:rgba(246,220,210,.65)}
+@media (max-width:900px){.pv-story{grid-template-columns:1fr}.pv-story-in,.pv-tal{grid-column:1}.pv-tal{width:220px;margin-top:30px}
+  .pv-eve-row{grid-template-columns:1fr;gap:60px}.pv-act1,.pv-act2{transform:none}.pv-inf{display:none}
+  .pv-dim{grid-template-columns:1fr;padding-top:0}.pv-dim-rail{display:none}}
+@media (prefers-reduced-motion:reduce){.sl [class^="pv-"] *{animation:none !important;opacity:1 !important;filter:none !important;transform:none}.pv-threads path{stroke-dashoffset:0}}
+@supports not (animation-timeline:view()){.pv-a,.pv-b,.pv-flow p{animation-timeline:auto}.pv-threads path,.pv-seal{animation-timeline:auto}}
+.sl .pv-deep{overflow:hidden}
+.sl .pv-eve,.sl .pv-tools{overflow:hidden}
