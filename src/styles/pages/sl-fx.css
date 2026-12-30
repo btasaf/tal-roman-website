@@ -726,3 +726,26 @@
 @media (max-width:860px){.tk-in .tk-lead mark{white-space:normal}.tk-verbs{gap:10px}.tk-verbs li{padding:11px 14px;font-size:16px}}
 @media (max-width:860px){.tk-in .tk-lead mark{white-space:nowrap}.tk-verbs li{font-size:15px;white-space:nowrap;padding:11px 12px;gap:7px}.tk-verbs svg{width:17px;height:17px}}
 @media (max-width:860px){.tk-in .tk-lead mark{white-space:normal}}
+
+/* Tal 30.12: "לחישה קטנה יכולה להפוך לאורגזמה!" – from a whisper to a climax */
+.tk-wow{position:relative;display:inline-block;font:800 clamp(24px,2.2vw,32px)/1.35 var(--display);white-space:normal}
+.tk-wow .w{display:inline-block;white-space:pre;color:#8E1B30;
+  animation:tkWhisper 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--k) * .28s)}
+@keyframes tkWhisper{0%{opacity:0;filter:blur(6px);transform:translateY(6px) scale(.82);letter-spacing:.18em;color:#C9939C}60%{opacity:.8;filter:blur(1px)}100%{opacity:1;filter:none;transform:none;letter-spacing:0}}
+.tk-wow .w.last{position:relative;background:linear-gradient(100deg,#B3122F 0%,#FF3D63 30%,#FFC1CB 50%,#FF3D63 70%,#B3122F 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:tkWhisper 1.1s cubic-bezier(.2,.7,.2,1) both,tkHeat 2.4s ease-in-out infinite,tkShimmer 3s linear infinite;animation-delay:calc(.25s + var(--k) * .28s),2s,2s;
+  filter:drop-shadow(0 0 10px rgba(255,61,99,.55))}
+@keyframes tkHeat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 8px rgba(255,61,99,.45))}12%{transform:scale(1.09);filter:drop-shadow(0 0 22px rgba(255,61,99,.95))}24%{transform:scale(1.02)}36%{transform:scale(1.07);filter:drop-shadow(0 0 18px rgba(255,61,99,.85))}55%{transform:scale(1)}}
+@keyframes tkShimmer{to{background-position:-250% 0}}
+.tk-wow::after{content:"";position:absolute;left:-4%;right:-4%;bottom:2px;height:.42em;z-index:-1;border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,61,99,0),rgba(255,61,99,.32) 30%,rgba(255,140,160,.45) 70%,rgba(255,61,99,0));transform-origin:right;animation:tkUnder 1.4s 1.6s cubic-bezier(.3,.8,.3,1) both}
+@keyframes tkUnder{from{transform:scaleX(0)}}
+.tk-wow .sp{position:absolute;left:4%;top:50%;width:5px;height:5px;border-radius:50%;background:#FFD0D8;box-shadow:0 0 10px 3px rgba(255,61,99,.8);opacity:0;
+  animation:tkBurst 2.4s ease-out infinite;animation-delay:calc(2s + var(--k) * .05s)}
+.tk-wow .sp:nth-of-type(odd){background:#FFE7B5;box-shadow:0 0 10px 3px rgba(255,170,90,.75)}
+@keyframes tkBurst{0%,8%{opacity:0;transform:translate(0,0) scale(.3)}14%{opacity:1}60%,100%{opacity:0;transform:translate(calc(cos(var(--k) * 36deg) * 70px),calc(sin(var(--k) * 36deg) * 46px)) scale(1)}}
+@supports (animation-timeline:view()){.tk-wow .w,.tk-wow::after{animation-timeline:view();animation-range:entry 30% cover 45%;animation-delay:0s}
+  .tk-wow .w{animation-range:entry calc(20% + var(--k) * 5%) cover calc(35% + var(--k) * 5%)}
+  .tk-wow .w.last{animation-timeline:view(),auto,auto;animation-range:entry 40% cover 55%,normal,normal;animation-delay:0s,0s,0s}}
+@media (prefers-reduced-motion:reduce){.tk-wow .w,.tk-wow::after,.tk-wow .sp{animation:none}.tk-wow .w.last{animation:none}}
+@media (max-width:860px){.tk-wow{font-size:21px}}

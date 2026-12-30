@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Btn from '@/components/site/Btn'
 import WwOrderForm from '@/components/course/WwOrderForm'
 import type { SalesPage } from '@/lib/sales-pages'
@@ -151,7 +152,13 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             <div className="tk-top">
               <div className="tk-say">
                 <h2 className="tk-h">{c.talkIntro.h}</h2>
-                <p className="tk-lead">{c.talkIntro.lead.split('\n').map((l, i) => <span key={i}>{marks(l)}</span>)}</p>
+                <p className="tk-lead">{c.talkIntro.lead.split('\n').map((l, i) => <span key={i}>{l.split(/(\^[^^]+\^)/).map((x, j) => x.startsWith('^') ? (
+                  // Tal 30.12: the line starts as a soft whisper and swells into a glowing, pulsing climax
+                  <b key={j} className="tk-wow">
+                    {x.slice(1, -1).split(' ').map((w, k, a) => <span key={k} className={k === a.length - 1 ? 'w last' : 'w'} style={{ '--k': k } as React.CSSProperties}>{w}{k < a.length - 1 ? ' ' : ''}</span>)}
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => <i key={'s' + k} className="sp" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
+                  </b>
+                ) : <Fragment key={j}>{marks(x)}</Fragment>)}</span>)}</p>
                 <p className="tk-pre">{c.talkIntro.pre}</p>
                 <ul className="tk-verbs">
                   {c.talkIntro.verbs.map(([ic, t], k) => (
