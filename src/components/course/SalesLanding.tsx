@@ -225,10 +225,10 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                 )}
                 <header>
                   <span className="sl-part-n">חלק {k + 1}</span>
+                  {pt.t && !c.partCovers && <h3 className="sl-part-t">{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>}
                   <span className="sl-part-len">⏱ {pt.len}</span>
                 </header>
-                {pt.t && !c.partCovers && <h3>{pt.t}{pt.note && <small> ({pt.note})</small>}</h3>}
-                <ul>
+                                <ul>
                   {pt.topics.map((i) => (
                     <li key={i}>
                       <b>{c.chapters[i].t}</b>
