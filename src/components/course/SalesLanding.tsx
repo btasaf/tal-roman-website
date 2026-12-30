@@ -71,7 +71,10 @@ function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: st
           ))}
         </ol>
         <p className="sl-eq-outro">{f.outro}</p>
-        <p className="sl-eq-big">{f.big}</p>
+        <p className="sl-eq-big">
+          <span className="txt" data-t={f.big}>{f.big}</span>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} className="spk" style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
+        </p>
       </div>
     </>
   )

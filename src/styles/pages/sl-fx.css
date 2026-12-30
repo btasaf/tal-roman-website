@@ -306,3 +306,35 @@
 .sl-intro .sl-xp{padding-bottom:20px !important}
 .sl-eq{margin-bottom:clamp(90px,8vw,130px)}
 @media (max-width:860px){.sl-eq{margin-bottom:130px}}
+
+/* Tal 30.12: "המאהב שמגיע לך!" – a wow moment: molten gold shimmer, a romantic electric glow and twinkling sparks */
+.sl-eq-big{position:relative;display:inline-block;margin:6px 0 0;padding:10px 34px}
+.sl-eq-big .txt{position:relative;display:inline-block;font:800 clamp(38px,4.2vw,64px)/1.15 var(--display);
+  background:linear-gradient(100deg,#8A4B1F 0%,#E9B872 18%,#FFF3D6 30%,#D9A24E 42%,#9C5A26 55%,#F4CF8C 70%,#FFF6E2 80%,#C7893F 92%,#8A4B1F 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 14px rgba(240,180,110,.45)) drop-shadow(0 0 30px rgba(214,90,140,.35));
+  animation:slGold 4.5s linear infinite, slPulse 2.6s ease-in-out infinite}
+.sl-eq-big .txt::after{content:attr(data-t);position:absolute;inset:0;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:slFlash 3.2s ease-in-out infinite}
+@keyframes slGold{to{background-position:-250% 0}}
+@keyframes slFlash{0%,55%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes slPulse{0%,100%{filter:drop-shadow(0 0 12px rgba(240,180,110,.4)) drop-shadow(0 0 26px rgba(214,90,140,.3))}50%{filter:drop-shadow(0 0 22px rgba(255,205,130,.75)) drop-shadow(0 0 48px rgba(230,100,155,.55))}}
+.sl-eq-big .spk{position:absolute;width:16px;height:16px;pointer-events:none;
+  background:radial-gradient(circle,#FFF6DC 0 18%,transparent 20%),conic-gradient(from 45deg,transparent 0 20deg,#FFE3A6 22deg 26deg,transparent 28deg 110deg,#FFE3A6 112deg 116deg,transparent 118deg 200deg,#FFE3A6 202deg 206deg,transparent 208deg 290deg,#FFE3A6 292deg 296deg,transparent 298deg);
+  -webkit-mask:radial-gradient(circle,#000 0 60%,transparent 62%);mask:radial-gradient(circle,#000 0 60%,transparent 62%);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:#FFE8B0;box-shadow:0 0 10px #FFD58A;
+  animation:slSpark 2.4s ease-in-out infinite;animation-delay:calc(var(--k) * -.3s);opacity:0}
+.sl-eq-big .spk:nth-of-type(1){top:-6px;right:6%}
+.sl-eq-big .spk:nth-of-type(2){top:30%;right:-4px;width:22px;height:22px}
+.sl-eq-big .spk:nth-of-type(3){bottom:-4px;right:22%}
+.sl-eq-big .spk:nth-of-type(4){top:-10px;left:30%;width:12px;height:12px}
+.sl-eq-big .spk:nth-of-type(5){bottom:6%;left:-2px;width:24px;height:24px}
+.sl-eq-big .spk:nth-of-type(6){top:4%;left:4%}
+.sl-eq-big .spk:nth-of-type(7){bottom:-8px;left:42%;width:12px;height:12px}
+.sl-eq-big .spk:nth-of-type(8){top:-14px;right:46%;width:18px;height:18px}
+@keyframes slSpark{0%,100%{opacity:0;scale:.3;rotate:0deg}40%{opacity:1;scale:1.1}60%{opacity:.9;scale:.9;rotate:45deg}}
+@keyframes slBigIn{from{opacity:0;scale:.85;filter:blur(6px)}to{opacity:1;scale:1;filter:none}}
+@supports (animation-timeline:view()){.sl-eq .sl-eq-big{animation:slBigIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+@media (prefers-reduced-motion:reduce){.sl-eq-big .txt,.sl-eq-big .txt::after,.sl-eq-big .spk{animation:none}.sl-eq-big .spk{opacity:.8}}
+.sl-eq-big .txt{background-image:linear-gradient(100deg,#6E2F0C 0%,#A8641F 15%,#D9A04A 28%,#FFE9B8 34%,#C88A35 42%,#7E3F12 55%,#B8762C 68%,#F2CC80 76%,#A0601E 88%,#6E2F0C 100%)}
+@media (max-width:860px){.sl-eq-big{padding:8px 14px}.sl-eq-big .txt{font-size:34px;white-space:nowrap}}
