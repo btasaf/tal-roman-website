@@ -591,3 +591,8 @@
 @keyframes slWhisper{0%,100%{transform:none}12%{transform:translateY(5px) scaleY(1.045)}22%{transform:translateY(1.5px) scaleY(1.012)}34%{transform:translateY(6px) scaleY(1.055)}46%{transform:none}62%{transform:translateY(4px) scaleY(1.035)}74%{transform:translateY(1px)}}
 .sl-voice2 .lip-u{animation-name:slWhisperU;animation-delay:.08s}
 @keyframes slWhisperU{0%,100%{transform:none}12%{transform:translateY(-2.5px) scaleY(1.025)}22%{transform:translateY(-.8px)}34%{transform:translateY(-3px) scaleY(1.03)}46%{transform:none}62%{transform:translateY(-2px) scaleY(1.02)}74%{transform:translateY(-.4px)}}
+
+/* TALK ME INTO IT: the photo itself breathes – a slow, noticeable drift closer; the ripples ride along with it */
+@keyframes slTalkDrift{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.09) translate(-1.2%,-.8%)}100%{transform:scale(1.05) translate(.8%,-1.6%)}}
+.slt-talk .op3-c .op3-frame img,.slt-talk .op3-c .op3-frame .sl-voice2{animation:slTalkDrift 16s ease-in-out infinite alternate;transform-origin:45% 50%}
+@media (prefers-reduced-motion:reduce){.slt-talk .op3-c .op3-frame img,.slt-talk .op3-c .op3-frame .sl-voice2{animation:none}}
