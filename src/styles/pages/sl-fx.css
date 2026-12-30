@@ -558,3 +558,14 @@
 .sl-voice{top:22%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 8%,#000 40%,transparent 58%);mask:linear-gradient(90deg,transparent 0,#000 8%,#000 40%,transparent 58%)}
 @media (max-width:860px){.sl-voice{top:43%;height:130px;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}}
 @media (max-width:860px){.sl-voice{top:30%}}
+
+/* TALK ME INTO IT round 2: the voice ripples sit on the photo, from her lips into his ear */
+.sl-voice2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;animation:opKen 24s ease-in-out infinite alternate}
+.sl-voice2 path{fill:none;stroke:#FF6B7F;stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 6px rgba(255,80,105,.9)) drop-shadow(0 0 16px rgba(220,30,60,.6));
+  transform-box:view-box;transform-origin:572px 700px;opacity:0;animation:slRipple 4s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(var(--k) * .8s)}
+.sl-voice2 .dot{fill:rgba(255,120,140,.55);filter:blur(10px);transform-box:view-box;transform-origin:572px 700px;animation:slDot 1.6s ease-in-out infinite alternate}
+@keyframes slRipple{0%{transform:scale(.6);opacity:0}15%{opacity:.95}100%{transform:scale(5.6);opacity:0}}
+@keyframes slDot{from{opacity:.35;transform:scale(.8)}to{opacity:.9;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.sl-voice2,.sl-voice2 path,.sl-voice2 .dot{animation:none}.sl-voice2 path{opacity:.5}}
+.sl-voice2 path{stroke-width:3.5px;animation-duration:3.6s;animation-delay:calc(var(--k) * .72s)}
