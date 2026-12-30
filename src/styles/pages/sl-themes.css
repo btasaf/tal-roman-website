@@ -3280,10 +3280,10 @@
 }
 .slt-private .op2 {
     color: var(--cream,#F9F6F1);
-    background: #090C12
+    background: #140709
 }
 .slt-private .op2::before {
-    background: linear-gradient(to left,rgba(9,12,18,0.92) 0%,rgba(9,12,18,0.75) 38%,rgba(9,12,18,0) 70%)
+    background: linear-gradient(to left,rgba(20,7,9,0.92) 0%,rgba(20,7,9,0.75) 38%,rgba(20,7,9,0) 70%)
 }
 .slt-private .op2 .op-lead {
     color: rgba(249,246,241,0.85)
@@ -3292,7 +3292,7 @@
     color: #F3D291
 }
 .slt-private .op3 {
-    background: radial-gradient(70% 90% at 25% 60%,#181F34 0%,#090C12 75%);
+    background: radial-gradient(70% 90% at 25% 60%,#3B1118 0%,#140709 75%);
     color: #F9F6F1
 }
 .slt-private .op3 .op-lead {
@@ -3303,7 +3303,7 @@
 }
 @media (max-width:900px) {
     .slt-private .op2::before {
-        background: linear-gradient(to top,rgba(9,12,18,0.95) 0%,rgba(9,12,18,0.8) 45%,rgba(9,12,18,0.1) 75%)
+        background: linear-gradient(to top,rgba(20,7,9,0.95) 0%,rgba(20,7,9,0.8) 45%,rgba(20,7,9,0.1) 75%)
     }
 }
 .slt-private .op4 {
@@ -3313,7 +3313,7 @@
     background: #FFE2A8
 }
 .slt-private .op4-sky .b2 {
-    background: #778FCF
+    background: #E16579
 }
 .slt-private .op4-sky .b3 {
     background: #FCF3E3
@@ -3322,15 +3322,15 @@
     box-shadow: 0 0 10px 3px rgba(255,233,189,0.9)
 }
 .slt-private .op4-pic {
-    filter: drop-shadow(0 30px 40px rgba(41,51,78,0.18))
+    filter: drop-shadow(0 30px 40px rgba(87,32,41,0.18))
 }
 .slt-private .op4-card {
     background: rgba(254,251,246,0.55);
     border: 1px solid rgba(207,179,125,0.55);
-    box-shadow: 0 30px 80px -30px rgba(41,51,78,0.3),inset 0 1px 0 rgba(255,255,255,.8)
+    box-shadow: 0 30px 80px -30px rgba(87,32,41,0.3),inset 0 1px 0 rgba(255,255,255,.8)
 }
 .slt-private .op3 {
-    background: radial-gradient(70% 90% at 25% 55%,#181F34 0%,#090C12 75%);
+    background: radial-gradient(70% 90% at 25% 55%,#3B1118 0%,#140709 75%);
     color: #F9F6F1
 }
 .slt-private .op3::after {
@@ -3361,13 +3361,13 @@
     filter: drop-shadow(0 0 6px #FFCE6B) drop-shadow(0 0 14px rgba(255,197,82,0.8))
 }
 .slt-private .op3-c .op3-frame {
-    box-shadow: 0 0 0 1px rgba(207,179,125,0.55),0 0 0 12px rgba(207,179,125,0.08),0 0 120px 10px rgba(62,83,141,0.35),0 50px 100px -30px rgba(0,0,0,.8)
+    box-shadow: 0 0 0 1px rgba(207,179,125,0.55),0 0 0 12px rgba(207,179,125,0.08),0 0 120px 10px rgba(159,44,63,0.35),0 50px 100px -30px rgba(0,0,0,.8)
 }
 .slt-private .op3-clip {
-    box-shadow: 0 0 0 1px rgba(207,179,125,0.7),0 0 0 7px rgba(9,12,18,0.9),0 30px 60px -20px rgba(0,0,0,.9)
+    box-shadow: 0 0 0 1px rgba(207,179,125,0.7),0 0 0 7px rgba(20,7,9,0.9),0 30px 60px -20px rgba(0,0,0,.9)
 }
 .slt-private .op3-c::before {
-    background: radial-gradient(45% 60% at 28% 52%,rgba(56,80,147,0.35),transparent 70%)
+    background: radial-gradient(45% 60% at 28% 52%,rgba(166,37,58,0.35),transparent 70%)
 }
 .slt-private .op3-feats li {
     border-top: 1px solid rgba(207,179,125,0.28)
@@ -3382,11 +3382,11 @@
     color: rgba(249,246,241,0.7)
 }
 .slt-private .op3-c .op3-frame::after {
-    background: linear-gradient(to right,rgba(9,12,18,0) 40%,rgba(9,12,18,0.55) 85%),radial-gradient(90% 80% at 40% 55%,transparent 55%,rgba(9,12,18,0.5) 100%)
+    background: linear-gradient(to right,rgba(20,7,9,0) 40%,rgba(20,7,9,0.55) 85%),radial-gradient(90% 80% at 40% 55%,transparent 55%,rgba(20,7,9,0.5) 100%)
 }
 .slt-private .op3-bubble .cloud span,.slt-private .op3-c .op3-bubble .cloud span {
     color: #F8DBA0;
-    text-shadow: 0 0 24px rgba(243,198,109,0.7),0 2px 10px rgba(9,12,18,0.8)
+    text-shadow: 0 0 24px rgba(243,198,109,0.7),0 2px 10px rgba(20,7,9,0.8)
 }
 .slt-private .op3-real {
     background: linear-gradient(100deg,#F3D291 0%,#F3D291 38%,#FBF1DF 50%,#F3D291 62%,#F3D291 100%) 0 0/250% 100%;
@@ -3418,7 +3418,7 @@
     box-shadow: 0 0 0 4px rgba(243,210,145,0.12),0 0 22px rgba(243,198,109,0.35)
 }
 .slt-private .op3-strip .ic svg {
-    color: #131929
+    color: #2E0E13
 }
 .slt-private .op3-strip b {
     color: #F9F6F1
@@ -3427,26 +3427,26 @@
     color: rgba(249,246,241,0.72)
 }
 .slt-private .op3 {
-    background: linear-gradient(transparent 72%,#090C12 99%),radial-gradient(70% 90% at 25% 55%,#181F34 0%,#090C12 75%)
+    background: linear-gradient(transparent 72%,#140709 99%),radial-gradient(70% 90% at 25% 55%,#3B1118 0%,#140709 75%)
 }
 .slt-private .q5 {
     background: #F9F6F1;
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q5-top {
-    background: linear-gradient(#090C12 0,#101420 60px,#272E41 130px,#535C73 190px,#D9C8A5 250px,#EEE6D8 310px,#F5EFE6 380px,#F9F6F1 100%)
+    background: linear-gradient(#140709 0,#240C10 60px,#482026 130px,#7F4750 190px,#D9C8A5 250px,#EEE6D8 310px,#F5EFE6 380px,#F9F6F1 100%)
 }
 .slt-private .q5-glow {
     background: radial-gradient(40% 50% at 50% 30%,rgba(255,207,112,0.3),transparent 70%)
 }
 .slt-private .q-head h2 {
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q-head p {
-    color: rgba(23,28,40,0.7)
+    color: rgba(45,18,23,0.7)
 }
 .slt-private .q5 .op3-real {
-    background-image: linear-gradient(100deg,#344573 0%,#344573 38%,#4766BB 50%,#344573 62%,#344573 100%)
+    background-image: linear-gradient(100deg,#822535 0%,#822535 38%,#D42E4A 50%,#822535 62%,#822535 100%)
 }
 .slt-private .q5 .op3-real path {
     stroke: #CFB37D
@@ -3459,17 +3459,17 @@
     box-shadow: 0 0 30px rgba(207,179,125,0.55)
 }
 .slt-private .q5-clip video {
-    box-shadow: 0 30px 60px -20px rgba(31,40,64,0.45)
+    box-shadow: 0 30px 60px -20px rgba(72,23,31,0.45)
 }
 .slt-private .q5-after {
-    color: rgba(23,28,40,0.8)
+    color: rgba(45,18,23,0.8)
 }
 .slt-private .q5-band {
-    background: linear-gradient(#1F2840,#131929 60%,#0D121E);
+    background: linear-gradient(#48171F,#2E0E13 60%,#22090D);
     color: #F9F6F1
 }
 .slt-private .q5-curve .fill {
-    fill: #1F2840
+    fill: #48171F
 }
 .slt-private .q5-curve .line {
     stroke: #CFB37D;
@@ -3479,29 +3479,29 @@
     color: #F3D291
 }
 .slt-private .q5-top {
-    background: linear-gradient(#090C12 0,#161B2A 40px,#3B4358 85px,#C5B28B 125px,#ECE1CB 160px,#F5EFE6 200px,#F9F6F1 100%)
+    background: linear-gradient(#140709 0,#2F1116 40px,#623139 85px,#C5B28B 125px,#ECE1CB 160px,#F5EFE6 200px,#F9F6F1 100%)
 }
 .slt-private .q5-glow {
     background: radial-gradient(40% 45% at 50% 50%,rgba(255,207,112,0.25),transparent 70%)
 }
 .slt-private .q5-talk .q5-after {
     border-right: 2px solid #CFB37D;
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q5-tal {
-    filter: drop-shadow(0 20px 30px rgba(31,40,64,0.18))
+    filter: drop-shadow(0 20px 30px rgba(72,23,31,0.18))
 }
 .slt-private .q5-tal img {
-    filter: drop-shadow(0 18px 18px rgba(7,11,20,0.35))
+    filter: drop-shadow(0 18px 18px rgba(23,4,7,0.35))
 }
 .slt-private .q5-tal::after {
-    background: radial-gradient(closest-side,rgba(5,8,15,0.55),transparent)
+    background: radial-gradient(closest-side,rgba(17,3,5,0.55),transparent)
 }
 .slt-private .q5-tal img {
-    filter: drop-shadow(0 14px 16px rgba(7,11,20,0.18))
+    filter: drop-shadow(0 14px 16px rgba(23,4,7,0.18))
 }
 .slt-private .q5-tal::after {
-    background: radial-gradient(closest-side,rgba(2,3,6,0.55),transparent)
+    background: radial-gradient(closest-side,rgba(7,1,2,0.55),transparent)
 }
 .slt-private .q5-band-head h2 {
     color: #F9F6F1
@@ -3525,28 +3525,28 @@
     }
 }
 .slt-private .q5-after b {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q5-punch {
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q5-punch em {
-    color: #344573
+    color: #822535
 }
 .slt-private .q5-punch path {
     stroke: #CFB37D
 }
 .slt-private .q5-punch {
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q5-punch em {
-    background: linear-gradient(100deg,#223055 0%,#344573 45%,#4D66AA 60%,#344573 75%,#223055 100%) 0 0/220% 100%;
-    filter: drop-shadow(0 4px 14px rgba(52,69,115,0.22));
+    background: linear-gradient(100deg,#601723 0%,#822535 45%,#C0374E 60%,#822535 75%,#601723 100%) 0 0/220% 100%;
+    filter: drop-shadow(0 4px 14px rgba(130,37,53,0.22));
     -webkit-background-clip: text;
     background-clip: text
 }
 .slt-private .q5-punch em {
-    -webkit-text-stroke: .6px #2D3B63
+    -webkit-text-stroke: .6px #70202E
 }
 .slt-private .q5-gain h3 {
     color: #F3D291
@@ -3573,11 +3573,11 @@
     box-shadow: 0 0 14px rgba(207,179,125,0.18),inset 0 0 14px rgba(207,179,125,0.08)
 }
 .slt-private .q5-punch-after {
-    color: #171C28
+    color: #2D1217
 }
 .slt-private .q5-punch-after {
-    background: linear-gradient(100deg,#223055 0%,#344573 45%,#4D66AA 60%,#344573 75%,#223055 100%) 0 0/220% 100%;
-    -webkit-text-stroke: .6px #2D3B63;
+    background: linear-gradient(100deg,#601723 0%,#822535 45%,#C0374E 60%,#822535 75%,#601723 100%) 0 0/220% 100%;
+    -webkit-text-stroke: .6px #70202E;
     -webkit-background-clip: text;
     background-clip: text
 }
@@ -3590,7 +3590,7 @@
 }
 @media (min-width:861px) {
     .slt-private .q5-arc text {
-        stroke: #2D3B63
+        stroke: #70202E
     }
 }
 @media (min-width:861px) {
@@ -3603,7 +3603,7 @@
     background: linear-gradient(#F5F1EA,#F1ECE4)
 }
 .slt-private .q6-head h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q6-path::before {
     background: linear-gradient(transparent,#CFB37D 8%,#CFB37D 92%,transparent);
@@ -3611,10 +3611,10 @@
 }
 .slt-private .q6-pic {
     background: linear-gradient(135deg,#EBD19E,#BA8A2C 45%,#F5DFB2 70%,#BA8A2C);
-    box-shadow: 0 18px 40px -18px rgba(31,40,64,0.45)
+    box-shadow: 0 18px 40px -18px rgba(72,23,31,0.45)
 }
 .slt-private .q6-dot {
-    background: #1F2840;
+    background: #48171F;
     color: #F3D291;
     border: 2px solid #CFB37D;
     box-shadow: 0 0 0 6px #F3EFE7,0 0 16px rgba(217,181,109,0.6)
@@ -3623,27 +3623,27 @@
     color: #BA8A2C
 }
 .slt-private .q6-txt h3 {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q6-sep {
-    background: #1F2840;
+    background: #48171F;
     color: #F3E5CE;
     border: 1px solid #CFB37D;
     box-shadow: 0 0 0 6px #F3EFE7,0 0 14px rgba(217,181,109,0.5)
 }
 .slt-private .q6-txt p b {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q6-pic {
-    filter: drop-shadow(0 22px 30px rgba(31,40,64,0.28))
+    filter: drop-shadow(0 22px 30px rgba(72,23,31,0.28))
 }
 .slt-private .q6-scr {
-    background: linear-gradient(#12182A,#0A0E1A);
-    border: 1px solid #2B344C
+    background: linear-gradient(#2F0D12,#1D070A);
+    border: 1px solid #55222B
 }
 .slt-private .q6-band {
     background: linear-gradient(90deg,#CCA24C,#ECC679);
-    color: #0F131D
+    color: #210B0F
 }
 .slt-private .q6-base {
     background: linear-gradient(#E3E1DE,#A9A4A0)
@@ -3652,10 +3652,10 @@
     background: #F5F1EA
 }
 .slt-private .q7-head h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q7-head h2 em {
-    color: #2D3B63;
+    color: #70202E;
     background: linear-gradient(transparent 70%,rgba(217,181,109,0.45) 70%)
 }
 .slt-private .q7-head p {
@@ -3664,13 +3664,13 @@
 .slt-private .q7-stats li {
     background: radial-gradient(circle at 50% 35%,#FEFDFA,#F1E8DA);
     border: 2px solid #CFB37D;
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 18px 34px -18px rgba(31,40,64,0.4)
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 18px 34px -18px rgba(72,23,31,0.4)
 }
 .slt-private .q7-stats b {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q7-goal b {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q6 {
     background: linear-gradient(#F5F1EA,#F1ECE4)
@@ -3682,11 +3682,11 @@
     background: #F5F1EA !important
 }
 .slt-private .q8 {
-    background: linear-gradient(#1F2840,#131929 55%,#0D121E);
+    background: linear-gradient(#48171F,#2E0E13 55%,#22090D);
     color: #F9F6F1
 }
 .slt-private .q8-curve .fill {
-    fill: #1F2840
+    fill: #48171F
 }
 .slt-private .q8-curve .line {
     stroke: #CFB37D;
@@ -3704,7 +3704,7 @@
     color: #BA8A2C
 }
 .slt-private .q8-q figcaption {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q8-shot {
     background: #FEFDFA;
@@ -3714,10 +3714,10 @@
 .slt-private .q7-grid li {
     background: linear-gradient(160deg,#FEFDFA,#F4EDE2);
     border: 1px solid #CFB37D;
-    box-shadow: 0 0 0 4px rgba(207,179,125,0.12),0 20px 36px -22px rgba(31,40,64,0.45)
+    box-shadow: 0 0 0 4px rgba(207,179,125,0.12),0 20px 36px -22px rgba(72,23,31,0.45)
 }
 .slt-private .q7-ic {
-    background: #1F2840;
+    background: #48171F;
     border: 1.5px solid #CFB37D;
     box-shadow: 0 0 12px rgba(217,181,109,0.5)
 }
@@ -3725,17 +3725,17 @@
     stroke: #F3D291
 }
 .slt-private .q7-grid h3 {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q8-ph {
     background: linear-gradient(145deg,#E7D7B6 0%,#AA946A 20%,#5E4F31 48%,#3C3320 72%,#8D784F 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 0 0 4px #111,0 60px 80px -40px rgba(0,0,0,.75),0 0 40px -10px rgba(217,181,109,0.35)
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 0 0 4px #111111,0 60px 80px -40px rgba(0,0,0,.75),0 0 40px -10px rgba(217,181,109,0.35)
 }
 .slt-private .q8-scr {
     background: #EDE7DE
 }
 .slt-private .q8-top {
-    background: linear-gradient(#131929,#1F2840);
+    background: linear-gradient(#2E0E13,#48171F);
     color: #F9F6F1
 }
 .slt-private .q8-av {
@@ -3754,7 +3754,7 @@
     box-shadow: 0 0 0 4px rgba(207,179,125,0.3),0 0 40px -4px rgba(243,202,119,0.6),0 30px 50px -24px rgba(0,0,0,.8)
 }
 .slt-private .q6-facts {
-    background: #1F2840;
+    background: #48171F;
     color: #F3E5CE;
     border: 1px solid #CFB37D;
     box-shadow: 0 0 0 6px rgba(207,179,125,0.15),0 0 18px rgba(217,181,109,0.45)
@@ -3763,7 +3763,7 @@
     color: #BA8A2C
 }
 .slt-private .q6-chips li {
-    background: #1F2840;
+    background: #48171F;
     color: #F3E5CE;
     border: 1px solid #CFB37D;
     box-shadow: 0 0 0 5px rgba(207,179,125,0.14),0 0 16px rgba(217,181,109,0.4)
@@ -3786,39 +3786,39 @@
     filter: drop-shadow(0 0 4px rgba(243,202,119,0.6))
 }
 .slt-private .q9 h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q9-frame {
     background: linear-gradient(135deg,#EBD19E,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C);
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 40px 70px -30px rgba(31,40,64,0.55)
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 40px 70px -30px rgba(72,23,31,0.55)
 }
 .slt-private .q9 .ww-vid {
-    background: #090C12
+    background: #140709
 }
 .slt-private .q9 .ww-vid video {
-    background: #090C12
+    background: #140709
 }
 .slt-private .q9 .ww-play {
-    background: radial-gradient(circle,rgba(9,12,18,0.05),rgba(9,12,18,0.45))
+    background: radial-gradient(circle,rgba(20,7,9,0.05),rgba(20,7,9,0.45))
 }
 .slt-private .q9 .ww-play .ring {
-    color: #0F131D;
+    color: #210B0F;
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
     box-shadow: 0 0 0 10px rgba(245,223,178,0.25),0 0 40px rgba(243,198,109,0.7)
 }
 .slt-private .q9 .ww-vid figcaption {
     color: #F9F6F1;
-    background: linear-gradient(transparent,rgba(9,12,18,0.8))
+    background: linear-gradient(transparent,rgba(20,7,9,0.8))
 }
 .slt-private .q10 {
     background: #F5F1EA
 }
 .slt-private .q10-card {
     background: linear-gradient(#FEFBF6,#FEFBF6) padding-box,linear-gradient(135deg,#EBD19E,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.12),0 30px 60px -34px rgba(31,40,64,0.45)
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.12),0 30px 60px -34px rgba(72,23,31,0.45)
 }
 .slt-private .q10-tag {
-    background: #1F2840;
+    background: #48171F;
     color: #F3E5CE;
     border: 1px solid #CFB37D
 }
@@ -3826,20 +3826,20 @@
     box-shadow: 0 0 0 6px #FEFBF6,0 0 0 8px #CFB37D,0 10px 24px -8px rgba(37,211,102,.6)
 }
 .slt-private .q10 h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q10-sub {
     color: #BA8A2C
 }
 .slt-private .q10-pre {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q10-phone {
-    box-shadow: -28px 38px 60px -22px rgba(31,40,64,0.55),0 0 0 1px #1a1a1a,inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 6px rgba(207,179,125,0)
+    box-shadow: -28px 38px 60px -22px rgba(72,23,31,0.55),0 0 0 1px #1A1A1A,inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 6px rgba(207,179,125,0)
 }
 .slt-private .q10-card {
-    background: radial-gradient(ellipse 60% 80% at 18% 50%,rgba(217,174,89,0.28),transparent 70%) padding-box,linear-gradient(140deg,#232E4C,#181F34 55%,#0D121F) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.14),0 40px 80px -36px rgba(13,18,31,0.7)
+    background: radial-gradient(ellipse 60% 80% at 18% 50%,rgba(217,174,89,0.28),transparent 70%) padding-box,linear-gradient(140deg,#561923,#3B1118 55%,#23090D) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.14),0 40px 80px -36px rgba(35,9,13,0.7)
 }
 .slt-private .q10-card::before {
     background: radial-gradient(circle at 85% 12%,rgba(245,223,178,0.18),transparent 30%)
@@ -3855,11 +3855,11 @@
 }
 .slt-private .q10-tag {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627;
+    color: #2C0B10;
     box-shadow: 0 0 18px rgba(243,198,109,0.45)
 }
 .slt-private .q10-phone {
-    box-shadow: 0 0 0 1px #1a1a1a,inset 0 0 0 2px rgba(255,255,255,.18),0 50px 80px -30px rgba(0,0,0,.7),0 0 70px rgba(236,198,121,0.35)
+    box-shadow: 0 0 0 1px #1A1A1A,inset 0 0 0 2px rgba(255,255,255,.18),0 50px 80px -30px rgba(0,0,0,.7),0 0 70px rgba(236,198,121,0.35)
 }
 .slt-private .q10-phone::before {
     background: radial-gradient(circle,rgba(245,209,137,0.45),transparent 60%)
@@ -3868,8 +3868,8 @@
     background: #F5F1EA
 }
 .slt-private .q11-yes {
-    background: linear-gradient(140deg,#232E4C,#181F34 55%,#0D121F) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.14),0 40px 70px -36px rgba(13,18,31,0.7)
+    background: linear-gradient(140deg,#561923,#3B1118 55%,#23090D) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.14),0 40px 70px -36px rgba(35,9,13,0.7)
 }
 .slt-private .q11-no {
     background: #FEFBF6;
@@ -3882,43 +3882,43 @@
     color: #EFEAE1
 }
 .slt-private .q11-no li b {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q11-yes .q11-mk {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627;
+    color: #2C0B10;
     box-shadow: 0 0 14px rgba(243,198,109,0.45)
 }
 .slt-private .q11-no .q11-mk {
-    background: #A3AECB;
-    color: #2B3759;
-    border: 1px solid #8F9BBB
+    background: #D698A2;
+    color: #64202B;
+    border: 1px solid #C8828E
 }
 .slt-private .q12 {
     background: linear-gradient(#F5F1EA,#F0EAE0)
 }
 .slt-private .q12-main {
     background: linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C);
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 40px 70px -30px rgba(31,40,64,0.55)
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.15),0 40px 70px -30px rgba(72,23,31,0.55)
 }
 .slt-private .q12-pol {
     background: #FEFBF6;
-    box-shadow: 0 18px 34px -14px rgba(13,18,31,0.5)
+    box-shadow: 0 18px 34px -14px rgba(35,9,13,0.5)
 }
 .slt-private .q12 h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q12-hi {
     color: #BA8A2C !important
 }
 .slt-private .q12-hi b {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q12-tx p b {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q12-stats li {
-    background: linear-gradient(140deg,#232E4C,#181F34 60%,#0D121F) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box
+    background: linear-gradient(140deg,#561923,#3B1118 60%,#23090D) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box
 }
 .slt-private .q12-stats strong {
     color: #F2D59C
@@ -3930,14 +3930,14 @@
     color: #BA8A2C
 }
 .slt-private .q11 {
-    background: radial-gradient(ellipse 70% 60% at 50% 0%,rgba(217,174,89,0.22),transparent 70%),radial-gradient(ellipse 50% 50% at 50% 100%,rgba(45,59,99,0.5),transparent 70%),linear-gradient(#101627,#080C17) !important;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%,rgba(217,174,89,0.22),transparent 70%),radial-gradient(ellipse 50% 50% at 50% 100%,rgba(112,32,46,0.5),transparent 70%),linear-gradient(#2C0B10,#1A0508) !important;
     color: #EFEAE1
 }
 .slt-private .q11-curve .fill {
-    fill: #101627
+    fill: #2C0B10
 }
 .slt-private .q11-curve.bot .fill {
-    fill: #080C17
+    fill: #1A0508
 }
 .slt-private .q11-curve .line {
     stroke: #CFB37D;
@@ -3959,8 +3959,8 @@
 }
 .slt-private .q11-yes .q11-mk {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627;
-    box-shadow: 0 0 0 6px #0D121F,0 0 0 7px rgba(207,179,125,0.6),0 0 30px rgba(243,198,109,0.55)
+    color: #2C0B10;
+    box-shadow: 0 0 0 6px #23090D,0 0 0 7px rgba(207,179,125,0.6),0 0 30px rgba(243,198,109,0.55)
 }
 .slt-private .q11-yes p {
     color: #EFEAE1
@@ -3978,11 +3978,11 @@
     color: #EFEAE1
 }
 .slt-private .q11-x {
-    color: #6E85C5;
-    border: 1px solid rgba(110,133,197,0.45)
+    color: #D85B70;
+    border: 1px solid rgba(216,91,112,0.45)
 }
 .slt-private .q11 {
-    background: linear-gradient(#101627,#0B101D 60%,#080C17) !important
+    background: linear-gradient(#2C0B10,#21070B 60%,#1A0508) !important
 }
 .slt-private .q11::before {
     background: radial-gradient(ellipse 60% 45% at 50% 18%,rgba(217,174,89,0.2),transparent 70%)
@@ -3991,22 +3991,22 @@
     background: radial-gradient(ellipse 55% 38% at 50% 32%,rgba(217,174,89,0.18),transparent 75%)
 }
 .slt-private .q5-clip .q5-kbw {
-    box-shadow: 0 30px 60px -20px rgba(31,40,64,0.45)
+    box-shadow: 0 30px 60px -20px rgba(72,23,31,0.45)
 }
 .slt-private .q5-clip .q5-kbw {
     background: radial-gradient(circle at 50% 45%,#FBFAF9,#E7E4DF)
 }
 .slt-private .q11 {
-    background: linear-gradient(#0B101D,#060912 60%,#05080F) !important
+    background: linear-gradient(#21070B,#140406 60%,#110305) !important
 }
 .slt-private .q11-curve .fill {
-    fill: #0B101D
+    fill: #21070B
 }
 .slt-private .q11-curve.bot .fill {
-    fill: #05080F
+    fill: #110305
 }
 .slt-private .q11-yes li {
-    background: linear-gradient(160deg,#283557,#1C263F 55%,#141B30) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
+    background: linear-gradient(160deg,#621D29,#47141C 55%,#360E15) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
     box-shadow: 0 0 0 6px rgba(207,179,125,0.1),0 30px 60px -26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)
 }
 .slt-private .q11-yes li:hover {
@@ -4016,7 +4016,7 @@
     color: #FDF7ED
 }
 .slt-private .q11-yes .q11-mk {
-    box-shadow: 0 0 0 6px #070B14,0 0 0 7px rgba(207,179,125,0.7),0 0 30px rgba(243,198,109,0.6)
+    box-shadow: 0 0 0 6px #170407,0 0 0 7px rgba(207,179,125,0.7),0 0 30px rgba(243,198,109,0.6)
 }
 .slt-private .q11-no li {
     background: rgba(252,243,227,0.06);
@@ -4028,7 +4028,7 @@
     border: 1px solid #E6D8BC
 }
 .slt-private .q11-no h3 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q11-no h3::before,.slt-private .q11-no h3::after {
     background: linear-gradient(90deg,transparent,#CFB37D)
@@ -4037,12 +4037,12 @@
     border-inline-start: 1px solid #E6D8BC
 }
 .slt-private .q11-no li b {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q11-x {
-    color: #2D3B63;
-    background: #A3AECB;
-    border: 1px solid #8F9BBB
+    color: #70202E;
+    background: #D698A2;
+    border: 1px solid #C8828E
 }
 @media (max-width:860px) {
     .slt-private .q11-no li+li {
@@ -4058,11 +4058,11 @@
 }
 .slt-private .q5-gain li:hover {
     background: linear-gradient(135deg,#F5DFB2,#DBB466 45%,#F5DFB2 75%,#CCA24C) !important;
-    color: #101627 !important;
+    color: #2C0B10 !important;
     box-shadow: 0 0 0 1px #F5DFB2,0 0 34px rgba(243,198,109,0.55) !important
 }
 .slt-private .q5-gain li:hover * {
-    color: #101627 !important
+    color: #2C0B10 !important
 }
 .slt-private .q11-no h3 {
     color: #F5DFB2
@@ -4071,38 +4071,38 @@
     background: linear-gradient(160deg,#FEFBF6,#F1EADF) padding-box,linear-gradient(135deg,#EBD19E,#CCA24C 45%,#EBD19E) border-box
 }
 .slt-private .q11-no li b {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q11-no .q11-x {
-    color: #2D3B63;
-    background: linear-gradient(135deg,#A0AFD6,#8F9DC4);
-    box-shadow: 0 0 0 6px #070B14,0 0 0 7px rgba(207,179,125,0.6)
+    color: #70202E;
+    background: linear-gradient(135deg,#E294A1,#D1828F);
+    box-shadow: 0 0 0 6px #170407,0 0 0 7px rgba(207,179,125,0.6)
 }
 .slt-private .q12-sun {
     background: radial-gradient(circle at 50% 40%,#F9E2B3,#E5BE71 45%,#BA8A2C 78%,#8E691F);
-    box-shadow: 0 0 0 10px rgba(207,179,125,0.18),0 0 80px rgba(243,198,109,0.55),0 40px 80px -30px rgba(31,40,64,0.5)
+    box-shadow: 0 0 0 10px rgba(207,179,125,0.18),0 0 80px rgba(243,198,109,0.55),0 40px 80px -30px rgba(72,23,31,0.5)
 }
 .slt-private .q12-sun::before {
     background: repeating-conic-gradient(from 0deg,rgba(207,179,125,0.55) 0deg 1.2deg,transparent 1.2deg 10deg)
 }
 .slt-private .q12-main img {
-    filter: drop-shadow(0 20px 30px rgba(16,22,39,0.35))
+    filter: drop-shadow(0 20px 30px rgba(44,11,16,0.35))
 }
 .slt-private .q13 {
-    background: linear-gradient(#0B101D,#060912 70%,#05080F)
+    background: linear-gradient(#21070B,#140406 70%,#110305)
 }
 .slt-private .q13::before {
     background: radial-gradient(ellipse 50% 45% at 50% 40%,rgba(217,174,89,0.22),transparent 75%)
 }
 .slt-private .q13-curve .fill {
-    fill: #0B101D
+    fill: #21070B
 }
 .slt-private .q13-curve .line {
     stroke: #CFB37D;
     filter: drop-shadow(0 0 4px rgba(243,202,119,0.6))
 }
 .slt-private .q13-card {
-    background: linear-gradient(160deg,#283557,#1C263F 55%,#12182A) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
+    background: linear-gradient(160deg,#621D29,#47141C 55%,#2F0D12) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
     box-shadow: 0 0 0 10px rgba(207,179,125,0.12),0 0 80px rgba(243,198,109,0.18),0 50px 90px -40px rgba(0,0,0,.8)
 }
 .slt-private .q13-kicker {
@@ -4125,7 +4125,7 @@
 }
 .slt-private .q13-inc li::before {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .q13-guard {
     border: 1px solid rgba(207,179,125,0.3)
@@ -4138,35 +4138,35 @@
 }
 .slt-private .q13-seal {
     background: radial-gradient(circle at 40% 35%,#FAEBD1,#DBB466 60%,#AC812A);
-    color: #101627;
+    color: #2C0B10;
     box-shadow: 0 0 0 4px rgba(245,223,178,0.25),0 0 24px rgba(243,198,109,0.5)
 }
 .slt-private .q14 {
     background: #F5F1EA
 }
 .slt-private .q14 h2 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q14 details {
     background: #FEFBF6;
     border: 1px solid #E6D8BC;
-    box-shadow: 0 14px 30px -24px rgba(31,40,64,0.45)
+    box-shadow: 0 14px 30px -24px rgba(72,23,31,0.45)
 }
 .slt-private .q14 details[open] {
     border-color: #CFB37D;
-    box-shadow: 0 0 0 4px rgba(207,179,125,0.15),0 20px 40px -28px rgba(31,40,64,0.5)
+    box-shadow: 0 0 0 4px rgba(207,179,125,0.15),0 20px 40px -28px rgba(72,23,31,0.5)
 }
 .slt-private .q14 summary {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q14 summary i {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C)
 }
 .slt-private .q14 summary i::before,.slt-private .q14 summary i::after {
-    background: #101627
+    background: #2C0B10
 }
 .slt-private .q15 {
-    background: radial-gradient(ellipse 60% 70% at 50% 50%,#232E4C,#101627 60%,#080C17)
+    background: radial-gradient(ellipse 60% 70% at 50% 50%,#561923,#2C0B10 60%,#1A0508)
 }
 .slt-private .q15::before {
     background: repeating-conic-gradient(from 0deg at 50% 50%,rgba(207,179,125,0.09) 0deg 1deg,transparent 1deg 9deg)
@@ -4183,23 +4183,23 @@
 }
 .slt-private .q12-sun {
     background: radial-gradient(circle at 35% 30%,#FAEDD6 0%,#F2CF87 28%,#D5A84D 60%,#A17621 100%);
-    box-shadow: inset 0 0 0 3px rgba(250,237,214,0.55),inset 0 -30px 60px rgba(94,65,8,0.35),0 0 0 10px rgba(207,179,125,0.16),0 0 90px rgba(243,198,109,0.55),0 40px 80px -30px rgba(31,40,64,0.55)
+    box-shadow: inset 0 0 0 3px rgba(250,237,214,0.55),inset 0 -30px 60px rgba(94,65,8,0.35),0 0 0 10px rgba(207,179,125,0.16),0 0 90px rgba(243,198,109,0.55),0 40px 80px -30px rgba(72,23,31,0.55)
 }
 .slt-private .q12-sun::before {
     background: repeating-conic-gradient(from 0deg,rgba(209,165,77,0.7) 0deg .8deg,transparent .8deg 7.5deg)
 }
 .slt-private .q12-main img {
-    filter: drop-shadow(0 18px 24px rgba(16,22,39,0.4))
+    filter: drop-shadow(0 18px 24px rgba(44,11,16,0.4))
 }
 .slt-private .q15 {
-    background: radial-gradient(ellipse 60% 70% at 50% 45%,#232E4C,#101627 60%,#0B101D)
+    background: radial-gradient(ellipse 60% 70% at 50% 45%,#561923,#2C0B10 60%,#21070B)
 }
 .slt-private .q15::after {
-    background: linear-gradient(transparent,#0B101D)
+    background: linear-gradient(transparent,#21070B)
 }
 .slt-private .q12-main {
-    background: #05070B !important;
-    box-shadow: 0 0 0 1px rgba(207,179,125,0.55),0 0 0 9px #F5F1EA,0 0 0 10px rgba(207,179,125,0.45),0 50px 90px -40px rgba(16,22,39,0.65),0 0 120px -20px rgba(208,168,88,0.35) !important
+    background: #0C0405 !important;
+    box-shadow: 0 0 0 1px rgba(207,179,125,0.55),0 0 0 9px #F5F1EA,0 0 0 10px rgba(207,179,125,0.45),0 50px 90px -40px rgba(44,11,16,0.65),0 0 120px -20px rgba(208,168,88,0.35) !important
 }
 .slt-private .q12-main::after {
     border: 1px solid rgba(234,206,148,0.55)
@@ -4208,7 +4208,7 @@
     background: #F1ECE4 !important
 }
 .slt-private .q1513 {
-    background: radial-gradient(ellipse 70% 45% at 50% 22%,#232E4C,#101627 55%,#070B14)
+    background: radial-gradient(ellipse 70% 45% at 50% 22%,#561923,#2C0B10 55%,#170407)
 }
 .slt-private .q1513::before {
     background: repeating-conic-gradient(from 0deg,rgba(207,179,125,0.09) 0deg 1deg,transparent 1deg 9deg)
@@ -4217,30 +4217,30 @@
     background: radial-gradient(ellipse 50% 40% at 50% 45%,rgba(217,174,89,0.16),transparent 75%)
 }
 .slt-private .q12-shots figure {
-    box-shadow: 0 0 0 1px rgba(207,179,125,0.5),0 18px 34px -20px rgba(16,22,39,0.55)
+    box-shadow: 0 0 0 1px rgba(207,179,125,0.5),0 18px 34px -20px rgba(44,11,16,0.55)
 }
 .slt-private .q12-shots figure:hover {
-    box-shadow: 0 0 0 1px #CFB37D,0 24px 40px -20px rgba(16,22,39,0.6)
+    box-shadow: 0 0 0 1px #CFB37D,0 24px 40px -20px rgba(44,11,16,0.6)
 }
 .slt-private .q12-shots figcaption {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q12-blob {
-    background: radial-gradient(circle at 35% 30%,#F7E3BA 0%,#6378B4 38%,#2D3B63 78%,#1F2840 100%);
-    box-shadow: 0 40px 80px -30px rgba(31,40,64,0.55),0 0 90px -10px rgba(99,120,180,0.45)
+    background: radial-gradient(circle at 35% 30%,#F7E3BA 0%,#C75064 38%,#70202E 78%,#48171F 100%);
+    box-shadow: 0 40px 80px -30px rgba(72,23,31,0.55),0 0 90px -10px rgba(199,80,100,0.45)
 }
 .slt-private .q12-blob-line {
     border: 1.5px solid rgba(207,179,125,0.85)
 }
 .slt-private .q12-main.q12-cut img {
-    filter: drop-shadow(0 18px 26px rgba(16,22,39,0.35)) !important
+    filter: drop-shadow(0 18px 26px rgba(44,11,16,0.35)) !important
 }
 .slt-private .q16 {
     background: #F5F1EA
 }
 .slt-private .q16-in {
-    background: linear-gradient(160deg,#283557,#1C263F 60%,#12182A) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
-    box-shadow: 0 0 0 8px rgba(207,179,125,0.12),0 40px 70px -40px rgba(16,22,39,0.7)
+    background: linear-gradient(160deg,#621D29,#47141C 60%,#2F0D12) padding-box,linear-gradient(135deg,#F5DFB2,#BA8A2C 40%,#F5DFB2 65%,#BA8A2C) border-box;
+    box-shadow: 0 0 0 8px rgba(207,179,125,0.12),0 40px 70px -40px rgba(44,11,16,0.7)
 }
 .slt-private .q16-t {
     color: #F8F0E3
@@ -4250,13 +4250,13 @@
 }
 .slt-private .q16-g span {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .q16 {
-    background: #05080F
+    background: #110305
 }
 .slt-private .q16::before {
-    background: radial-gradient(ellipse 60% 70% at 50% 50%,rgba(26,35,62,0.35),rgba(5,8,15,0.92) 75%),linear-gradient(#F5F1EA 0,transparent 0)
+    background: radial-gradient(ellipse 60% 70% at 50% 50%,rgba(70,18,27,0.35),rgba(17,3,5,0.92) 75%),linear-gradient(#F5F1EA 0,transparent 0)
 }
 .slt-private .q16-glow {
     background: radial-gradient(closest-side,rgba(243,198,109,0.28),transparent)
@@ -4280,37 +4280,37 @@
 }
 .slt-private .q16-g span {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .q1513 {
-    background: radial-gradient(ellipse 70% 55% at 50% 50%,#232E4C,#101627 60%,#070B14)
+    background: radial-gradient(ellipse 70% 55% at 50% 50%,#561923,#2C0B10 60%,#170407)
 }
 .slt-private .q13-form {
     background: #FEFBF6;
     box-shadow: inset 0 0 0 1px rgba(207,179,125,0.55)
 }
 .slt-private .q13-form h3 {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .q13-form input[type=email],.slt-private .q13-form input[type=tel] {
     border: 1px solid #E1D0AD;
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .q13-form input:focus {
     border-color: #BA8A2C;
     box-shadow: 0 0 0 3px rgba(207,179,125,0.3)
 }
 .slt-private .q13-consent input {
-    accent-color: #2D3B63
+    accent-color: #70202E
 }
 .slt-private .q13-agree a {
-    color: #2D3B63
+    color: #70202E
 }
 .slt-private .q13-price .old {
     color: rgba(248,240,227,0.55)
 }
 .slt-private .q13-price .old i {
-    background: #4362B8
+    background: #D12A46
 }
 .slt-private .q13-price .lead {
     color: #F8F0E3
@@ -4328,7 +4328,7 @@
     color: #F2D59C
 }
 .slt-private .q13-why .hl {
-    background: linear-gradient(transparent 55%,rgba(67,98,184,0.45) 55%);
+    background: linear-gradient(transparent 55%,rgba(209,42,70,0.45) 55%);
     color: #FDF7ED
 }
 .slt-private .q13-why::after {
@@ -4343,7 +4343,7 @@
     }
 }
 .slt-private .sl-intro-h {
-    color: #1F2840
+    color: #48171F
 }
 .slt-private .sl-fit li {
     border: 1px solid #CFB37D;
@@ -4352,14 +4352,14 @@
 }
 .slt-private .sl-fit li::before {
     background: linear-gradient(135deg,#F5DFB2,#CCA24C);
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .sl-fit li:hover {
     background: linear-gradient(135deg,#F5DFB2,#DBB466 45%,#F5DFB2 75%,#CCA24C);
-    color: #101627
+    color: #2C0B10
 }
 .slt-private .sl-fit li:hover::before {
-    background: #101627;
+    background: #2C0B10;
     color: #F5DFB2
 }
 .slt-private .sl-wait {
@@ -4374,10 +4374,10 @@
     box-shadow: 0 0 40px rgba(243,198,109,0.6)
 }
 .slt-private .sl-play::after {
-    border-left: 24px solid #101627
+    border-left: 24px solid #2C0B10
 }
 .slt-private .sl-learn .q6-ch .q6-txt {
     background: #FEFBF6;
     border: 1px solid rgba(207,179,125,0.7);
-    box-shadow: 0 18px 40px -26px rgba(31,40,64,0.45)
+    box-shadow: 0 18px 40px -26px rgba(72,23,31,0.45)
 }
