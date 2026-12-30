@@ -749,3 +749,18 @@
   .tk-wow .w.last{animation-timeline:view(),auto,auto;animation-range:entry 40% cover 55%,normal,normal;animation-delay:0s,0s,0s}}
 @media (prefers-reduced-motion:reduce){.tk-wow .w,.tk-wow::after,.tk-wow .sp{animation:none}.tk-wow .w.last{animation:none}}
 @media (max-width:860px){.tk-wow{font-size:21px}}
+
+/* Tal 30.12: "וזה בדיוק מה שנלמד לעשות כאן!" – its own centred moment between the story and the dark box, with a bouncing, glowing "!" */
+.tk-in .tk-punch{display:block;position:relative;width:max-content;max-width:100%;margin:clamp(40px,5vw,70px) auto 0;padding:0 6px 10px;text-align:center;
+  font:800 clamp(28px,3vw,44px)/1.25 var(--display);color:#3A0D16;background:none}
+.tk-punch .t{background:linear-gradient(90deg,#C2304A,#E9909C) 0 100%/0% 4px no-repeat;padding-bottom:8px;animation:tkLine 1.2s .2s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes tkLine{to{background-size:100% 4px}}
+.tk-punch .bang{display:inline-block;margin-inline-start:2px;color:#E0294F;transform-origin:50% 90%;text-shadow:0 0 18px rgba(224,41,79,.55);
+  animation:tkBang 2.6s cubic-bezier(.3,1.6,.4,1) infinite}
+@keyframes tkBang{0%,60%,100%{transform:none}8%{transform:translateY(-18px) scale(1.35) rotate(-10deg)}16%{transform:translateY(0) scale(.92,1.08)}22%{transform:scale(1.12) rotate(6deg)}30%{transform:none}}
+.tk-punch .ray{position:absolute;left:-6px;top:18%;width:3px;height:14px;border-radius:3px;background:#E0294F;opacity:0;transform-origin:50% 140%;
+  rotate:calc(-80deg + var(--k) * 32deg);animation:tkRay 2.6s ease-out infinite}
+@keyframes tkRay{0%,6%{opacity:0;translate:0 0;scale:.4}10%{opacity:1}24%,100%{opacity:0;translate:0 -16px;scale:1}}
+@supports (animation-timeline:view()){.tk-punch .t{animation-timeline:view();animation-range:entry 20% cover 40%;animation-delay:0s;animation-fill-mode:both}}
+@media (prefers-reduced-motion:reduce){.tk-punch .t{animation:none;background-size:100% 4px}.tk-punch .bang,.tk-punch .ray{animation:none}}
+@media (max-width:860px){.tk-in .tk-punch{font-size:23px;white-space:nowrap}}
