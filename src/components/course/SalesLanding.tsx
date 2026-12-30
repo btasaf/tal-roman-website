@@ -153,7 +153,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
               </figure>
               <div className="sl-deep-tx">
                 <h2>{c.deep.h}</h2>
-                {c.deep.p.map((p) => <p key={p}>{p}</p>)}
+                {c.deep.p.map((p) => <p key={p}>{marks(p)}</p>)}
               </div>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
             {!c.deepPhoto && (
             <header className="q-head q5-band-head">
               <h2>{c.deep.h}</h2>
-              {c.deep.p.map((p) => <p key={p}>{p}</p>)}
+              {c.deep.p.map((p) => <p key={p}>{p.replace(/\*/g, '')}</p>)}
             </header>
             )}
             <div className="q5-gain">

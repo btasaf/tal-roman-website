@@ -394,3 +394,10 @@
   radial-gradient(ellipse 70% 30% at 50% 22%,rgba(255,226,190,.9) 0%,rgba(246,200,180,0) 75%),
   linear-gradient(180deg,#FAF3F0 0%,#F4DDD6 30%,#E9C3C6 75%,#D9AFC0 100%)}}
 .sl-deep-ph img{filter:none}
+/* Tal 30.12: the key message stands out softly (plum + gentle gold underline); the last line calm, not heavy */
+.sl-deep-tx p mark{background:linear-gradient(transparent 62%,rgba(232,196,130,.55) 62%);color:#5A1A4C;font-weight:700;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sl-deep-tx p:last-child{font-weight:500;color:#5A1A4C;font-style:normal}
+/* Tal 30.12: smaller gap between the formula and this section */
+.sl-eq{margin-bottom:clamp(20px,2.5vw,40px)}
+.sl-deep{padding-top:clamp(10px,1.5vw,24px)}
+@media (max-width:860px){.sl-eq{margin-bottom:30px}}
