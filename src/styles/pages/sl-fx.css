@@ -487,3 +487,22 @@
 /* purple part ends with a soft curve straight into the chapters (no pale strip) */
 .slt-mw .sl-intro{padding-bottom:0}
 .slt-mw .q5-band{border-radius:0 0 50% 50% / 0 0 70px 70px}
+.sl-learn .q6-head{max-width:1200px}
+.sl-learn .q6-chips{max-width:none}
+
+/* Tal 30.12: the chapter cards – sexier and more luxurious: deep plum velvet, champagne-gold titles, glowing highlights */
+.slt-mw .sl-learn .sl-part{background:
+  radial-gradient(120% 60% at 50% 0%,rgba(214,120,170,.22),transparent 60%),
+  linear-gradient(165deg,#5A1A4C 0%,#3E1036 55%,#2A0A25 100%) !important;
+  border:1px solid rgba(232,190,150,.55);box-shadow:0 0 0 6px rgba(201,154,140,.12),0 40px 70px -30px rgba(42,10,37,.7);color:#F3E4EA}
+.slt-mw .sl-learn .sl-part header .sl-part-n{background:linear-gradient(135deg,#F6DCB0,#C9925A);color:#3A0F30}
+.slt-mw .sl-learn .sl-part header .sl-part-len{color:#F2CFA0}
+.slt-mw .sl-learn .sl-part li b{color:#F6D9A8;font-size:clamp(19px,1.5vw,22px);letter-spacing:.2px}
+.slt-mw .sl-learn .sl-part li span{color:#EBDCE3}
+.slt-mw .sl-learn .sl-part li::before{color:#F2C98A;text-shadow:0 0 10px rgba(242,201,138,.8)}
+.slt-mw .sl-learn .sl-part li span mark{background:none;color:#FFE3B5;font-weight:700;padding:0;
+  background-image:linear-gradient(transparent 70%,rgba(230,140,180,.45) 70%);text-shadow:0 0 14px rgba(255,200,150,.35)}
+.slt-mw .sl-learn .sl-part li + li{border-top:1px solid rgba(232,190,150,.18);padding-top:16px}
+.slt-mw .sl-learn .sl-laptop .scr{box-shadow:0 0 0 1.5px #E8BE96 inset,0 0 40px -6px rgba(230,140,180,.45),0 26px 40px -20px rgba(0,0,0,.6)}
+.sl-part:nth-child(2) .sl-laptop img{object-position:100% 0%}
+.sl-part:nth-child(1) .sl-laptop video{object-position:50% 15%}

@@ -222,7 +222,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
                   {pt.topics.map((i) => (
                     <li key={i}>
                       <b>{c.chapters[i].t}</b>
-                      {c.chapters[i].p && <span>{c.chapters[i].p}</span>}
+                      {c.chapters[i].p && <span>{marks(c.chapters[i].p)}</span>}
                     </li>
                   ))}
                 </ul>
@@ -237,7 +237,7 @@ export default function SalesLanding({ c }: { c: SalesPage }) {
               <div className="q6-txt">
                 <span className="q6-n">פרק {i + 1}</span>
                 <h3>{m.t}</h3>
-                {m.p && <p>{m.p}</p>}
+                {m.p && <p>{marks(m.p)}</p>}
               </div>
             </li>
           ))}
