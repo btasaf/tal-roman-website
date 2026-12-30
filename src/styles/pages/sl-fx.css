@@ -801,3 +801,9 @@
 /* Tal 30.12: each pink line only as wide as its words */
 .tk-verbs{justify-items:start}
 .tk-verbs li,.tk-verbs li:nth-child(even){width:fit-content;max-width:100%}
+/* Tal 30.12: unity without cutting her words – four equal pink cards in a 2×2, emoji on top, text centred */
+.tk-verbs{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch;max-width:600px;gap:12px}
+.tk-verbs li,.tk-verbs li:nth-child(even){width:auto;max-width:none;flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:18px 16px;min-height:132px;border-radius:22px;
+  font-size:clamp(16px,1.2vw,18px);line-height:1.4}
+.tk-verbs li .em{width:42px;height:42px;font-size:22px}
+@media (max-width:860px){.tk-verbs{gap:10px}.tk-verbs li,.tk-verbs li:nth-child(even){min-height:128px;padding:14px 10px;font-size:15px}.tk-verbs li .em{width:34px;height:34px;font-size:18px}}
