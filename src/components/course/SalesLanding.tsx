@@ -61,7 +61,7 @@ function IntroFlow({ f, photo }: { f: NonNullable<SalesPage['flow']>; photo?: st
       <div className="sl-eq">
         <h3>{f.h2.map((l, i) => <span key={i}>{marks(l)}</span>)}</h3>
         <p className="sl-eq-sub">{f.sub[0]} <span>{f.sub[1]}</span> {f.sub[2]}</p>
-        <p className="sl-eq-lead">{f.lead.map((l, i) => <span key={i}>{l}</span>)}</p>
+        <p className="sl-eq-lead">{f.lead.map((l, i) => <span key={i}>{marks(l)}</span>)}</p>
         <ol className="sl-eq-row">
           {f.eq.map(([ic, t], i) => (
             <li key={t} className={i === f.eq.length - 1 ? 'res' : ''} data-op={i === 0 ? '' : i === f.eq.length - 1 ? '=' : '+'}>

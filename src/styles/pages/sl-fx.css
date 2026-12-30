@@ -350,3 +350,4 @@
 .sl-story .beat{margin-bottom:14px;line-height:1.7}
 .sl-story .sl-intro-h{margin-bottom:18px}
 .sl-story .beat-tease{line-height:1.4}
+.sl-eq-lead mark{background:linear-gradient(transparent 55%,rgba(232,196,130,.6) 55%);color:inherit;padding:0 4px}
